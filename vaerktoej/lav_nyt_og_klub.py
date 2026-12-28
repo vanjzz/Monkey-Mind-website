@@ -59,7 +59,7 @@ nyheder=[
  dict(dato='2026-12-21',type='brawler',titel='Den sidste af Rey og Ruby kan låses op',tekst='Valgte du Rey i julekalenderen, kan du nu vinde Ruby, og omvendt. Du får en boks for hver to sejre, og 14 bokse giver brawleren.'),
  dict(dato='2026-12-22',type='klub',titel='Mega Tree afløste Mega Pig i julen',tekst='Klub-eventet kørte 22.-25. december med 3 billetter om dagen til hvert medlem. Mega Pig ventes tilbage i januar.'),
  dict(dato='2026-12-17',type='ranked',titel='Ranked sæson 52 er i gang',tekst='Seks nye gratis brawlers på højeste niveau, blandt andre Edgar. Sæsonen slutter 21. januar.'),
- dict(dato='2026-12-12',type='brawler',titel='Rey og Ruby er ude',tekst='Kongen og dronningen af Toyland er de første brawlers, der er lavet til at spille sammen. De healer hinanden og løber hurtigere mod hinanden.'),
+ dict(dato='2026-12-12',type='brawler',titel='Rey og Ruby er ude',tekst='Kongen og dronningen af Toyland er lavet til at spille sammen. De healer hinanden og løber hurtigere mod hinanden.'),
  dict(dato='2026-12-10',type='event',titel='Jingle Brawls',tekst='Vind kampe gennem flere baner for at pynte juletræet. Hver brawler kan kun bruges én gang pr. forsøg.'),
  dict(dato='2026-12-03',type='saeson',titel='Sæson 57: Brawlidays',tekst='Julesæson med skins til Squeak og Draco i Brawl Pass, julekalender og den nye gamemode Counterlight.'),
  dict(dato='2026-11-22',type='esport',titel='Natus Vincere vandt World Finals',tekst='NAVI slog FUT Esports 4-3 i finalen i Tokyo. Colonel Ruffs var mest valgt, og Lou var mest bannet.'),
