@@ -219,7 +219,7 @@ function brawler(s){
   <section class="blok"><div class="toside"><div><h2>Sådan bruger du ${n}</h2><p class="tip">${esc(b.tip)}</p></div>
     <div><h2>${esc(b.cls)}</h2><p class="under">${K[0]}</p><dl class="mod"><div><dt class="op">Ofte god mod</dt><dd>${K[1]}</dd></div><div><dt class="ned">Pas på</dt><dd>${K[2]}</dd></div></dl><p class="kilde">Gælder for klassen som helhed. Der er altid undtagelser.</p></div></div></section>
   <section class="blok"><header><h2>Så god er ${n} i hver gamemode</h2><p>Stregen i midten er 50 % sejre. Til højre for den vinder ${n} mere end halvdelen. I Showdown er midten gennemsnittet, ${tal(D.sdSnit)} % i top 4.</p></header><ul class="maaler">${maaler}</ul><p class="kilde">${datoLinje()} Ranked fra Brawl Lab, Solo Showdown fra BrawlMetrics.</p></section>
-  <section class="blok"><header><h2>Til World Finals 2026</h2></header>${P?`<div class="traek tal3"><div><strong>${P.p}</strong><span>${P.p===1?'gang valgt':'gange valgt'}</span></div><div><strong>${P.b}</strong><span>${P.b===1?'gang bannet':'gange bannet'}</span></div><div><strong>${P.p?`${P.w} af ${P.p}`:'Ingen'}</strong><span>${P.p?'sæt vundet med '+n:'sæt spillet, fordi alle undgik eller bannede '+n}</span></div></div>`:`<p class="under">Ingen hold valgte eller bannede ${n} i de ${D.pro.total} sæt.</p>`}</section>
+  <section class="blok"><header><h2>Til World Finals 2026</h2></header>${P?`<div class="traek tal3"><div><strong>${P.p}</strong><span>${P.p===1?'gang valgt':'gange valgt'}</span></div><div><strong>${P.b}</strong><span>${P.b===1?'gang bannet':'gange bannet'}</span></div><div><strong>${P.p?`${P.w} af ${P.p}`:'Ingen'}</strong><span>${P.p?'sæt vundet med '+n:'hold endte med at spille '+n}</span></div></div>`:`<p class="under">Ingen hold valgte eller bannede ${n} i de ${D.pro.total} sæt.</p>`}</section>
   <section class="blok"><header><h2>Gadgets og star powers</h2></header><div id="evner"><p class="under">Henter evner …</p></div></section>
   <section class="blok"><header><h2>Seneste ændringer</h2></header>${Z.length?`<div class="zliste">${Z.map(x=>`<article><h3>${dato(x.dato)} ${maerke(x.t)}</h3><ul>${x.l.map(vaerdi).join('')}</ul></article>`).join('')}</div>`:`<p class="under">${n} blev ikke ændret i de to balance changes i november 2026, og der er ikke kommet nye siden.</p>`}</section>
   <nav class="videre" aria-label="Flere brawlers"><a href="${til(foer)}">${foto(foer)}<span>Forrige<b>${esc(foer.name)}</b></span></a><a href="${til(naest)}"><span>Næste<b>${esc(naest.name)}</b></span>${foto(naest)}</a></nav>`,
@@ -377,13 +377,15 @@ function flytAbe(side,straks){
 }
 
 /* ---------- rute ---------- */
-const indhold=$('#indhold');let nuv=null,sidste='';
+const indhold=$('#indhold');let nuv=null,sidste='',aktuel='',klik=false;
+const pos={};   // hvor langt nede man var på hver side, så tilbage-knappen lander samme sted
 const SIDER={'':hjem,meta,brawlers,push,nyt,klub};
 function rute(behold){
   const dele=location.hash.replace(/^#\/?/,'').split('/').map(x=>{try{return decodeURIComponent(x)}catch{return x}}),[s='',a,b]=dele;
   const S=s==='brawlers'&&a?brawler(a):SIDER[s]?SIDER[s](a,b):fejl('Siden findes ikke','Linket er måske gammelt eller skrevet forkert.');
   const omraade=s==='brawlers'&&a?s+a:s,samme=behold===true||omraade===sidste,fokus=samme&&document.activeElement?.closest('#indhold')?(document.activeElement.dataset.mode?`[data-mode="${document.activeElement.dataset.mode}"]`:document.activeElement.dataset.fane?`[data-fane="${document.activeElement.dataset.fane}"]`:''):'';
   sidste=omraade;nuv=S;document.body.dataset.side=s in SIDER?s:'x';
+  aktuel=location.hash;
   lys(S.lys);
   indhold.innerHTML=S.html;
   document.title=S.titel==='Monkey Mind'?'Monkey Mind, Brawl Stars-klub og meta':`${S.titel}, Monkey Mind`;
@@ -392,13 +394,16 @@ function rute(behold){
   flytAbe(side);
   S.efter?.();
   if(fokus)$(fokus,indhold)?.focus({preventScroll:true});
-  if(!samme){scrollTo(0,0);if(rute.klar)indhold.focus({preventScroll:true})}
-  rute.klar=true;
+  if(!samme){if(rute.klar)indhold.focus({preventScroll:true});scrollTo(0,klik?0:pos[aktuel]||0)}
+  klik=false;rute.klar=true;
 }
 indhold.addEventListener('click',e=>{
   const m=e.target.closest('[data-mode]'),f=e.target.closest('[data-fane]');
   if(m)nuv.mode?.(m.dataset.mode);else if(f)nuv.fane?.(f.dataset.fane);
 });
+if('scrollRestoration' in history)history.scrollRestoration='manual';
+addEventListener('scroll',()=>{if(location.hash===aktuel)pos[aktuel]=scrollY},{passive:true});
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#/"]');klik=!!a&&!a.classList.contains('tilbage')});
 // piletaster i faner
 indhold.addEventListener('keydown',e=>{
   const f=e.target.closest('[role=tab]');if(!f||!['ArrowLeft','ArrowRight'].includes(e.key))return;
