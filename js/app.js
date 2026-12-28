@@ -142,7 +142,7 @@ function meta(s,f){
     <p class="kilde">Kilde: brawlstats.org, alle 24 kampe og ${D.pro.total} sæt fra 20. til 22. november 2026. Natus Vincere vandt 4-3 over FUT Esports.</p>`;
   }else if(fane==='baner'){
     panel=`<div class="kort">${D.meta.maps[m.id].map(([n,b,w,mest,id,wf])=>`<figure><div class="bane">${`<span aria-hidden="true"></span>`}${billede(`maps/regular/${id}.png`)}</div><figcaption><h3>${esc(n)}</h3><dl><div><dt>Bedst</dt><dd>${link(b)}, ${pct(w)}</dd></div><div><dt>Mest spillet</dt><dd>${link(mest)}</dd></div>${wf?.[0].length?`<div><dt>Proernes valg</dt><dd>${wf[0].map(link).join(', ')}</dd></div>`:''}${wf?.[1].length?`<div><dt>Proernes bans</dt><dd>${wf[1].map(link).join(', ')}</dd></div>`:''}</dl></figcaption></figure>`).join('')}</div>
-    <p class="kilde">Bedst og mest spillet er fra Trophy Coach, 384.002 Ranked-kampe fra 19. november til 16. december 2026. Proernes valg og bans er fra World Finals og vises kun på baner, der blev spillet der.</p>`;
+    <p class="kilde">Bedst og mest spillet er fra Trophy Coach, 384.002 Ranked-kampe fra 19. november til 16. december 2026. Proernes valg og bans er fra World Finals og vises kun, hvis banen blev spillet flere gange der.</p>`;
   }else{
     const find=k=>L.find(x=>k.includes(navn[x.n].cls)),H=[['Forrest',find(FORAN)],['I midten',find(MIDT)],['Bagerst',find(BAG)]];
     panel=`<ol class="trin tre">${m.raad.map(r=>`<li><p>${r}</p></li>`).join('')}</ol>
