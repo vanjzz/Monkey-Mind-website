@@ -1,0 +1,760 @@
+{
+ "opdateret": "2026-12-28",
+ "balance": [
+  {
+   "dato": "2026-11-11",
+   "titel": "Lille balance-patch",
+   "tekst": "En mindre omgang ni dage før World Finals. Næsten kun nerfs. Der er ikke kommet nye balance changes siden.",
+   "kilde": "https://supercell.com/brawlstars/en/blog/game-updates/release-notes-november-2026/",
+   "liste": [
+    {
+     "b": "Amber",
+     "t": "nerf",
+     "l": [
+      [
+       "Angreb",
+       2100,
+       1800
+      ],
+      [
+       "Super-opladning fra Super",
+       53,
+       40
+      ]
+     ]
+    },
+    {
+     "b": "Mr. P",
+     "t": "nerf",
+     "l": [
+      [
+       "Porter Reinforcements koster nu ammo"
+      ],
+      [
+       "Porter Reinforcements, ventetid",
+       22,
+       26,
+       " sek."
+      ]
+     ]
+    },
+    {
+     "b": "Vince",
+     "t": "nerf",
+     "l": [
+      [
+       "Larver pr. Hypercharge-Super",
+       6,
+       4
+      ],
+      [
+       "Hypercharge-larver mister liv 30 % hurtigere"
+      ]
+     ]
+    },
+    {
+     "b": "Lou",
+     "t": "nerf",
+     "l": [
+      [
+       "Avalanche, frys pr. træf",
+       50,
+       40,
+       " %"
+      ]
+     ]
+    },
+    {
+     "b": "Chester",
+     "t": "nerf",
+     "l": [
+      [
+       "Prankster's Surprise, boksens liv",
+       2250,
+       1800
+      ],
+      [
+       "Hypercharge giver 35 % mindre Super pr. skud (Buffie)"
+      ]
+     ]
+    },
+    {
+     "b": "Gale",
+     "t": "nerf",
+     "l": [
+      [
+       "North Wind Wall, ventetid",
+       22,
+       26,
+       " sek."
+      ],
+      [
+       "North Wind Wall, hvor meget skud drejes",
+       30,
+       20,
+       " %"
+      ],
+      [
+       "North Wind Wall, fart til venners skud (Buffie)",
+       30,
+       20,
+       " %"
+      ]
+     ]
+    },
+    {
+     "b": "Mandy",
+     "t": "nerf",
+     "l": [
+      [
+       "Cookie Crumbs, ventetid du får igen (Buffie)",
+       50,
+       30,
+       " %"
+      ],
+      [
+       "Caramelize gør fjender 10-25 % langsommere i stedet for et fast tal"
+      ]
+     ]
+    },
+    {
+     "b": "Wendy",
+     "t": "mix",
+     "l": [
+      [
+       "Angreb",
+       1000,
+       800
+      ],
+      [
+       "Skjold, når hun rammer fjender",
+       30,
+       38,
+       " %"
+      ]
+     ]
+    },
+    {
+     "b": "Thunder Frogs",
+     "t": "nerf",
+     "l": [
+      [
+       "Angreb, midten af trekanten",
+       1050,
+       900
+      ],
+      [
+       "Soothing Shock, liv",
+       2000,
+       1500
+      ],
+      [
+       "Leech Landing, liv af skaden",
+       75,
+       50,
+       " %"
+      ]
+     ]
+    },
+    {
+     "b": "Rey",
+     "t": "nerf",
+     "l": [
+      [
+       "Queen's Gambit, ventetid",
+       15,
+       18,
+       " sek."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "dato": "2026-11-03",
+   "titel": "Den store november-opdatering",
+   "tekst": "27 brawlers blev ændret samme dag, som Ranked blev lavet om. Shade, Gus og Amber fik de hårdeste nerfs, og Draco fik det største buff.",
+   "kilde": "https://supercell.com/brawlstars/en/blog/game-updates/release-notes-november-2026/",
+   "liste": [
+    {
+     "b": "Draco",
+     "t": "buff",
+     "l": [
+      [
+       "Super, skade",
+       1120,
+       1620
+      ],
+      [
+       "Super, mindre skade på ham",
+       20,
+       25,
+       " %"
+      ]
+     ]
+    },
+    {
+     "b": "Hank",
+     "t": "buff",
+     "l": [
+      [
+       "Liv",
+       5500,
+       6000
+      ]
+     ]
+    },
+    {
+     "b": "Shelly",
+     "t": "buff",
+     "l": [
+      [
+       "Angreb",
+       300,
+       340
+      ],
+      [
+       "Super",
+       320,
+       360
+      ]
+     ]
+    },
+    {
+     "b": "Melodie",
+     "t": "buff",
+     "l": [
+      [
+       "Angreb",
+       460,
+       500
+      ],
+      [
+       "Toner",
+       920,
+       1000
+      ],
+      [
+       "Beholder sine Super-ladninger, når hun dør"
+      ]
+     ]
+    },
+    {
+     "b": "Chuck",
+     "t": "buff",
+     "l": [
+      [
+       "Ladetid",
+       2,
+       1.8,
+       " sek."
+      ],
+      [
+       "Beholder sine Super-ladninger, når han dør"
+      ]
+     ]
+    },
+    {
+     "b": "Darryl",
+     "t": "buff",
+     "l": [
+      [
+       "Super",
+       660,
+       720
+      ],
+      [
+       "Beholder sine Super-ladninger, når han dør"
+      ]
+     ]
+    },
+    {
+     "b": "Ziggy",
+     "t": "buff",
+     "l": [
+      [
+       "Angreb",
+       950,
+       1050
+      ],
+      [
+       "The Great Ziggini, ekstra skade",
+       18,
+       7,
+       " %"
+      ]
+     ]
+    },
+    {
+     "b": "Buster",
+     "t": "buff",
+     "l": [
+      [
+       "Super lader 10 % hurtigere tæt på venner"
+      ]
+     ]
+    },
+    {
+     "b": "Angelo",
+     "t": "buff",
+     "l": [
+      [
+       "Buen lader 10 % hurtigere op"
+      ]
+     ]
+    },
+    {
+     "b": "R-T",
+     "t": "buff",
+     "l": [
+      [
+       "Skuddene er 15 % større"
+      ]
+     ]
+    },
+    {
+     "b": "Shade",
+     "t": "nerf",
+     "l": [
+      [
+       "Liv",
+       3700,
+       3400
+      ],
+      [
+       "Super varer",
+       6,
+       4,
+       " sek."
+      ],
+      [
+       "Jump Scare, skjold",
+       1000,
+       400
+      ],
+      [
+       "Jump Scare, ventetid",
+       18,
+       24,
+       " sek."
+      ],
+      [
+       "Hardened Hoodie, skjold",
+       30,
+       20,
+       " %"
+      ],
+      [
+       "Super lader 12 % langsommere"
+      ]
+     ]
+    },
+    {
+     "b": "Gus",
+     "t": "nerf",
+     "l": [
+      [
+       "Ånder på banen ad gangen",
+       10,
+       3
+      ],
+      [
+       "Knockback Spirit, skade",
+       540,
+       260
+      ],
+      [
+       "Knockback Spirit, ventetid",
+       18,
+       26,
+       " sek."
+      ],
+      [
+       "Health Bonanza, ekstra liv",
+       75,
+       50,
+       " %"
+      ],
+      [
+       "Super lader 8 % langsommere"
+      ]
+     ]
+    },
+    {
+     "b": "Amber",
+     "t": "nerf",
+     "l": [
+      [
+       "Dancing Flames, ventetid",
+       14,
+       20,
+       " sek."
+      ],
+      [
+       "Fire Starters, ventetid",
+       24,
+       28,
+       " sek."
+      ],
+      [
+       "Super, skade over tid",
+       480,
+       400
+      ],
+      [
+       "Hypercharge, radius på Super",
+       1600,
+       1200
+      ]
+     ]
+    },
+    {
+     "b": "Max",
+     "t": "nerf",
+     "l": [
+      [
+       "Sneaky Sneakers, ventetid",
+       18,
+       24,
+       " sek."
+      ],
+      [
+       "Sneaky Sneakers varer",
+       3,
+       2,
+       " sek."
+      ],
+      [
+       "Super Charged, skjold varer",
+       4,
+       3,
+       " sek."
+      ],
+      [
+       "Super lader 23 % langsommere, når hun går"
+      ]
+     ]
+    },
+    {
+     "b": "Wendy",
+     "t": "nerf",
+     "l": [
+      [
+       "Skuddene er 20 % mindre"
+      ],
+      [
+       "Wind-Powered, rækkevidde",
+       15,
+       10
+      ],
+      [
+       "Slowing Shield, hvor meget fjender sænkes",
+       20,
+       15,
+       " %"
+      ]
+     ]
+    },
+    {
+     "b": "Ash",
+     "t": "nerf",
+     "l": [
+      [
+       "Super lader 15 % langsommere"
+      ],
+      [
+       "Får 40 % mindre Super af sin egen Super"
+      ]
+     ]
+    },
+    {
+     "b": "Maisie",
+     "t": "nerf",
+     "l": [
+      [
+       "Angreb",
+       1500,
+       1360
+      ]
+     ]
+    },
+    {
+     "b": "Pierce",
+     "t": "nerf",
+     "l": [
+      [
+       "Sidste skud",
+       1500,
+       1400
+      ]
+     ]
+    },
+    {
+     "b": "Nori",
+     "t": "nerf",
+     "l": [
+      [
+       "Super, skade pr. fisk",
+       4,
+       3,
+       " %"
+      ]
+     ]
+    },
+    {
+     "b": "Colette",
+     "t": "nerf",
+     "l": [
+      [
+       "Hypercharge: andet skud giver 75 % mindre Super"
+      ]
+     ]
+    },
+    {
+     "b": "Brock",
+     "t": "nerf",
+     "l": [
+      [
+       "Hypercharge lader 28 % langsommere"
+      ],
+      [
+       "More Rockets, fart (Buffie)",
+       30,
+       20,
+       " %"
+      ],
+      [
+       "Rocket No. 4, ventetid på langt skud (Buffie)",
+       6,
+       8,
+       " sek."
+      ]
+     ]
+    },
+    {
+     "b": "Rico",
+     "t": "nerf",
+     "l": [
+      [
+       "Robo Retreat, fart",
+       35,
+       25,
+       " %"
+      ],
+      [
+       "Robo Retreat, maks. fart (Buffie)",
+       50,
+       40,
+       " %"
+      ],
+      [
+       "Multiball, hvor meget fjender sænkes (Buffie)",
+       30,
+       20,
+       " %"
+      ]
+     ]
+    },
+    {
+     "b": "Surge",
+     "t": "mix",
+     "l": [
+      [
+       "Hypercharge giver ikke længere level 5 med det samme"
+      ],
+      [
+       "Skyder hurtigere, tid pr. angreb",
+       470,
+       400,
+       " ms"
+      ],
+      [
+       "Power Shield, ventetid",
+       22,
+       18,
+       " sek."
+      ],
+      [
+       "Power Shield, ventetid du får igen (Buffie)",
+       50,
+       30,
+       " %"
+      ]
+     ]
+    },
+    {
+     "b": "Cosmo",
+     "t": "mix",
+     "l": [
+      [
+       "Liv",
+       3400,
+       3600
+      ],
+      [
+       "Telescope Trap, ventetid",
+       20,
+       24,
+       " sek."
+      ],
+      [
+       "Telescope Trap, størrelse",
+       1300,
+       1000
+      ]
+     ]
+    },
+    {
+     "b": "Damian",
+     "t": "mix",
+     "l": [
+      [
+       "Almindeligt slag",
+       700,
+       800
+      ],
+      [
+       "Ildslag",
+       800,
+       880
+      ],
+      [
+       "Super, fart på hoppet",
+       3000,
+       2400
+      ]
+     ]
+    },
+    {
+     "b": "Squeak",
+     "t": "mix",
+     "l": [
+      [
+       "Angreb",
+       1160,
+       1280
+      ],
+      [
+       "Super",
+       1000,
+       1100
+      ],
+      [
+       "Chain Reaction, ekstra skade",
+       15,
+       10,
+       " %"
+      ]
+     ]
+    },
+    {
+     "b": "Kit",
+     "t": "mix",
+     "l": [
+      [
+       "Skaden fra Super falder nu efter 0,75 og 1,5 sek. i stedet for 1 og 2"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "kalender": [
+  {
+   "fra": "2026-12-21",
+   "til": "2026-12-31",
+   "titel": "Rey og Ruby",
+   "tekst": "Release-event for den af de to, du ikke valgte. Du får en boks for hver to sejre.",
+   "sikker": false
+  },
+  {
+   "fra": "2026-12-03",
+   "til": "2027-01-07",
+   "titel": "Brawlidays, sæson 57",
+   "tekst": "Nuværende Brawl Pass. Derefter kommer sæson 58.",
+   "sikker": false
+  },
+  {
+   "fra": "2027-01-16",
+   "til": "2027-01-17",
+   "titel": "BSC Invitational",
+   "tekst": "Første store turnering i 2027.",
+   "sikker": true
+  },
+  {
+   "fra": "2026-12-17",
+   "til": "2027-01-21",
+   "titel": "Ranked sæson 52",
+   "tekst": "Når den slutter, falder alle to ranks.",
+   "sikker": true
+  }
+ ],
+ "nyheder": [
+  {
+   "dato": "2026-12-22",
+   "type": "klub",
+   "titel": "Mega Tree afløste Mega Pig i julen",
+   "tekst": "Klub-eventet kørte 22.-25. december med 3 billetter om dagen til hvert medlem. Mega Pig ventes tilbage i januar."
+  },
+  {
+   "dato": "2026-12-21",
+   "type": "brawler",
+   "titel": "Den sidste af Rey og Ruby kan låses op",
+   "tekst": "Valgte du Rey i julekalenderen, kan du nu vinde Ruby, og omvendt. Du får en boks for hver to sejre, og 14 bokse giver brawleren."
+  },
+  {
+   "dato": "2026-12-17",
+   "type": "ranked",
+   "titel": "Ranked sæson 52 er i gang",
+   "tekst": "Seks nye gratis brawlers på højeste niveau, blandt andre Edgar. Sæsonen slutter 21. januar."
+  },
+  {
+   "dato": "2026-12-12",
+   "type": "brawler",
+   "titel": "Rey og Ruby er ude",
+   "tekst": "Kongen og dronningen af Toyland er de første brawlers, der er lavet til at spille sammen. De healer hinanden og løber hurtigere mod hinanden."
+  },
+  {
+   "dato": "2026-12-10",
+   "type": "event",
+   "titel": "Jingle Brawls",
+   "tekst": "Vind kampe gennem flere baner for at pynte juletræet. Hver brawler kan kun bruges én gang pr. forsøg."
+  },
+  {
+   "dato": "2026-12-03",
+   "type": "saeson",
+   "titel": "Sæson 57: Brawlidays",
+   "tekst": "Julesæson med skins til Squeak og Draco i Brawl Pass, julekalender og den nye gamemode Counterlight."
+  },
+  {
+   "dato": "2026-11-22",
+   "type": "esport",
+   "titel": "Natus Vincere vandt World Finals",
+   "tekst": "NAVI slog FUT Esports 4-3 i finalen i Tokyo. Colonel Ruffs var mest valgt, og Lou var mest bannet."
+  },
+  {
+   "dato": "2026-11-19",
+   "type": "brawler",
+   "titel": "Thunder Frogs er ude",
+   "tekst": "Tre frøer i én legendary brawler. De laver en trekant af strøm og kan samle sig til én kæmpefrø."
+  },
+  {
+   "dato": "2026-11-03",
+   "type": "ranked",
+   "titel": "Ranked blev lavet om",
+   "tekst": "Ranked åbner nu ved 5.000 trofæer, alle brawlers skal være Power 11, og du falder kun to ranks ved ny sæson i stedet for seks."
+  },
+  {
+   "dato": "2026-11-03",
+   "type": "event",
+   "titel": "Nye gamemodes",
+   "tekst": "Mega Showdown med 20 spillere, Counterlight og Super Hockey kom med november-opdateringen."
+  },
+  {
+   "dato": "2026-11-03",
+   "type": "brawler",
+   "titel": "Nye Buffies og Hypercharges",
+   "tekst": "Buffies til Mr. P, Lou, Gale, Mandy, Chester og Berry. Hypercharge til Cosmo og Vince."
+  }
+ ]
+}

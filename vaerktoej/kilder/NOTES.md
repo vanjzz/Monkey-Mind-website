@@ -1,0 +1,11 @@
+# Data notes (collected 28 Dec 2026)
+- Ranked per mode: brawllab.gg/tier-list/{gem-grab,brawl-ball,heist,knockout,hot-zone,bounty}. 616,024 ranked matches, 24 maps, last 20 days, "top players worldwide", updated 27 Dec 2026. Rows under 500 games not listed.
+- Solo Showdown: brawlmetrics.gg/tier-list/showdown. 2,980,969 battles, 28 Dec 2026, rate = top-4 finish rate, all trophy levels.
+- World Finals 20-22 Nov 2026 Tokyo: brawlstats.org/en/wf. 24 matches, 91 sets, 83 brawlers seen. Champion Natus Vincere 4:3 FUT Esports. Transcription re-computed = page totals (15/15 brawlers match).
+- Balance: supercell.com release notes November 2026 (3 Nov update + 11 Nov maintenance). No balance patch in December per brawlguide.com check 22 Dec.
+- Per map ranked best (trophycoach.com, 384,002 soloRanked games 19 Nov-16 Dec 2026)
+- Trophy table: boostingmarket.com guide (8 Dec 2026) quoting Brawl Stars Wiki Trophies page.
+- Club: brawlify.com/club/2QVYJ8QRC snapshot 28 Dec 2026: 3,361,516 trophies, 29/30, type Open, required 100K. Description newest: "Welcome to Monkey Mind|DK/GB|23/24 Top 2 DK|Full pig everytime|Online club|Discord:TbH6ctCV6|Alle ma join disc|115k+"
+- Mega Pig: 6 Golden Tickets per member, 5 stages x 16 wins = 80 wins (brawlguide.com, community documented). Mega Tree Dec 22-25: 3 tickets/day, 1 present per 16 wins.
+- Dates: Season 57 Brawlidays 3 Dec 2026 - 7 Jan 2027. Ranked season 52 started 17 Dec, next reset 21 Jan 2027. Rey/Ruby free pick 12-16 Dec, release event for the other from 21 Dec (reported until 31 Dec). Jingle Brawls from 10 Dec. Thunder Frogs 19 Nov. BSC Invitational 16-17 Jan 2027. Next Brawl Talk not announced.
+- API: https://api.brawlapi.com/v1/brawlers (CORS *, no key, 109 entries, ids up to 16000110; missing 111 Thunder Frogs, 112 Rey, 113 Ruby). Images https://cdn.brawlify.com/brawlers/borderless/{id}.png (all incl. 111-113)

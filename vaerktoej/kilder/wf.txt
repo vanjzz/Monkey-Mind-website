@@ -1,0 +1,115 @@
+# NAVI-FUT
+Hard Rock Mine|2:0|NAVI|Ruffs,Surge,Pearl|Edgar,Mortis,Nori|FUT|Squeak,Sprout,Gus|Mr. P,Lou,Stu
+Pinhole Punt|1:2|NAVI|Colette,Otis,Ruffs|Stu,Gale,Lou|FUT|Surge,Max,Emz|Moe,Chester,Lumi
+Layer Cake|1:2|NAVI|Najia,Mina,Stu|Berry,Surge,Willow|FUT|Ruffs,Edgar,Brock|Surge,Lou,Mr. P
+Open Business|0:2|NAVI|Colette,Emz,Hank|Sirius,Lumi,Berry|FUT|Barley,Chester,Surge|Lou,Gray,Ruffs
+Out in the Open|2:1|NAVI|Gene,Max,Brock|Lou,Pearl,Gus|FUT|Byron,R-T,Angelo|Piper,Mina,Najia
+Safe Zone|2:1|NAVI|Ruffs,Pierce,Nori|Colt,Otis,Brock|FUT|Penny,Byron,Melodie|Colette,Chuck,Lou
+# TE-FUT
+Hard Rock Mine|1:2|TE|Janet,Ash,Nori|Mr. P,Rico,Lou|FUT|Lumi,Gus,Surge|Ruffs,Stu,Glowy
+Ring of Fire|2:0|TE|Penny,Chester,Cosmo|Berry,Lou,Surge|FUT|Nori,Griff,Ruffs|Juju,Lumi,Surge
+Layer Cake|0:2|TE|Najia,Surge,Nori|Berry,Lou,Mandy|FUT|Angelo,Rico,Willow|Edgar,Brock,Alli
+Pinhole Punt|1:2|TE|Otis,Surge,Griff|Emz,Lou,Rico|FUT|Spike,Alli,Gale|Chester,Lumi,Berry
+# FUT-ZETA
+Hard Rock Mine|2:0|FUT|Gus,Chester,Nori|Kit,Moe,8-Bit|ZETA|Nita,Ruffs,Janet|Lou,8-Bit,Surge
+Pinhole Punt|2:1|FUT|Chester,Otis,Griff|Moe,Lumi,Surge|ZETA|Rico,El Primo,Max|Surge,Emz,Lou
+Out in the Open|2:0|FUT|Angelo,Gene,Gus|Piper,Leon,Glowy|ZETA|Darryl,Kit,Lou|Brock,Najia,Mandy
+# HMBLE-ZETA
+Hard Rock Mine|0:2|HMBLE|Melodie,Otis,Sirius|Chester,Ruffs,Gale|ZETA|Kit,Janet,Nita|Surge,8-Bit,Lou
+Kaboom Canyon|0:2|HMBLE|Kaze,Lola,Brock|Finx,Angelo,Alli|ZETA|Clancy,Colt,Glowy|Melodie,8-Bit,Finx
+Ring of Fire|2:1|HMBLE|Gale,Mr. P,Surge|Squeak,Berry,Glowy|ZETA|Penny,Chester,Ruffs|Lou,Finx,8-Bit
+Dry Season|0:2|HMBLE|Najia,Charlie,Edgar|Gene,Mr. P,Melodie|ZETA|Doug,Kaze,Byron|R-T,Lou,Mandy
+# TTM-FUT
+Hard Rock Mine|0:2|TTM|Janet,Ruffs,Ash|Surge,8-Bit,Colette|FUT|Lumi,Chester,Gus|Melodie,Lou,Surge
+Out in the Open|0:2|TTM|Piper,Leon,Gus|Pearl,Squeak,Mina|FUT|Ruffs,Eve,R-T|Brock,Angelo,Najia
+Hot Potato|0:2|TTM|Squeak,Colette,Byron|Lou,Amber,Melodie|FUT|Gus,Brock,Berry|Melodie,Surge,Edgar
+# NAVI-TE UF
+Dry Season|0:2|NAVI|Mina,Gus,Colette|Mandy,Bolt,Berry|TE|Mr. P,Edgar,Lou|Brock,Byron,Najia
+Belle's Rock|2:0|NAVI|Lou,Mina,Kit|Mandy,Gene,Berry|TE|Buster,Max,Brock|Najia,Mandy,Rico
+Kaboom Canyon|2:0|NAVI|Colette,Nori,Crow|Colt,Cosmo,Glowy|TE|Otis,Alli,8-Bit|Lou,Griff,Lola
+Open Business|2:0|NAVI|Gale,Emz,Gray|Berry,Lumi,Lou|TE|8-Bit,Stu,Griff|Lumi,Colette,Ruffs
+# ZETA-TRB
+Hard Rock Mine|1:2|ZETA|Penny,Colette,Ruffs|Janet,Otis,Nori|TRB|Sirius,8-Bit,Edgar|Amber,Rico,Lou
+Kaboom Canyon|2:0|ZETA|Colette,Lou,Kaze|Finx,Alli,Chuck|TRB|Angelo,Glowy,Colt|Nori,8-Bit,Amber
+Open Business|2:0|ZETA|Emz,Hank,Gray|Colette,Griff,Surge|TRB|Bull,Chester,Ruffs|Amber,Lou,Colette
+Pinhole Punt|2:1|ZETA|Chester,Rico,Gale|Surge,Amber,Lou|TRB|El Primo,Max,Emz|Colette,Moe,Amber
+# FUT-BH
+Hideout|2:0|FUT|Brock,Kaze,Byron|Glowy,Najia,Belle|BH|Max,Gus,Mandy|Angelo,Gene,Mina
+Hot Potato|1:2|FUT|Ruffs,Griff,Colette|Kaze,Chuck,Lumi|BH|Najia,Brock,Emz|Rico,Colt,Lou
+Hard Rock Mine|2:0|FUT|Surge,Janet,Squeak|Kit,Lou,Mr. P|BH|Chester,Gus,Rico|Ruffs,8-Bit,Mr. P
+Ring of Fire|2:0|FUT|Berry,8-Bit,Otis|Cosmo,Lou,Glowy|BH|Damian,Lumi,Gale|Colette,Ruffs,Surge
+# TTM-TE
+Kaboom Canyon|0:2|TTM|Kaze,8-Bit,Lou|Glowy,Nori,Colt|TE|Alli,Finx,Brock|Nori,Melodie,Amber
+Triple Dribble|0:2|TTM|Moe,Barley,Chester|Berry,Willow,Surge|TE|Nori,Larry & Lawrie,Otis|Lou,Melodie,Amber
+Layer Cake|2:0|TTM|Surge,Squeak,Shade|Lou,Melodie,Amber|TE|Edgar,Gus,Berry|Brock,Hank,Alli
+Hard Rock Mine|1:2|TTM|Surge,Stu,Nori|Lou,Melodie,Amber|TE|Ruffs,Ash,Janet|Max,Sirius,Rosa
+# NAVI-HMBLE
+Open Business|2:0|NAVI|Ruffs,Gale,Colt|Colette,Lou,Amber|HMBLE|Nori,Sirius,Chester|Griff,Stu,Hank
+Kaboom Canyon|2:0|NAVI|Lola,Brock,Byron|8-Bit,Colette,Amber|HMBLE|Angelo,Belle,Griff|Alli,Kaze,Colt
+Beach Ball|0:2|NAVI|Amber,Larry & Lawrie,Stu|Starr Nova,Nori,Edgar|HMBLE|Ziggy,Squeak,Moe|Rico,Lou,Ruffs
+Deathcap Trap|2:0|NAVI|8-Bit,Rico,Chester|Colette,Stu,Nori|HMBLE|Squeak,Gus,Moe|Lou,Colette,Ruffs
+# TRB-TE
+Out in the Open|1:2|TRB|Squeak,Brock,8-Bit|Angelo,Mandy,Najia|TE|Gene,Mina,Max|Piper,Kit,Najia
+Dry Season|0:2|TRB|Mina,Angelo,Griff|Belle,Max,Byron|TE|Penny,Gus,Berry|Najia,Lou,Mandy
+Safe Zone|0:2|TRB|Mandy,Berry,Bull|Chuck,Max,8-Bit|TE|Lou,Kaze,Colt|8-Bit,Nori,Colette
+# ZETA-TTM
+Pinhole Punt|2:1|ZETA|Moe,Lumi,Hank|Spike,Surge,El Primo|TTM|Edgar,Chester,Max|Lou,Emz,Amber
+Kaboom Canyon|2:0|ZETA|8-Bit,Angelo,Alli|Chuck,Nori,Lou|TTM|Kaze,Finx,Amber|Otis,Chuck,Lou
+Hideout|0:2|ZETA|Amber,Belle,Bolt|Lou,Mandy,Najia|TTM|Max,Piper,Mr. P|Mina,Mortis,Kaze
+Out in the Open|0:2|ZETA|Lou,Najia,Leon|8-Bit,Mr. P,Squeak|TTM|Brock,Pearl,Piper|Mandy,Mina,Angelo
+Ring of Fire|0:2|ZETA|Cosmo,Griff,Ruffs|Finx,Amber,Lou|TTM|Juju,8-Bit,Alli|Glowy,Squeak,Finx
+# BH-HMBLE
+Hideout|1:2|BH|Belle,Glowy,Max|Angelo,Najia,Mandy|HMBLE|Piper,Lou,Melodie|Bolt,Mina,Byron
+Safe Zone|1:2|BH|Brock,Otis,Surge|8-Bit,Angelo,Mandy|HMBLE|Max,Colt,Melodie|Rico,Angelo,Lou
+Ring of Fire|0:2|BH|Surge,Berry,Lumi|Chester,8-Bit,Ruffs|HMBLE|Squeak,Mr. P,Gale|Amber,Lou,Glowy
+# FUT-NAVI
+Beach Ball|0:2|FUT|Ruffs,Lou,Griff|El Primo,Nori,Moe|NAVI|Lumi,Chester,Willow|Stu,Gale,Amber
+Hideout|2:1|FUT|Gene,Brock,Gus|Kaze,Mortis,Angelo|NAVI|Piper,Amber,Belle|Mina,Mandy,Najia
+Hot Potato|2:1|FUT|Ruffs,Otis,Colt|Chuck,Nori,Colette|NAVI|Carl,Amber,Maisie|Griff,Lou,Gale
+Belle's Rock|0:2|FUT|Angelo,Piper,Colt|Mina,Edgar,Gray|NAVI|Nani,Brock,Gus|Lou,Mandy,Najia
+Ring of Fire|0:2|FUT|Finx,Otis,Stu|Lou,8-Bit,Amber|NAVI|Chester,Juju,Griff|Cosmo,Ruffs,Colette
+# NAVI-NOVO
+Belle's Rock|2:0|NAVI|Brock,Mina,Gus|Mandy,Rico,Najia|NOVO|Sprout,R-T,Darryl|Gene,Gray,Kit
+Hot Potato|2:0|NAVI|Nori,Surge,Nita|Maisie,Otis,Carl|NOVO|Bibi,Rico,Cordelius|Amber,Chuck,Lou
+Pinhole Punt|2:1|NAVI|Colette,Alli,Ruffs|Chester,Moe,Rico|NOVO|Ash,Gale,Surge|Lou,Amber,Stu
+# CR-NOVO
+Out in the Open|0:2|CR|Najia,Lou,Gray|Pearl,Mr. P,Piper|NOVO|Darryl,Belle,Leon|Mandy,Angelo,R-T
+Hideout|1:2|CR|Gus,Mr. P,Brock|Bolt,Mortis,Leon|NOVO|Edgar,Byron,Gene|Belle,Mandy,Najia
+Open Business|2:0|CR|Gale,Emz,Barley|Hank,Nori,Edgar|NOVO|Stu,Berry,Finx|Colette,Lou,Griff
+Hard Rock Mine|0:2|CR|Chester,Rico,Gus|El Primo,Buzz,Kit|NOVO|Surge,Stu,Nori|Ruffs,Lou,Mr. P
+# NAVI-TE group
+Out in the Open|2:1|NAVI|Gus,Amber,Eve|Najia,Mandy,Brock|TE|Jae-Yong,Lou,Angelo|Najia,8-Bit,Byron
+Crystal Arcade|0:2|NAVI|8-Bit,Ruffs,Sirius|Moe,Colette,Nori|TE|Glowy,Lumi,Ash|Rico,Lou,Amber
+Hideout|1:2|NAVI|Belle,Amber,Gray|Cosmo,Mandy,Najia|TE|Angelo,Byron,Mina|Najia,Gene,Jae-Yong
+Ring of Fire|1:2|NAVI|Stu,8-Bit,Gale|Lou,Glowy,Amber|TE|Nori,Colette,Cosmo|Gray,Mr. P,Ruffs
+# TE-NOVO
+Kaboom Canyon|2:0|TE|Colt,Glowy,Alli|Nori,Amber,Colette|NOVO|Lola,Surge,Finx|Griff,Lumi,8-Bit
+Goldarm Gulch|2:0|TE|Gene,Edgar,Squeak|Najia,R-T,Brock|NOVO|Bolt,Charlie,Amber|Angelo,Mandy,Rico
+Ring of Fire|2:0|TE|8-Bit,Colette,Mr. P|Amber,Lou,Finx|NOVO|Pierce,Stu,Chester|Ruffs,Griff,Cosmo
+# CR-NAVI
+Ring of Fire|2:1|CR|Emz,Finx,Draco|Amber,Gale,Lou|NAVI|Chuck,Griff,Ruffs|8-Bit,Berry,Colette
+Safe Zone|1:2|CR|Brock,Colt,Otis|Kaze,Penny,Nori|NAVI|Angelo,Belle,Chuck|8-Bit,Amber,Colette
+Pinhole Punt|1:2|CR|Emz,Leon,Rico|Gale,Amber,Lou|NAVI|Griff,Otis,Stu|Ruffs,Moe,8-Bit
+Deathcap Trap|0:2|CR|Janet,Sirius,Penny|Amber,Gale,Lou|NAVI|Stu,Gus,Ruffs|Nori,Rico,8-Bit
+# TTM-TH
+Crystal Arcade|2:0|TTM|Colette,Amber,Janet|Lou,Gus,Nori|TH|8-Bit,Stu,Ruffs|Mr. P,Max,Griff
+Kaboom Canyon|2:0|TTM|Angelo,Colt,8-Bit|Nori,Lou,Glowy|TH|Otis,Kaze,Belle|Colette,Amber,Finx
+Triple Dribble|2:1|TTM|Max,Hank,Lumi|Nori,Barley,Willow|TH|Colette,Larry & Lawrie,Chester|Amber,Lou,Moe
+# TH-RED
+Hideout|2:1|TH|Angelo,Gene,Max|Najia,Mortis,Mandy|RED|Brock,Belle,Kaze|Mina,Leon,R-T
+Belle's Rock|2:1|TH|R-T,Gray,Mandy|Charlie,Piper,Brock|RED|Gus,Angelo,Mina|Brock,Najia,Rico
+Hard Rock Mine|2:0|TH|Chester,Nori,Lumi|Colette,Janet,Ruffs|RED|Bull,Max,Sirius|Lou,8-Bit,Rico
+# HMBLE-TTM
+Hard Rock Mine|1:2|HMBLE|Colette,Chester,El Primo|Ruffs,Mr. P,Melodie|TTM|Moe,Stu,Surge|Lou,Ruffs,Mr. P
+Goldarm Gulch|2:1|HMBLE|R-T,Mr. P,Gray|Piper,Gene,Brock|TTM|Belle,Lou,Leon|Angelo,Mandy,Najia
+Dueling Beetles|2:0|HMBLE|Emz,Berry,8-Bit|Amber,Lou,Hank|TTM|Melodie,Lumi,Finx|Griff,Chester,Barley
+Beach Ball|2:1|HMBLE|Melodie,Larry & Lawrie,Otis|Moe,Starr Nova,Hank|TTM|Stu,Willow,Chester|Lou,Amber,Surge
+# RED-TTM
+Kaboom Canyon|1:2|RED|Kaze,Amber,Lumi|Colette,Nori,8-Bit|TTM|Carl,Colt,Finx|Nori,Lou,Otis
+Crystal Arcade|2:0|RED|Janet,Mortis,El Primo|Surge,Lou,Amber|TTM|Buzz,Otis,Ruffs|Starr Nova,Ash,Stu
+Beach Ball|1:2|RED|Lumi,Willow,Ash|Larry & Lawrie,Ziggy,Barley|TTM|Stu,Moe,Edgar|Lou,Amber,Surge
+Out in the Open|0:2|RED|Byron,Eve,8-Bit|Brock,Mandy,Najia|TTM|Piper,Pearl,Angelo|Mina,Max,R-T
+# HMBLE-TH
+Kaboom Canyon|2:1|HMBLE|Finx,Lumi,Chester|Glowy,Griff,Kaze|TH|Angelo,Chuck,Otis|Amber,Melodie,Colt
+Goldarm Gulch|2:1|HMBLE|R-T,Ziggy,Ollie|Gene,Brock,Piper|TH|Gray,Gus,Squeak|Najia,Mandy,Angelo
+Open Business|2:0|HMBLE|Berry,Chester,Sirius|Hank,Lou,Amber|TH|Surge,Ruffs,Finx|Gale,Griff,Barley
