@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [vaerktoej/opdater.mjs, vaerktoej/hent_nyt.py, .github/workflows/tal.yml]
+    paths: [vaerktoej/opdater.mjs, vaerktoej/hent_nyt.py, vaerktoej/hent_skade.py, .github/workflows/tal.yml]
 
 permissions:
   contents: write
@@ -31,6 +31,8 @@ jobs:
           restore-keys: kampe-
       - name: Læs Supercells nyheder
         run: python3 vaerktoej/hent_nyt.py
+      - name: Læs skade og liv på wikien
+        run: python3 vaerktoej/hent_skade.py
       - name: Spørg Brawl Stars
         env:
           BRAWL_API_KEY: ${{ secrets.BRAWL_API_KEY }}
