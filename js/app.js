@@ -356,8 +356,8 @@ const plus=n=>(n>0?'+':n<0?'−':'')+tal(Math.abs(n));
 const medaljer=g=>{const n=(D.klub.vindere||[]).filter(v=>v.g===g).length;return n?`<span class="medalje" role="img" aria-label="Har været Ugens abe ${n===1?'én gang':n+' gange'}" title="Ugens abe">${MEDALJE}${n>1?`×${n}`:''}</span>`:''};
 const spiller=(m,med=true)=>`<a href="https://brawlify.com/player/${m.g}" rel="noopener">${esc(m.n)}</a>${med?medaljer(m.g):''}`;
 const bane=(R,m,i)=>{
-  const p=i<5&&m.d>0?i+1:0;
-  return `<li${p?` class="p${p}"`:''}><span class="nr">${i+1}</span><span class="hvem">${spiller(m)}<small>${tal(m.t)} i alt</small></span><span class="lob" aria-hidden="true"><i style="--x:${R.top?(Math.max(0,m.d)/R.top).toFixed(4):0};--n:${i}">${LOEBER(p===1)}</i></span><span class="tal ${m.d<0?'ned':''}">${plus(m.d)}</span></li>`;
+  const p=i<5&&m.d>0?i+1:0,x=R.top?Math.max(0,m.d)/R.top:0;
+  return `<li${p?` class="p${p}"`:''}><span class="nr">${i+1}</span><span class="lob"><span class="abe-l${m.i?' pic':''}" style="--x:${x.toFixed(4)};--n:${i}">${LOEBER(p===1)}${m.i?`<img src="${CDN}profile-icons/regular/${m.i}.png" alt="" width="40" height="40" decoding="async" onerror="this.parentNode.classList.remove('pic');this.remove()">`:''}<span class="navn${x>.5?' bag':''}"><span>${spiller(m)}</span><small>${tal(m.t)} i alt</small></span></span></span><span class="tal ${m.d<0?'ned':''}">${plus(m.d)}</span></li>`;
 };
 const loebTeaser=()=>{
   const R=ugensLoeb();
