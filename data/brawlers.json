@@ -5,8 +5,8 @@
 "slug": "shelly",
 "cls": "Damage Dealer",
 "rar": 1,
-"a": "Shelly fyrer en bred byge af hagl af. Jo flere hagl der rammer, jo større er skaden.",
-"s": "Et kæmpe skud, der smadrer både vægge og fjender. Dem, der overlever, bliver skubbet tilbage.",
+"a": "Shelly fires a wide burst of pellets. The more pellets that hit, the bigger the damage.",
+"s": "A massive blast that destroys both walls and enemies. Anyone who survives gets knocked back.",
 "tip": "Vent i en busk, til fjenden er helt tæt på. Gem Super til en tank, der løber mod dig."
 },
 {
@@ -15,8 +15,8 @@
 "slug": "colt",
 "cls": "Damage Dealer",
 "rar": 2,
-"a": "Colt skyder seks lige skud på lang afstand med sine revolvere.",
-"s": "En lang byge af kugler, der når ekstra langt og ødelægger vægge.",
+"a": "Colt fires six straight, long-range shots from his revolvers.",
+"s": "A long burst of bullets that reaches extra far and destroys walls.",
 "tip": "Gå til siden i samme takt som fjenden, så hele striben rammer. I Heist åbner Super vejen ind til pengeskabet."
 },
 {
@@ -25,8 +25,8 @@
 "slug": "bull",
 "cls": "Tank",
 "rar": 2,
-"a": "Bulls dobbeltløbede haglgevær gør enorm skade, men kun helt tæt på.",
-"s": "Bull sænker hovedet og stormer gennem alt på sin vej. Han skader fjender undervejs og gør dem langsomme til sidst.",
+"a": "Bull's double-barreled shotgun deals huge damage, but only up close.",
+"s": "Bull lowers his head and charges through everything in his way. He damages enemies as he goes and slows them at the end.",
 "tip": "Brug buske og vægge til at komme tæt på. Gem Super til at angribe med eller stikke af."
 },
 {
@@ -35,8 +35,8 @@
 "slug": "brock",
 "cls": "Marksman",
 "rar": 2,
-"a": "Brock affyrer en raket, der når rigtig langt og sætter ild til jorden.",
-"s": "En regn af raketter, der rammer både fjender og vægge.",
+"a": "Brock launches a rocket that flies really far and sets the ground on fire.",
+"s": "A barrage of rockets that hits both enemies and walls.",
 "tip": "Skyd dér, hvor fjenden er på vej hen, og hold afstand. Bedst på åbne kort."
 },
 {
@@ -45,8 +45,8 @@
 "slug": "rico",
 "cls": "Damage Dealer",
 "rar": 3,
-"a": "Ricos kugler hopper på vægge og når længere, hver gang de gør det. Så kan han ramme fjender i skjul.",
-"s": "En lang byge af kugler, der går gennem fjender og hopper på vægge.",
+"a": "Rico's bullets bounce off walls and gain range with each bounce, so he can hit enemies behind cover.",
+"s": "A long burst of bullets that pierces enemies and bounces off walls.",
 "tip": "Vælg kort med mange vægge og smalle gange. Skyd ind i hjørner, hvor fjenden føler sig sikker."
 },
 {
@@ -55,8 +55,8 @@
 "slug": "spike",
 "cls": "Damage Dealer",
 "rar": 6,
-"a": "Spike skyder en lille kaktus, der eksploderer og sender pigge ud til alle sider.",
-"s": "Spike kaster en tornet granat. Fjender i området tager skade og bliver langsomme.",
+"a": "Spike fires a small cactus that explodes and shoots spikes in all directions.",
+"s": "Spike throws a thorny grenade. Enemies in the area take damage and are slowed.",
 "tip": "Sigt lige bag fjenden, så piggene rammer tilbage. Smid Super dér, hvor de skal igennem."
 },
 {
@@ -65,8 +65,8 @@
 "slug": "barley",
 "cls": "Artillery",
 "rar": 2,
-"a": "Barley kaster en flaske, der går i stykker på jorden. Fjender tager skade, så længe de står i pølen.",
-"s": "Barley kaster en stribe brændende flasker, der dækker et stort område med ild.",
+"a": "Barley throws a bottle that shatters on the ground. Enemies take damage for as long as they stand in the puddle.",
+"s": "Barley hurls a string of burning bottles that covers a large area in flames.",
 "tip": "Stå bag en væg, og læg pøle, hvor fjenden skal hen. Hold øje med assassins, der vil hoppe på dig."
 },
 {
@@ -75,8 +75,8 @@
 "slug": "jessie",
 "cls": "Controller",
 "rar": 3,
-"a": "Jessie skyder en energikugle, der hopper videre og kan ramme op til tre fjender. Hvert hop gør 25 % mindre skade.",
-"s": "Jessie stiller et tårn op, der selv skyder efter fjender.",
+"a": "Jessie fires an energy orb that bounces on and can hit up to three enemies. Each bounce deals 25% less damage.",
+"s": "Jessie deploys a turret that shoots at enemies on its own.",
 "tip": "Stil tårnet bag en væg tæt på målet. Så laver det skade, mens du beskytter det."
 },
 {
@@ -85,8 +85,8 @@
 "slug": "nita",
 "cls": "Damage Dealer",
 "rar": 2,
-"a": "Nita sender en chokbølge afsted, der skader alle fjender, den går igennem.",
-"s": "Nita kalder en stor bjørn frem, som jager hendes fjender.",
+"a": "Nita sends out a shockwave that damages every enemy it passes through.",
+"s": "Nita summons a big bear that hunts down her enemies.",
 "tip": "Send bjørnen ind først, og følg efter den. Den er ekstra god mod throwers, der gemmer sig."
 },
 {
@@ -95,8 +95,8 @@
 "slug": "dynamike",
 "cls": "Artillery",
 "rar": 3,
-"a": "Dynamike kaster to stænger dynamit hen over vægge. Lunten er kort!",
-"s": "En stor tønde dynamit, der sprænger vægge væk og skubber de fjender, der overlever.",
+"a": "Dynamike lobs two sticks of dynamite over walls. The fuses are short!",
+"s": "A big barrel of dynamite that blows up walls and knocks back any enemies who survive.",
 "tip": "Kast derhen, hvor fjenden er om et sekund. Svær at lære, men stærk på kort med mange vægge."
 },
 {
@@ -105,8 +105,8 @@
 "slug": "el-primo",
 "cls": "Tank",
 "rar": 2,
-"a": "El Primo slår fire hurtige, brændende slag tæt på.",
-"s": "El Primo hopper højt op og lander med albuen først. Han skubber fjender væk og smadrer vægge.",
+"a": "El Primo throws four fast, fiery punches up close.",
+"s": "El Primo leaps high and lands elbow first. He knocks enemies away and smashes walls.",
 "tip": "Hop på snipere og throwers, når de har brugt deres skud. I Brawl Ball baner du vejen for holdet."
 },
 {
@@ -115,8 +115,8 @@
 "slug": "mortis",
 "cls": "Assassin",
 "rar": 5,
-"a": "Mortis dasher frem og svinger sin skovl. Er alle tre dashes klar, bliver det næste længere.",
-"s": "En sværm af vampyrflagermus, der skader fjender og giver Mortis liv.",
+"a": "Mortis dashes forward and swings his shovel. When all three dashes are ready, the next one is longer.",
+"s": "A swarm of vampire bats that damages enemies and heals Mortis.",
 "tip": "Vent, til fjenden har skudt tomt, og dash så ind. God mod throwers og snipere, dårlig mod tanks."
 },
 {
@@ -125,8 +125,8 @@
 "slug": "crow",
 "cls": "Assassin",
 "rar": 6,
-"a": "Crow kaster tre giftige dolke. Giften skader over tid og gør, at fjenden healer mindre.",
-"s": "Crow flyver op i luften og kaster en ring af giftige dolke, både når han letter, og når han lander.",
+"a": "Crow throws three poisoned daggers. The poison deals damage over time and makes the enemy heal less.",
+"s": "Crow flies into the air and throws a ring of poisoned daggers, both on takeoff and on landing.",
 "tip": "Giv alle gift hele tiden, så de ikke kan få liv tilbage. Gem Super til en fjende med lavt liv."
 },
 {
@@ -135,8 +135,8 @@
 "slug": "poco",
 "cls": "Support",
 "rar": 2,
-"a": "Poco spiller en lydbølge, der skader fjender og healer de venner, den rammer.",
-"s": "En melodi, der healer Poco og alle venner, den når. Den påvirker ikke fjender.",
+"a": "Poco plays a sound wave that damages enemies and heals the allies it hits.",
+"s": "A melody that heals Poco and every ally it reaches. It doesn't affect enemies.",
 "tip": "Spil ham sammen med en eller to tanks. Så er de næsten umulige at slå ihjel."
 },
 {
@@ -145,8 +145,8 @@
 "slug": "bo",
 "cls": "Controller",
 "rar": 4,
-"a": "Bo skyder tre eksploderende pile afsted.",
-"s": "Bo gemmer miner i jorden. Træder en fjende på dem, eksploderer de efter et øjeblik og skubber fjenden væk.",
+"a": "Bo shoots three exploding arrows.",
+"s": "Bo hides mines in the ground. When an enemy steps on them, they explode after a moment and knock the enemy back.",
 "tip": "Læg miner dér, hvor fjenden skal forbi: ved gem-minen, i zonen eller foran målet."
 },
 {
@@ -155,8 +155,8 @@
 "slug": "piper",
 "cls": "Marksman",
 "rar": 4,
-"a": "Piper skyder et snigskud med sin parasol. Skuddet gør mere skade, jo længere det flyver.",
-"s": "Piper hopper væk fra fjenden og efterlader granater på det sted, hun stod.",
+"a": "Piper fires a sniper shot from her parasol. The farther it flies, the more damage it deals.",
+"s": "Piper hops away from the enemy and leaves grenades where she was standing.",
 "tip": "Hold så stor afstand som muligt, og gem Super til at slippe væk. Undgå kort med mange buske."
 },
 {
@@ -165,8 +165,8 @@
 "slug": "pam",
 "cls": "Support",
 "rar": 4,
-"a": "Pam sprøjter metalskrot ud over et stort område.",
-"s": "Pam stiller et tårn op, der healer hende selv og de venner, der bliver i nærheden.",
+"a": "Pam sprays scrap metal over a wide area.",
+"s": "Pam deploys a turret that heals her and any allies who stay close to it.",
 "tip": "Sæt tårnet, hvor holdet står mest, og bliv i nærheden. Stærk, når I skal holde et område."
 },
 {
@@ -175,8 +175,8 @@
 "slug": "tara",
 "cls": "Damage Dealer",
 "rar": 5,
-"a": "Tara kaster tre tarotkort, der går gennem fjender.",
-"s": "Tara laver et sort hul, der trækker fjender ind til midten, så de støder hårdt sammen.",
+"a": "Tara throws three tarot cards that pierce enemies.",
+"s": "Tara creates a black hole that pulls enemies into the center and slams them together.",
 "tip": "Gem Super til, når flere fjender står tæt, og sig det til holdet, så I skyder samtidig."
 },
 {
@@ -185,8 +185,8 @@
 "slug": "darryl",
 "cls": "Tank",
 "rar": 3,
-"a": "Darryls to haglgeværer skyder lige efter hinanden og gør stor skade tæt på.",
-"s": "Darryl ruller frem i sin tønde. Han skubber fjender, tager mindre skade og hopper på vægge. Super lader op af sig selv.",
+"a": "Darryl's two shotguns fire one after the other and deal big damage up close.",
+"s": "Darryl rolls forward in his barrel. He knocks enemies back, takes less damage and bounces off walls. The Super charges over time.",
 "tip": "Rul ind, tøm begge geværer, og gå ud igen. Super kommer tilbage af sig selv, så brug den tit."
 },
 {
@@ -195,8 +195,8 @@
 "slug": "penny",
 "cls": "Controller",
 "rar": 3,
-"a": "Penny skyder en pose falsk guld. Rammer den en fjende, springer den, og mønterne rammer dem, der står bagved.",
-"s": "Penny stiller sin kanon op. Den skyder langt hen over vægge og sætter ild til jorden.",
+"a": "Penny fires a pouch of fake gold. If it hits an enemy, it bursts and the coins hit anyone standing behind.",
+"s": "Penny sets up her cannon. It shoots far over walls and sets the ground on fire.",
 "tip": "Sæt kanonen bag en væg, så fjenden ikke kan nå den. Skyd på den forreste for at ramme alle bagved."
 },
 {
@@ -205,8 +205,8 @@
 "slug": "frank",
 "cls": "Tank",
 "rar": 4,
-"a": "Frank er længe om at svinge hammeren, men slaget sender en chokbølge afsted. Han slår hurtigere, når han har mindre liv.",
-"s": "Et kæmpe slag, der smadrer vægge og stunner alle fjender, det rammer.",
+"a": "Frank is slow to swing his hammer, but the blow sends out a shockwave. He swings faster when he has less health.",
+"s": "A giant blow that smashes walls and stuns every enemy it hits.",
 "tip": "Gem Super til, når flere fjender står samlet. Bliver du selv stunnet midt i den, er den spildt."
 },
 {
@@ -215,8 +215,8 @@
 "slug": "gene",
 "cls": "Controller",
 "rar": 5,
-"a": "Gene skyder en kugle af magisk røg. Rammer den ikke nogen, deler den sig og spreder skaden.",
-"s": "En magisk hånd flyver ud af lampen. Rammer den en fjende, bliver fjenden trukket hen til Gene.",
+"a": "Gene fires a ball of magic smoke. If it hits no one, it splits up and spreads the damage.",
+"s": "A magic hand flies out of the lamp. If it hits an enemy, the enemy is pulled to Gene.",
 "tip": "Træk den fjende, der har flest gems eller stjerner. Hold dig bag holdet, og vent på chancen."
 },
 {
@@ -225,8 +225,8 @@
 "slug": "tick",
 "cls": "Artillery",
 "rar": 3,
-"a": "Tick kaster en klynge miner, der spreder sig og eksploderer, når nogen rører dem, eller efter et par sekunder.",
-"s": "Tick skyder sit hoved afsted. Det hopper hen til den nærmeste fjende og eksploderer.",
+"a": "Tick throws a cluster of mines that spreads out and explodes when touched, or after a couple of seconds.",
+"s": "Tick launches his own head. It bounces to the nearest enemy and explodes.",
 "tip": "Dæk området foran dig med miner hele tiden. Du har meget lidt liv, så lad ingen komme tæt på."
 },
 {
@@ -235,8 +235,8 @@
 "slug": "leon",
 "cls": "Assassin",
 "rar": 6,
-"a": "Leon kaster fire klinger. De gør mindre skade, jo længere de flyver.",
-"s": "Leon bliver usynlig i 6 sekunder. Angriber han, bliver han synlig igen, og fjender helt tæt på kan godt se ham.",
+"a": "Leon throws four blades. The farther they fly, the less damage they deal.",
+"s": "Leon turns invisible for 6 seconds. Attacking reveals him, and enemies right next to him can still see him.",
 "tip": "Brug usynlighed til at snige dig bag en svag fjende. Skyd først, når du står helt tæt på."
 },
 {
@@ -245,8 +245,8 @@
 "slug": "rosa",
 "cls": "Tank",
 "rar": 2,
-"a": "Rosa slår en hurtig serie af stærke slag med boksehandskerne.",
-"s": "Rosa får en hud af seje ranker, så hun tager 70 % mindre skade i 4 sekunder.",
+"a": "Rosa throws a quick series of strong punches with her boxing gloves.",
+"s": "Rosa grows a skin of tough vines and takes 70% less damage for 4 seconds.",
 "tip": "Slå Super til, lige før du går ind. Buske er dit hjem, især i Showdown."
 },
 {
@@ -255,8 +255,8 @@
 "slug": "carl",
 "cls": "Damage Dealer",
 "rar": 3,
-"a": "Carl kaster sin hakke som en boomerang. Når han griber den, kan han kaste igen.",
-"s": "Carl snurrer vildt rundt i et par sekunder og skader alle fjender omkring sig.",
+"a": "Carl throws his pickaxe like a boomerang. Once he catches it, he can throw it again.",
+"s": "Carl spins wildly for a couple of seconds and damages all enemies around him.",
 "tip": "Kast tæt på en væg, så kommer hakken hurtigere tilbage. Brug Super til at jage eller flygte."
 },
 {
@@ -265,8 +265,8 @@
 "slug": "bibi",
 "cls": "Tank",
 "rar": 4,
-"a": "Bibi svinger sit bat. Er hendes Home Run-bar fuld, skubber det næste slag fjender væk.",
-"s": "Bibi slår en tyggegummiboble afsted. Den hopper på vægge, går gennem fjender og kan ramme den samme flere gange.",
+"a": "Bibi swings her bat. When her Home Run bar is full, the next swing knocks enemies back.",
+"s": "Bibi bats a bubble of gum. It bounces off walls, pierces enemies and can hit the same one several times.",
 "tip": "Fyld baren, før du går ind, så du kan skubbe fjenden væk. Boblen er god i smalle gange."
 },
 {
@@ -275,8 +275,8 @@
 "slug": "8-bit",
 "cls": "Damage Dealer",
 "rar": 3,
-"a": "8-Bit skyder en byge af laserstråler, der spreder sig en smule.",
-"s": "8-Bit stiller et tårn op, som får alle venner i nærheden til at gøre mere skade.",
+"a": "8-Bit fires a burst of laser beams that spread out a little.",
+"s": "8-Bit sets up a turret that makes all nearby allies deal more damage.",
 "tip": "Stå ved dit eget boost, og bliv på afstand. I Heist smelter han pengeskabet."
 },
 {
@@ -285,8 +285,8 @@
 "slug": "sandy",
 "cls": "Controller",
 "rar": 6,
-"a": "Sandy kaster skarpe småsten, der går gennem fjender.",
-"s": "Sandy laver en sandstorm, der skjuler alle venner, som står inde i den, i 9 sekunder.",
+"a": "Sandy throws sharp pebbles that pierce enemies.",
+"s": "Sandy summons a sandstorm that hides all allies inside it for 9 seconds.",
 "tip": "Lav stormen, lige før holdet angriber eller skal holde zonen. Så ser fjenden jer for sent."
 },
 {
@@ -295,8 +295,8 @@
 "slug": "bea",
 "cls": "Marksman",
 "rar": 4,
-"a": "Bea skyder på lang afstand. Rammer hun, bliver det næste skud superladet og gør enorm skade.",
-"s": "En sværm af droner, der gør fjender langsomme.",
+"a": "Bea shoots at long range. If she hits, her next shot is supercharged and deals huge damage.",
+"s": "A swarm of drones that slows enemies.",
 "tip": "Ram først, og vent så på det rigtige øjeblik til det store skud. Med Super kan ingen løbe fra dig."
 },
 {
@@ -305,8 +305,8 @@
 "slug": "emz",
 "cls": "Controller",
 "rar": 4,
-"a": "Emz sprayer en sky af hårlak, der skader fjender, så længe de står i den.",
-"s": "Emz laver en giftig sky omkring sig, der skader fjender og gør dem langsomme.",
+"a": "Emz sprays a cloud of hairspray that damages enemies for as long as they stand in it.",
+"s": "Emz creates a toxic cloud around herself that damages and slows enemies.",
 "tip": "Hold fjenden for enden af din spray, ikke helt tæt på. Rigtig god mod tanks."
 },
 {
@@ -315,8 +315,8 @@
 "slug": "mr-p",
 "cls": "Controller",
 "rar": 5,
-"a": "Mr. P kaster en tung kuffert. Rammer den noget, hopper den videre og skader et område, når den lander.",
-"s": "Mr. P stiller en base op, der sender små robotportører ud for at angribe fjender.",
+"a": "Mr. P throws a heavy suitcase. If it hits something, it bounces on and damages an area where it lands.",
+"s": "Mr. P sets up a base that sends out little robot porters to attack enemies.",
 "tip": "Gem basen bag en væg. Portørerne tager fjendens skud, så holdet får fred."
 },
 {
@@ -325,8 +325,8 @@
 "slug": "max",
 "cls": "Support",
 "rar": 5,
-"a": "Max skyder mange hurtige skud og lader hurtigt igen.",
-"s": "Max og venner i nærheden løber hurtigere i en kort periode.",
+"a": "Max fires lots of quick shots and reloads fast.",
+"s": "Max and nearby allies move faster for a short time.",
 "tip": "Brug farten til at undvige og samle ting op. Tryk Super, når hele holdet skal ind eller ud."
 },
 {
@@ -335,8 +335,8 @@
 "slug": "jacky",
 "cls": "Tank",
 "rar": 3,
-"a": "Jacky får jorden til at ryste med sit trykluftbor og skader alle fjender tæt på.",
-"s": "Jacky borer et hul i jorden og trækker fjender ind til sig.",
+"a": "Jacky shakes the ground with her jackhammer and damages all enemies close to her.",
+"s": "Jacky drills a hole in the ground and pulls enemies toward her.",
 "tip": "Gå helt tæt på, og brug Super, når nogen prøver at løbe væk."
 },
 {
@@ -345,8 +345,8 @@
 "slug": "gale",
 "cls": "Controller",
 "rar": 4,
-"a": "Gale blæser en bred mur af snebolde mod fjenden.",
-"s": "Et kraftigt vindstød med sne, der skubber alle fjender tilbage.",
+"a": "Gale blows a wide wall of snowballs at the enemy.",
+"s": "A powerful gust of snowy wind that pushes all enemies back.",
 "tip": "Skub fjender væk fra målet, ud af zonen eller ind i giften. God til at stoppe tanks."
 },
 {
@@ -355,8 +355,8 @@
 "slug": "nani",
 "cls": "Marksman",
 "rar": 4,
-"a": "Nani skyder tre lyskugler, der flyver hver sin vej og mødes dér, hvor du sigter.",
-"s": "Nani overtager styringen af Peep og flyver ham direkte ind i fjenden, hvor han eksploderer.",
+"a": "Nani fires three orbs of light that take separate paths and meet where you aim.",
+"s": "Nani takes control of Peep and flies him straight into the enemy, where he explodes.",
 "tip": "Øv dig i at ramme lige dér, hvor kuglerne mødes. Det er dér, den store skade er."
 },
 {
@@ -365,8 +365,8 @@
 "slug": "sprout",
 "cls": "Artillery",
 "rar": 5,
-"a": "Sprout kaster en kugle af frø, der hopper rundt og eksploderer, når den rammer en fjende.",
-"s": "Sprout får en tyk hæk til at gro op, som ingen kan gå igennem i et stykke tid.",
+"a": "Sprout throws a ball of seeds that bounces around and explodes when it hits an enemy.",
+"s": "Sprout grows a thick hedge that no one can walk through for a while.",
 "tip": "Luk en gang med hækken, og bomb dem, der er fanget. Den kan også redde dig selv."
 },
 {
@@ -375,8 +375,8 @@
 "slug": "surge",
 "cls": "Damage Dealer",
 "rar": 6,
-"a": "Surge skyder et skud juice, der deler sig i to, når det rammer en fjende.",
-"s": "Hver Super opgraderer Surge: først hurtigere, så længere rækkevidde og til sidst flere splinter. Han mister det hele, når han dør.",
+"a": "Surge fires a shot of juice that splits in two when it hits an enemy.",
+"s": "Each Super upgrades Surge: first more speed, then more range and finally more splinters. He loses it all when he is defeated.",
 "tip": "Undgå at dø tidligt, for så mister du opgraderinger. Jo længere du lever, jo vildere bliver han."
 },
 {
@@ -385,8 +385,8 @@
 "slug": "colette",
 "cls": "Damage Dealer",
 "rar": 4,
-"a": "Colettes skud tager en del af fjendens liv. Jo mere liv fjenden har, jo mere skade gør det.",
-"s": "Colette dasher frem og tilbage og skader alle på sin vej ud fra, hvor meget liv de højst kan have.",
+"a": "Colette's shot takes a share of the enemy's health. The more health the enemy has, the more damage it deals.",
+"s": "Colette dashes out and back, damaging everyone in her path based on their maximum health.",
 "tip": "Skyd på tanks, dem æder du. Mod fjender med lavt liv skal du have hjælp til at gøre det færdigt."
 },
 {
@@ -395,8 +395,8 @@
 "slug": "amber",
 "cls": "Controller",
 "rar": 6,
-"a": "Amber spyr en lang stråle af ild mod fjenden.",
-"s": "Amber kaster en flaske brændbar væske, som hun kan sætte ild til. Den brænder både buske og fjender.",
+"a": "Amber breathes a long stream of fire at the enemy.",
+"s": "Amber throws a bottle of flammable fluid that she can set on fire. It burns both bushes and enemies.",
 "tip": "Hold strålen på fjenden, og lav ildvægge med olien. Hun kan styre et helt område alene."
 },
 {
@@ -405,8 +405,8 @@
 "slug": "lou",
 "cls": "Controller",
 "rar": 5,
-"a": "Lou skyder iskugler. Rammer han nok gange, fryser fjenden fast.",
-"s": "Lou laver en iskold, glat plet på jorden, der skader fjender og langsomt fryser dem.",
+"a": "Lou shoots ice cones. If he hits enough times, the enemy freezes solid.",
+"s": "Lou creates an icy, slippery patch on the ground that damages enemies and slowly freezes them.",
 "tip": "Læg is i zonen eller foran målet. Proerne bannede ham mest af alle til World Finals 2026."
 },
 {
@@ -415,8 +415,8 @@
 "slug": "byron",
 "cls": "Support",
 "rar": 5,
-"a": "Byron skyder en pil på lang afstand. Fjender tager skade over tid, og venner healer over tid.",
-"s": "Byron kaster en flaske, der healer venner og skader fjender.",
+"a": "Byron fires a long-range dart. Enemies take damage over time, and allies heal over time.",
+"s": "Byron throws a vial that heals allies and damages enemies.",
 "tip": "Skift hele tiden mellem at heale og skade, og bliv bagerst på holdet."
 },
 {
@@ -425,8 +425,8 @@
 "slug": "edgar",
 "cls": "Assassin",
 "rar": 4,
-"a": "Edgar slår hurtigt med sit tørklæde og får liv for hvert slag, der rammer.",
-"s": "Edgar hopper hen over alle forhindringer og løber hurtigere et øjeblik. Super lader langsomt op af sig selv.",
+"a": "Edgar strikes fast with his scarf and heals with every punch that hits.",
+"s": "Edgar jumps over any obstacle and moves faster for a moment. The Super slowly charges over time.",
 "tip": "Vent i en busk, til Super er klar. Hop på snipere og throwers, og hold dig fra haglgeværer."
 },
 {
@@ -435,8 +435,8 @@
 "slug": "ruffs",
 "cls": "Support",
 "rar": 5,
-"a": "Ruffs skyder to lasere, der hopper på vægge og kan ramme fjender i skjul.",
-"s": "Ruffs kalder en forsyningskasse ned. Den skader fjender og efterlader et power-up, der giver en ven mere liv og skade.",
+"a": "Ruffs fires two lasers that bounce off walls and can hit enemies behind cover.",
+"s": "Ruffs calls down a supply crate. It damages enemies and leaves a power-up that gives an ally more health and damage.",
 "tip": "Giv power-uppet til den, der laver mest skade. Proernes mest valgte til World Finals 2026, men svær med randoms."
 },
 {
@@ -445,8 +445,8 @@
 "slug": "stu",
 "cls": "Assassin",
 "rar": 4,
-"a": "Stu affyrer to skud fyrværkeri.",
-"s": "Et kort dash, der efterlader et brændende spor på jorden. Stu behøver kun at ramme én gang for at få det igen.",
+"a": "Stu fires two fireworks.",
+"s": "A short dash that leaves a burning trail on the ground. Stu only needs a single hit to charge it again.",
 "tip": "Ram, dash, ram, dash. Brug også dashet til at undvige, ikke kun til at jage."
 },
 {
@@ -455,8 +455,8 @@
 "slug": "belle",
 "cls": "Marksman",
 "rar": 4,
-"a": "Belle skyder strøm på lang afstand. Efter et øjeblik hopper strømmen videre til fjender i nærheden.",
-"s": "Belle mærker en fjende, som så tager ekstra skade fra alle. Kun én kan være mærket ad gangen.",
+"a": "Belle fires a long-range bolt of electricity. After a moment, it jumps on to nearby enemies.",
+"s": "Belle marks an enemy, who then takes extra damage from everyone. Only one can be marked at a time.",
 "tip": "Mærk den fjende, holdet skal have ned først. Perfekt sammen med andre, der skyder langt."
 },
 {
@@ -465,8 +465,8 @@
 "slug": "squeak",
 "cls": "Controller",
 "rar": 5,
-"a": "Squeak kaster en klistret klump, der sætter sig fast på fjenden og eksploderer lidt efter.",
-"s": "En stor klump, der eksploderer og sender seks mindre klumper ud til alle sider.",
+"a": "Squeak throws a sticky blob that clings to the enemy and explodes shortly after.",
+"s": "A big blob that explodes and sends six smaller blobs in all directions.",
 "tip": "Skyd ind i gange og på vægge, så fjenden ikke tør gå videre."
 },
 {
@@ -475,8 +475,8 @@
 "slug": "grom",
 "cls": "Artillery",
 "rar": 4,
-"a": "Grom kaster sin walkie-talkie. Eksplosionen breder sig som et kryds.",
-"s": "En kæmpe bombe, der gør stor skade, smadrer vægge og skubber fjender tilbage.",
+"a": "Grom throws his walkie-talkie. The explosion spreads out in a cross.",
+"s": "A giant bomb that deals big damage, smashes walls and knocks enemies back.",
 "tip": "Ram på linje med fjenden, så krydset tager dem. Hold altid afstand til assassins."
 },
 {
@@ -485,8 +485,8 @@
 "slug": "buzz",
 "cls": "Assassin",
 "rar": 5,
-"a": "Buzz blæser i sin fløjte og sender fem lydbølger ud i en bue.",
-"s": "Buzz kaster sin redningsbøje og trækker sig selv hen til det, den rammer. Fjender dér bliver stunnet, og længst hvis han kom langt fra.",
+"a": "Buzz blows his whistle and sends out five sound waves in an arc.",
+"s": "Buzz throws his life buoy and pulls himself to whatever it hits. Enemies there are stunned, longer if he came from far away.",
 "tip": "Ram fjenden direkte med kransen for at stunne. Super lader op, når fjender er tæt på."
 },
 {
@@ -495,8 +495,8 @@
 "slug": "griff",
 "cls": "Controller",
 "rar": 4,
-"a": "Griff kaster tre bølger af mønter, der spreder sig ud.",
-"s": "Griff kaster skarpe pengesedler, som kommer tilbage og kan ramme to gange. De gør mest skade langt væk.",
+"a": "Griff throws three waves of coins that spread out.",
+"s": "Griff throws razor-sharp banknotes that come back and can hit twice. They deal the most damage far away.",
 "tip": "God til at holde tanks væk. Brug Super midt på banen, så sedlerne rammer to gange."
 },
 {
@@ -505,8 +505,8 @@
 "slug": "ash",
 "cls": "Tank",
 "rar": 4,
-"a": "Ash slår hårdt ned med sin kost. Jo mere vred han er, jo mere skade gør han.",
-"s": "Ash sender robotrotter ud. De eksploderer, når de rammer, og gør ham meget mere vred.",
+"a": "Ash slams his broom into the ground. The angrier he is, the more damage he deals.",
+"s": "Ash sends out robot rats. They explode on impact and make him a lot angrier.",
 "tip": "Byg vrede op, før du går helt ind. Rotterne finder også fjender i buske."
 },
 {
@@ -515,8 +515,8 @@
 "slug": "meg",
 "cls": "Tank",
 "rar": 6,
-"a": "Meg skyder en kort byge med sin blaster. I sin robot skyder hun mange flere skud.",
-"s": "Meg hopper ind i sin kæmperobot, som skader fjender, når den lander.",
+"a": "Meg fires a short burst from her blaster. In her mecha, she fires many more shots.",
+"s": "Meg jumps into her giant mecha, which damages enemies when it lands.",
 "tip": "Spil forsigtigt, indtil Super er klar. Derefter kan du gå forrest."
 },
 {
@@ -525,8 +525,8 @@
 "slug": "lola",
 "cls": "Damage Dealer",
 "rar": 4,
-"a": "Lola skyder korte byger af juveler ud fra sine solbriller.",
-"s": "Lola kalder en kopi af sig selv frem, der gør alt det samme som hende. Den gør mindre skade, hvis den er for tæt på.",
+"a": "Lola fires short bursts of gems from her sunglasses.",
+"s": "Lola summons a copy of herself that does everything she does. It deals less damage if it is too close to her.",
 "tip": "Sæt kopien, så I skyder på fjenden fra to sider."
 },
 {
@@ -535,8 +535,8 @@
 "slug": "fang",
 "cls": "Assassin",
 "rar": 5,
-"a": "Fang sparker hårdt tæt på. Rammer han ikke, flyver skoen af og kan ramme længere væk.",
-"s": "Et flyvespark, der kan hoppe videre til op til tre fjender mere i nærheden.",
+"a": "Fang lands a hard kick up close. If he misses, his shoe flies off and can hit farther away.",
+"s": "A flying kick that can jump on to up to three more enemies nearby.",
 "tip": "Brug Super, når flere fjender står tæt. God til at gøre det af med dem, der har lavt liv."
 },
 {
@@ -545,9 +545,9 @@
 "slug": "eve",
 "cls": "Damage Dealer",
 "rar": 5,
-"a": "Eve skyder tre æg i træk. Hvert æg er større og gør mere skade end det forrige.",
-"s": "Eve lægger et stort æg fuldt af unger. De sætter sig fast på fjender og skader over tid.",
-"x": "Kan bevæge sig hen over vand.",
+"a": "Eve fires three eggs in a row. Each egg is bigger and deals more damage than the last.",
+"s": "Eve lays a big egg full of hatchlings. They latch onto enemies and deal damage over time.",
+"x": "Can move over water.",
 "tip": "Vælg kort med vand, hvor andre ikke kan nå dig."
 },
 {
@@ -556,8 +556,8 @@
 "slug": "janet",
 "cls": "Marksman",
 "rar": 5,
-"a": "Janet synger en høj tone. Jo længere du holder den, jo smallere bliver den, og jo længere når den.",
-"s": "Janet flyver op med sin jetpack og kaster bomber på fjenderne under sig.",
+"a": "Janet sings a high note. The longer you hold it, the narrower it gets and the farther it reaches.",
+"s": "Janet takes off with her jetpack and drops bombs on the enemies below.",
 "tip": "Sigt længe for at skyde langt. Gem Super til at slippe væk, fx når du har gems."
 },
 {
@@ -566,8 +566,8 @@
 "slug": "bonnie",
 "cls": "Marksman",
 "rar": 4,
-"a": "Bonnie skyder en kæmpe tand ud af kanonen Clyde. Uden kanonen kaster hun i stedet granater tæt på.",
-"s": "Clyde skyder Bonnie op i luften. Hun flyver over vægge og skader fjender, når hun lander.",
+"a": "Bonnie fires a giant tooth from her cannon, Clyde. Without the cannon, she throws grenades up close instead.",
+"s": "Clyde launches Bonnie into the air. She flies over walls and damages enemies when she lands.",
 "tip": "Svæk fjenden som kanon først. Skyd dig så ind, når den er tæt på at dø."
 },
 {
@@ -576,8 +576,8 @@
 "slug": "otis",
 "cls": "Controller",
 "rar": 5,
-"a": "Otis skyder en stribe klatter blæk ud af sin arm.",
-"s": "Otis kaster søstjernen Cil. Den griber fat i den første fjende, så fjenden ikke kan angribe i kort tid.",
+"a": "Otis fires a line of ink blobs from his arm.",
+"s": "Otis throws Cil the starfish. It grabs the first enemy, who then can't attack for a short time.",
 "tip": "Gem Super til den tank eller assassin, der går ind. Uden angreb er de hjælpeløse."
 },
 {
@@ -586,9 +586,9 @@
 "slug": "sam",
 "cls": "Assassin",
 "rar": 4,
-"a": "Sam slår to hårde slag. Med knojernene på gør han meget mere skade.",
-"s": "Sam kaster sine knojern og skader alle, de rammer. Næste Super kalder dem tilbage og skader igen.",
-"x": "Starter altid med en fuld Super.",
+"a": "Sam throws two heavy punches. With his Knuckle Busters on, he deals much more damage.",
+"s": "Sam throws his Knuckle Busters and damages everyone they hit. The next Super calls them back and deals damage again.",
+"x": "Always starts with a full Super.",
 "tip": "Kast knojernene, løb hen til dem, og kast igen. Så bliver du ved med at få liv."
 },
 {
@@ -597,8 +597,8 @@
 "slug": "gus",
 "cls": "Support",
 "rar": 3,
-"a": "Gus skyder balloner. Efter nogle træffere dukker en ånd op, som healer den, der samler den op.",
-"s": "Gus giver sig selv eller en ven et skjold og skubber fjender i nærheden væk.",
+"a": "Gus fires balloons. After a few hits, a spirit appears that heals whoever picks it up.",
+"s": "Gus gives himself or an ally a shield and pushes nearby enemies away.",
 "tip": "Lad ånden ligge til den, der mangler liv. Giv skjoldet til den, der går forrest."
 },
 {
@@ -607,8 +607,8 @@
 "slug": "buster",
 "cls": "Tank",
 "rar": 5,
-"a": "Buster lyser i en bred kegle med sin projektor og skader alle fjender i lyset.",
-"s": "Et skjold foran Buster, der stopper alle skud og sender energien tilbage mod fjenden.",
+"a": "Buster shines a wide cone of light from his projector and damages all enemies in it.",
+"s": "A shield in front of Buster that blocks all shots and sends the energy back at the enemy.",
 "tip": "Gå forrest med skjoldet, og lad holdet skyde bagfra. Super lader hurtigere tæt på venner."
 },
 {
@@ -617,8 +617,8 @@
 "slug": "chester",
 "cls": "Damage Dealer",
 "rar": 6,
-"a": "Chester kaster klokker fra sin hat: først én, så to, så tre og til sidst fire.",
-"s": "Chester har flere forskellige Supers. Du får en tilfældig og en ny, hver gang du har brugt den.",
+"a": "Chester throws bells from his hat: first one, then two, then three and finally four.",
+"s": "Chester has several different Supers. You get a random one, and a new one each time you use it.",
 "tip": "Hold styr på, hvornår du har fire bjælder klar. Dem skal du bruge tæt på."
 },
 {
@@ -627,8 +627,8 @@
 "slug": "gray",
 "cls": "Support",
 "rar": 5,
-"a": "Gray skyder et præcist skud med fingeren på lang afstand. Er kuglen overhovedet ægte?",
-"s": "Gray laver to døre, som han og hans venner kan gå igennem, når de vil flygte eller snige sig ind.",
+"a": "Gray fires a precise, long-range shot with his finger. Is the bullet even real?",
+"s": "Gray creates two doors that he and his allies can walk through to escape or sneak in.",
 "tip": "Lav en portal bag fjenden eller ind til målet, og sig det til holdet først."
 },
 {
@@ -637,8 +637,8 @@
 "slug": "mandy",
 "cls": "Marksman",
 "rar": 4,
-"a": "Mandy skyder slik. Står hun stille, får hun fokus og skyder længere.",
-"s": "En lang stråle af sukker, der går gennem både fjender og vægge og gør enorm skade.",
+"a": "Mandy shoots candy. When she stands still, she gains focus and shoots farther.",
+"s": "A long ray of sugar that pierces both enemies and walls and deals huge damage.",
 "tip": "Find et sikkert sted, stå stille, og skyd. Brug Super på lange, lige gange."
 },
 {
@@ -647,8 +647,8 @@
 "slug": "r-t",
 "cls": "Damage Dealer",
 "rar": 5,
-"a": "R-T skyder et skud, der mærker fjenden. Det næste, der rammer den mærkede fjende, gør ekstra skade.",
-"s": "R-T deler sig i to. Både han og benene får et stærkt angreb tæt på, og han bevæger sig hurtigere.",
+"a": "R-T fires a shot that marks the enemy. The next one to hit the marked enemy deals extra damage.",
+"s": "R-T splits in two. Both he and his legs get a strong close-range attack, and he moves faster.",
 "tip": "Skyd først langt, og del dig så, når de kommer tæt på."
 },
 {
@@ -657,8 +657,8 @@
 "slug": "willow",
 "cls": "Controller",
 "rar": 5,
-"a": "Willow kaster sin lanterne, der skader fjender over tid.",
-"s": "Willow skyder en haletudse. Rammer den, overtager hun styringen af fjenden i et kort stykke tid.",
+"a": "Willow lobs her lantern, which damages enemies over time.",
+"s": "Willow shoots a tadpole. If it hits, she takes control of the enemy for a short time.",
 "tip": "Tag kontrollen, og gå fjenden lige ind foran dit hold."
 },
 {
@@ -667,8 +667,8 @@
 "slug": "maisie",
 "cls": "Marksman",
 "rar": 4,
-"a": "Maisie skyder et skud på lang afstand, der flyver hurtigere, jo længere det kommer.",
-"s": "En trykbølge, der skader og skubber alle fjender omkring hende væk.",
+"a": "Maisie fires a long-range shot that speeds up the farther it goes.",
+"s": "A shockwave that damages all enemies around her and knocks them back.",
 "tip": "Gem Super til, når nogen hopper på dig. Så er du svær at komme til livs."
 },
 {
@@ -677,8 +677,8 @@
 "slug": "hank",
 "cls": "Tank",
 "rar": 4,
-"a": "Hank puster en boble op. Jo længere du holder den, jo mere skade gør den.",
-"s": "Hank skyder fisketorpedoer ud til alle sider og får noget af sit tabte liv igen.",
+"a": "Hank blows up a bubble. The longer you hold it, the more damage it deals.",
+"s": "Hank fires fish torpedoes in all directions and regains some of his lost health.",
 "tip": "Gå rundt med boblen fuld, så tør ingen komme nær. Stærk til at stå i en zone."
 },
 {
@@ -687,8 +687,8 @@
 "slug": "cordelius",
 "cls": "Assassin",
 "rar": 6,
-"a": "Cordelius skyder to svampe, der skader fjender.",
-"s": "En skyggesvamp, der går gennem vægge. Den tager ham og fjenden med til Skyggeriget i 8 sekunder, hvor de er alene.",
+"a": "Cordelius fires two mushrooms that damage enemies.",
+"s": "A shadow mushroom that passes through walls. It takes him and the enemy to the Shadow Realm for 8 seconds, where they are alone.",
 "tip": "Tag den fjende ud, som bærer sit hold, og slå den en mod en."
 },
 {
@@ -697,8 +697,8 @@
 "slug": "doug",
 "cls": "Support",
 "rar": 5,
-"a": "Doug deler hotdogs ud: friske til venner, som healer, og for gamle til fjender, som skader.",
-"s": "En ekstra stærk hotdog til Doug selv eller en ven. Dør den, der har fået den, vender personen tilbage med fuldt liv.",
+"a": "Doug serves hot dogs: fresh ones that heal allies, and expired ones that damage enemies.",
+"s": "An extra strong hot dog for Doug or an ally. If whoever got it is defeated, they come back with full health.",
 "tip": "Spil ham med en tank. Giv Super, før tanken går ind, så får I to forsøg."
 },
 {
@@ -707,9 +707,9 @@
 "slug": "pearl",
 "cls": "Damage Dealer",
 "rar": 4,
-"a": "Pearl skyder varme småkager lige fra ovnen. Jo varmere ovnen er, jo mere skade gør de.",
-"s": "Pearl slipper al varmen løs i en eksplosion. Jo varmere ovnen er, jo mere skade gør den.",
-"x": "Ovnen bliver langsomt varmere af sig selv.",
+"a": "Pearl fires cookies straight from the oven. The hotter the oven, the more damage they deal.",
+"s": "Pearl releases all her heat in one explosion. The hotter the oven, the more damage it deals.",
+"x": "The oven slowly heats up over time.",
 "tip": "Skyd ikke hele tiden. Vent på fuld varme, og ram så hårdt."
 },
 {
@@ -718,9 +718,9 @@
 "slug": "chuck",
 "cls": "Controller",
 "rar": 5,
-"a": "Chuck skyder en sky af damp, der går gennem fjender og gør mest skade tæt på.",
-"s": "Chuck dasher til den nærmeste stolpe, han kan se, og skader fjender på vejen. Er der ingen, stiller han en ny op.",
-"x": "Starter altid med en fuld Super.",
+"a": "Chuck fires a cloud of steam that pierces enemies and deals the most damage up close.",
+"s": "Chuck dashes to the nearest post he can see and damages enemies on the way. If there is none, he puts up a new one.",
+"x": "Always starts with a full Super.",
 "tip": "Byg en rute gennem zonen eller lige ind til pengeskabet. Så kan du angribe igen og igen."
 },
 {
@@ -729,8 +729,8 @@
 "slug": "charlie",
 "cls": "Controller",
 "rar": 5,
-"a": "Charlie kaster sin yoyo, der skader den første fjende og kommer tilbage til hende.",
-"s": "Charlie pakker en fjende ind i en kokon af hår. Fjenden kan ikke gøre noget, før kokonen er ødelagt.",
+"a": "Charlie throws her yo-yo, which damages the first enemy and returns to her.",
+"s": "Charlie wraps an enemy in a cocoon of hair. The enemy can't do anything until the cocoon is destroyed.",
 "tip": "Gem kokonen til den farligste fjende, så er I flere mod resten i et par sekunder."
 },
 {
@@ -739,8 +739,8 @@
 "slug": "mico",
 "cls": "Assassin",
 "rar": 5,
-"a": "Mico hopper et kort stykke frem og skader fjender dér, hvor han lander.",
-"s": "Mico hopper helt ud af billedet, så ingen kan ramme ham. Du styrer selv, hvor han lander og gør skade.",
+"a": "Mico jumps a short way forward and damages enemies where he lands.",
+"s": "Mico jumps right out of the picture, so no one can hit him. You choose where he lands and deals damage.",
 "tip": "Hop ind, når fjenden har skudt tomt. Stærk mod throwers, der gemmer sig bag vægge."
 },
 {
@@ -749,9 +749,9 @@
 "slug": "kit",
 "cls": "Support",
 "rar": 6,
-"a": "Kit kradser alle fjender tæt på.",
-"s": "Kit hopper op på ryggen af en anden brawler. Han healer venner og skader fjender over tid.",
-"x": "Super lader langsomt op af sig selv.",
+"a": "Kit scratches all enemies up close.",
+"s": "Kit jumps onto another Brawler's back. He heals allies and damages enemies over time.",
+"x": "The Super slowly charges over time.",
 "tip": "Sæt dig på en tank, og kast garn derfra. Bedst på hold, der snakker sammen."
 },
 {
@@ -760,8 +760,8 @@
 "slug": "larry-og-lawrie",
 "cls": "Artillery",
 "rar": 4,
-"a": "Larry kaster et bundt billetter hen over vægge. De eksploderer to gange, efter de er landet.",
-"s": "Larry tilkalder sin tvilling Lawrie, der selv opsøger fjender og skyder efter dem.",
+"a": "Larry lobs a bundle of tickets over walls. They explode twice after landing.",
+"s": "Larry calls in his twin Lawrie, who seeks out enemies and shoots at them on his own.",
 "tip": "Sæt Lawrie foran dig som vagt, og kast bag en væg. Så kommer ingen let hen til dig."
 },
 {
@@ -770,8 +770,8 @@
 "slug": "melodie",
 "cls": "Assassin",
 "rar": 5,
-"a": "Melodie skyder små toner. Rammer de, begynder toner at kredse om hende og skade fjender tæt på.",
-"s": "Melodie kan dashe flere gange i træk for at nå sine fjender.",
+"a": "Melodie fires small notes. When they hit, notes start circling her and damage enemies up close.",
+"s": "Melodie can dash several times in a row to reach her enemies.",
 "tip": "Saml toner først, og dash så ind. Tonerne gør skaden, så bliv tæt på."
 },
 {
@@ -780,9 +780,9 @@
 "slug": "angelo",
 "cls": "Marksman",
 "rar": 4,
-"a": "Angelo spænder sin bue. Jo længere du holder, jo mere skade gør pilen.",
-"s": "En giftsky, der skader fjender i 8 sekunder. Står Angelo i den, bliver hans pile også giftige.",
-"x": "Kan bevæge sig hen over vand.",
+"a": "Angelo draws his bow. The longer you hold, the more damage the arrow deals.",
+"s": "A toxic cloud that damages enemies for 8 seconds. While Angelo stands in it, his arrows are poisoned too.",
+"x": "Can move over water.",
 "tip": "Vent på et fuldt opladet skud. Stå over vand, hvor fjenden ikke kan nå dig."
 },
 {
@@ -791,8 +791,8 @@
 "slug": "draco",
 "cls": "Tank",
 "rar": 6,
-"a": "Draco stikker frem med sin lanse og rammer alle foran sig. Spidsen gør mest skade.",
-"s": "Draco sætter sig op på sin drage, der spyr ild. Han bliver hurtigere og tager mindre skade.",
+"a": "Draco thrusts his lance and hits everyone in front of him. The tip deals the most damage.",
+"s": "Draco mounts his fire-breathing dragon. He moves faster and takes less damage.",
 "tip": "Hold fjenden på spidsens afstand. Vent med at gå helt ind, til du kan ride på dragen."
 },
 {
@@ -801,9 +801,9 @@
 "slug": "lily",
 "cls": "Assassin",
 "rar": 5,
-"a": "Lily stikker med sine torne tæt på.",
-"s": "Lily kaster et frø lige frem. Rammer det en fjende, dukker hun op bag fjenden.",
-"x": "Super lader op, når hun er tæt på fjender.",
+"a": "Lily stabs with her thorns up close.",
+"s": "Lily throws a seed straight ahead. If it hits an enemy, she appears behind them.",
+"x": "The Super charges when she is close to enemies.",
 "tip": "Gem dig i nærheden, til Super er klar. Hop bag en svag fjende, og gør det af med den."
 },
 {
@@ -812,8 +812,8 @@
 "slug": "berry",
 "cls": "Support",
 "rar": 4,
-"a": "Berry kaster smeltet is på et område. Isen skader fjender og healer venner, både når den lander, og så længe de står i den.",
-"s": "Berry dasher snurrende frem og spilder is omkring sig. Den skader fjender og healer venner.",
+"a": "Berry lobs melted ice cream onto an area. It damages enemies and heals allies, both on landing and while they stand in it.",
+"s": "Berry spins forward and spills ice cream around him. It damages enemies and heals allies.",
 "tip": "Læg softice under holdet i zonen. Så får I liv, mens fjenden tager skade."
 },
 {
@@ -822,8 +822,8 @@
 "slug": "clancy",
 "cls": "Damage Dealer",
 "rar": 5,
-"a": "Clancy skyder med paintball. Når han rammer nok gange, går han op i niveau og skyder flere kugler ad gangen.",
-"s": "En byge af paintballs i en kegle. Den når længere og gør mere skade, når Clancy er gået op i niveau.",
+"a": "Clancy shoots a paintball gun. When he hits enough times, he levels up and fires more balls at once.",
+"s": "A cone of paintballs. It reaches farther and deals more damage once Clancy has leveled up.",
 "tip": "Spil roligt i starten, og ram så meget som muligt. På øverste niveau smelter han alt."
 },
 {
@@ -832,8 +832,8 @@
 "slug": "moe",
 "cls": "Damage Dealer",
 "rar": 5,
-"a": "Moe kaster en sten, der hopper én gang og går i mindre stykker. Alle stykkerne gør skade.",
-"s": "Moe kører under jorden i sit bor. Fjender ryger i vejret, dér hvor han kommer op, og boret giver ham et nyt angreb.",
+"a": "Moe throws a rock that bounces once and breaks into smaller pieces. Every piece deals damage.",
+"s": "Moe drills underground. Enemies are thrown into the air where he comes up, and the driller gives him a new attack.",
 "tip": "Brug maskinen til at komme tæt på og til at overleve. Den gør kæmpe skade på klos hold."
 },
 {
@@ -842,9 +842,9 @@
 "slug": "kenji",
 "cls": "Assassin",
 "rar": 6,
-"a": "Kenji skifter mellem et dash i lige linje og et bredt sværdhug.",
-"s": "Kenji hugger præcist i et område og gør stor skade. Ingen kan ramme ham imens.",
-"x": "Får liv, hver gang hans angreb skader en fjende.",
+"a": "Kenji switches between a straight dash and a wide sword slash.",
+"s": "Kenji slashes an area with precision and deals big damage. No one can hit him while he does it.",
+"x": "Heals every time his attack damages an enemy.",
 "tip": "Bliv ved med at ramme, så healer du hele tiden. Gem Super til at overleve med."
 },
 {
@@ -853,9 +853,9 @@
 "slug": "shade",
 "cls": "Assassin",
 "rar": 4,
-"a": "Shade giver et stort kram, der skader mest i midten. Krammet går også gennem vægge.",
-"s": "Shade kan gå gennem vægge og bevæger sig hurtigere i et stykke tid.",
-"x": "Super lader op, når Shade er tæt på fjender.",
+"a": "Shade gives a big hug that deals the most damage in the middle. The hug also goes through walls.",
+"s": "Shade can walk through walls and moves faster for a while.",
+"x": "The Super charges when Shade is close to enemies.",
 "tip": "Kom gennem væggen, hvor ingen venter dig. Vælg kort med mange vægge."
 },
 {
@@ -864,9 +864,9 @@
 "slug": "juju",
 "cls": "Artillery",
 "rar": 5,
-"a": "Jujus angreb afhænger af, hvor hun står. Jord giver mere skade, græs når længere, og vand gør fjender langsomme.",
-"s": "Juju kalder dukken Gris-Gris frem, der går hen til den nærmeste fjende og kaster nåle.",
-"x": "Kan bevæge sig hen over vand.",
+"a": "Juju's attack depends on where she stands. Earth deals more damage, grass reaches farther and water slows enemies.",
+"s": "Juju summons her doll Gris-Gris, which walks to the nearest enemy and throws needles.",
+"x": "Can move over water.",
 "tip": "Sæt dukken foran dig som skjold, og kast fra et sikkert sted."
 },
 {
@@ -875,8 +875,8 @@
 "slug": "meeple",
 "cls": "Controller",
 "rar": 4,
-"a": "Meeple skyder et kraftigt skud, der drejer en smule mod den nærmeste fjende.",
-"s": "Meeple snyder med terningen, så alle holdets skud i området går gennem vægge i 10 sekunder.",
+"a": "Meeple fires a powerful shot that curves slightly toward the nearest enemy.",
+"s": "Meeple cheats with the dice, so all of the team's shots in the area pass through walls for 10 seconds.",
 "tip": "Læg Super, så hele holdet kan ramme dem, der gemmer sig."
 },
 {
@@ -885,8 +885,8 @@
 "slug": "ollie",
 "cls": "Tank",
 "rar": 5,
-"a": "Ollies hoverboard sender lydbølger ud, der går gennem fjender.",
-"s": "Ollie dasher frem og fyrer op for musikken. Alle fjender omkring ham tager skade og bliver hypnotiseret.",
+"a": "Ollie's hoverboard sends out sound waves that pierce enemies.",
+"s": "Ollie dashes forward and turns up the music. All enemies around him take damage and are hypnotized.",
 "tip": "Træk fjender væk fra deres plads og hen til dit hold. God til at starte en kamp."
 },
 {
@@ -895,8 +895,8 @@
 "slug": "lumi",
 "cls": "Damage Dealer",
 "rar": 5,
-"a": "Lumi kaster sine to morgenstjerner én ad gangen. Tredje angreb kalder dem tilbage, så de rammer igen.",
-"s": "Lumi slår i jorden tre gange. Hvert slag eksploderer, og det sidste holder fjender fast et øjeblik.",
+"a": "Lumi throws her two morning stars one at a time. The third attack calls them back, so they hit again.",
+"s": "Lumi strikes the ground three times. Each strike explodes, and the last one holds enemies in place for a moment.",
 "tip": "Kast forbi fjenden, og træk tilbage, så du rammer to gange."
 },
 {
@@ -905,8 +905,8 @@
 "slug": "finx",
 "cls": "Controller",
 "rar": 5,
-"a": "Finx skyder tre skud på lang afstand. De yderste gør halvt så meget skade som det i midten.",
-"s": "Finx ændrer tiden i et område. Fjendens skud bliver langsommere, og holdets skud bliver hurtigere.",
+"a": "Finx fires three long-range shots. The outer ones deal half as much damage as the one in the middle.",
+"s": "Finx bends time in an area. Enemy shots get slower, and the team's shots get faster.",
 "tip": "Læg feltet dér, hvor kampen står, og bliv i det."
 },
 {
@@ -915,9 +915,9 @@
 "slug": "jae-yong",
 "cls": "Support",
 "rar": 5,
-"a": "Jae-Yong har to tilstande. På arbejde laver hans skud spor, der giver holdet fart. Til fest healer de holdet.",
-"s": "Skifter mellem arbejde og fest. Arbejde giver venner i nærheden fart, og fest healer dem.",
-"x": "Super lader langsomt op af sig selv.",
+"a": "Jae-Yong has two modes. In work mode, his shots leave trails that speed up the team. In party mode, they heal the team.",
+"s": "Switches between work and party. Work speeds up nearby allies, and party heals them.",
+"x": "The Super slowly charges over time.",
 "tip": "Fart, når I skal ind. Liv, når I skal holde stillingen. Bliv tæt på dit hold."
 },
 {
@@ -926,8 +926,8 @@
 "slug": "kaze",
 "cls": "Assassin",
 "rar": 7,
-"a": "Som geisha dasher Kaze hen og slår den nærmeste fjende, med dobbelt skade i det rigtige punkt. Som ninja kaster hun på afstand.",
-"s": "Som geisha laver Kaze en storm af vifter, der skader fjender og spærrer for deres udsyn. Som ninja mærker og rammer hun fjender.",
+"a": "As a geisha, Kaze dashes in and strikes the nearest enemy, with double damage in the right spot. As a ninja, she throws from range.",
+"s": "As a geisha, Kaze creates a storm of fans that damages enemies and blocks their view. As a ninja, she marks and strikes enemies.",
 "tip": "Lær begge former at kende, før du pusher hende. Brug ninjaen til at gøre det af med svage fjender."
 },
 {
@@ -936,9 +936,9 @@
 "slug": "alli",
 "cls": "Assassin",
 "rar": 5,
-"a": "Alli dasher frem og kradser. Står hun i en busk eller i vand, springer hun i stedet.",
-"s": "Alli bliver næsten usynlig. Hendes næste angreb gør ekstra skade, og mest hvis fjenden har meget liv.",
-"x": "Kan bevæge sig hen over vand.",
+"a": "Alli dashes forward and claws. In a bush or in water, she leaps instead.",
+"s": "Alli turns almost invisible. Her next attack deals extra damage, most of all if the enemy has a lot of health.",
+"x": "Can move over water.",
 "tip": "Vent, til en fjende er såret, og gå så til angreb."
 },
 {
@@ -947,8 +947,8 @@
 "slug": "trunk",
 "cls": "Tank",
 "rar": 4,
-"a": "Trunk snurrer rundt og taber myrer. Kanten gør mest skade, og myrerne gør Trunk hurtigere og stærkere.",
-"s": "Trunk slynger sig mod fjenden og taber myrer på vejen. Trunk hopper også på vægge.",
+"a": "Trunk spins around and drops ants. The edge deals the most damage, and the ants make Trunk faster and stronger.",
+"s": "Trunk slings himself at the enemy and drops ants on the way. Trunk also bounces off walls.",
 "tip": "Gå forrest for holdet, og kæmp dér, hvor dine myrer ligger."
 },
 {
@@ -957,8 +957,8 @@
 "slug": "mina",
 "cls": "Damage Dealer",
 "rar": 5,
-"a": "Mina har tre angreb i en fast rækkefølge. Venter hun for længe, starter hun forfra.",
-"s": "Et slag i luften, der laver en stærk orkan. Den gør stor skade og kaster fjender op i luften.",
+"a": "Mina has three attacks in a fixed order. If she waits too long, she starts over.",
+"s": "A strike in the air that creates a strong hurricane. It deals big damage and throws enemies into the air.",
 "tip": "Lær de tre angreb i rækkefølge, så du ved, hvad der kommer næste gang."
 },
 {
@@ -967,8 +967,8 @@
 "slug": "ziggy",
 "cls": "Controller",
 "rar": 5,
-"a": "Ziggy kalder et lyn ned på et område. Det slår ned efter et øjeblik.",
-"s": "En kæmpe tordenstorm, der farer hen over banen. Den bliver langsommere, når der er en fjende i den.",
+"a": "Ziggy calls lightning down on an area. It strikes after a moment.",
+"s": "A huge thunderstorm that sweeps across the map. It slows down when there is an enemy inside it.",
 "tip": "Lynet kommer lidt forsinket, så sigt foran fjenden. Brug stormen til at jage dem ud."
 },
 {
@@ -977,8 +977,8 @@
 "slug": "pierce",
 "cls": "Marksman",
 "rar": 6,
-"a": "Pierce skyder et hårdt skud på lang afstand. Rammer det, taber han en patron, og den skyder af sig selv, når han samler den op.",
-"s": "Pierce mærker et område og skyder alle fjender, der er i det. Hvert skud, der rammer, giver en patron.",
+"a": "Pierce fires a hard-hitting, long-range shot. If it hits, he drops a shell that fires on its own when he picks it up.",
+"s": "Pierce marks an area and shoots every enemy in it. Each shot that hits gives him a shell.",
 "tip": "Saml patroner hele tiden, og gem det sidste skud til at gøre det af med fjenden."
 },
 {
@@ -987,9 +987,9 @@
 "slug": "gigi",
 "cls": "Assassin",
 "rar": 5,
-"a": "Gigi snurrer rundt, skader alle omkring sig og bevæger sig hurtigere imens.",
-"s": "Gigi dukker op på et sted, du vælger, og kan vende tilbage igen. Hun gør skade, når hun forsvinder.",
-"x": "Super lader op, når hun er tæt på fjendens angreb.",
+"a": "Gigi spins around, damages everyone near her and moves faster while doing it.",
+"s": "Gigi appears at a spot you choose and can return again. She deals damage when she vanishes.",
+"x": "The Super charges when she is close to enemy attacks.",
 "tip": "Bliv i kanten af kampen, til Super er klar. Slå så til mod en, der står alene."
 },
 {
@@ -998,8 +998,8 @@
 "slug": "glowy",
 "cls": "Support",
 "rar": 5,
-"a": "Glowy skyder en lysstråle, der binder sig fast. Den skader fjender og healer venner, så længe de er tæt nok på.",
-"s": "Glowy viser sit ansigt. Fjender, der kigger, bliver bange og løber væk, mens han skyder efter dem.",
+"a": "Glowy fires a beam of light that latches on. It damages enemies and heals allies for as long as they are close enough.",
+"s": "Glowy shows his face. Enemies who look get scared and run away while he shoots after them.",
 "tip": "Hold en stråle på en ven og en fjende samtidig. Bliv tæt på den, der går forrest."
 },
 {
@@ -1008,9 +1008,9 @@
 "slug": "sirius",
 "cls": "Controller",
 "rar": 7,
-"a": "Sirius skyder en bombe og et skyggeslag. Hver fjerde træffer giver ham en brawlers skygge, og han kan gemme tre.",
-"s": "Sirius slipper alle sine skygger løs. De kæmper ligesom de brawlers, de kommer fra.",
-"x": "Super lader langsomt op af sig selv.",
+"a": "Sirius fires a bomb and a shadow strike. Every fourth hit gives him a Brawler's shadow, and he can store three.",
+"s": "Sirius unleashes all his shadows. They fight just like the Brawlers they came from.",
+"x": "The Super slowly charges over time.",
 "tip": "Saml så mange skygger som muligt, før du bruger Super. Så har du en hel hær."
 },
 {
@@ -1019,8 +1019,8 @@
 "slug": "najia",
 "cls": "Damage Dealer",
 "rar": 5,
-"a": "Najia kaster en krukke med en slange i. Du kan slippe slangen fri undervejs, og dens gift bliver stærkere, jo flere gange den rammer.",
-"s": "Najia slipper tre papirslanger løs, der eksploderer og forgifter alle fjender i området.",
+"a": "Najia throws a jar with a snake in it. You can release the snake along the way, and its poison gets stronger the more times it hits.",
+"s": "Najia releases three paper snakes that explode and poison all enemies in the area.",
 "tip": "Ram alle med gift, og træk dig så. En af de mest bannede til World Finals 2026."
 },
 {
@@ -1029,8 +1029,8 @@
 "slug": "damian",
 "cls": "Tank",
 "rar": 5,
-"a": "Damian slår hårdt. Efter to slag i træk kommer et spark, der skubber fjender væk og sætter ild til dem.",
-"s": "Damian hopper ind og laver en moshpit i 5 sekunder. Fjender, der rammer højttalerne, bliver skubbet og skadet.",
+"a": "Damian hits hard. After two punches in a row comes a kick that knocks enemies back and sets them on fire.",
+"s": "Damian jumps in and starts a mosh pit for 5 seconds. Enemies who hit the speakers are knocked back and damaged.",
 "tip": "Skub fjender ind i en væg, og brug Super til at starte kampen."
 },
 {
@@ -1039,8 +1039,8 @@
 "slug": "starr-nova",
 "cls": "Assassin",
 "rar": 5,
-"a": "Starr Nova skyder to skud med sit lange, lyse hår.",
-"s": "Starr Nova dasher frem og forvandler sig i 7 sekunder. Hun får sit sværd, bliver hurtigere og får liv, når hun skader.",
+"a": "Starr Nova fires two shots with her long, blonde hair.",
+"s": "Starr Nova dashes forward and transforms for 7 seconds. She gets her sword, moves faster and heals when she deals damage.",
 "tip": "Forvandl dig, lige før kampen går i gang, ikke midt i den."
 },
 {
@@ -1049,9 +1049,9 @@
 "slug": "bolt",
 "cls": "Tank",
 "rar": 4,
-"a": "Bolt skader ved at køre ind i fjender, og mest når han kører stærkt. Angrebet giver ham fart og dobbelt skade.",
-"s": "Bolt kører i overgear. Han bliver hurtigere, tager mindre skade og efterlader et spor, der skader.",
-"x": "Super lader op, når han bevæger sig.",
+"a": "Bolt deals damage by driving into enemies, most of all at high speed. His attack gives him speed and double damage.",
+"s": "Bolt goes into overdrive. He moves faster, takes less damage and leaves a trail that deals damage.",
+"x": "The Super charges when he moves.",
 "tip": "Tag tilløb, før du rammer. Stå aldrig stille, for uden fart er han svag."
 },
 {
@@ -1060,8 +1060,8 @@
 "slug": "nori",
 "cls": "Assassin",
 "rar": 6,
-"a": "Nori hugger frem. Holder du angrebet, kaster han sin fiskestang og trækker sig selv hen til en væg eller en fjende.",
-"s": "Nori dykker ned og kommer op igen med stor skade i et område. Hver fisk, han har fanget, gør den større og stærkere.",
+"a": "Nori slashes forward. Hold the attack and he casts his fishing rod, pulling himself to a wall or an enemy.",
+"s": "Nori dives down and comes back up with big damage in an area. Every fish he has caught makes it bigger and stronger.",
 "tip": "Saml fisk først, og brug så Super på det, der har mest liv."
 },
 {
@@ -1070,9 +1070,9 @@
 "slug": "wendy",
 "cls": "Support",
 "rar": 5,
-"a": "Wendy skyder og får selv skjold. Rammer hun en ven, får vennen et endnu større skjold.",
-"s": "Wendy stiller en skjoldgenerator op, der tager 60 % af skaden for holdet i nærheden.",
-"x": "Kan bevæge sig hen over vand.",
+"a": "Wendy shoots and gains a shield. If she hits an ally, the ally gets an even bigger shield.",
+"s": "Wendy sets up a shield generator that takes 60% of the damage for nearby teammates.",
+"x": "Can move over water.",
 "tip": "Sæt generatoren dér, hvor holdet kæmper, og bliv inde i den."
 },
 {
@@ -1081,8 +1081,8 @@
 "slug": "cosmo",
 "cls": "Controller",
 "rar": 5,
-"a": "Cosmo skyder tre skud, der kredser i en cirkel. De bliver større og gør mere skade, jo længere de når.",
-"s": "Cosmo skyder en magnet fast på en fjende. Så drejer holdets skud selv hen mod den.",
+"a": "Cosmo fires three shots that orbit in a circle. The farther out they get, the bigger they are and the more damage they deal.",
+"s": "Cosmo sticks a magnet to an enemy. The team's shots then curve toward it on their own.",
 "tip": "Hold fjenden inde i kredsløbet. Hans ene gadget stopper brawlers, der hopper og dasher."
 },
 {
@@ -1091,8 +1091,8 @@
 "slug": "vince",
 "cls": "Damage Dealer",
 "rar": 5,
-"a": "Vince serverer en skoldhed kop kaffe, der skader fjenden.",
-"s": "Et skud, der sætter en larve på fjenden, så Vinces angreb gør ekstra skade. Jo flere møl han har samlet, jo stærkere bliver det.",
+"a": "Vince serves a scalding cup of coffee that damages the enemy.",
+"s": "A shot that puts a larva on the enemy, so Vince's attacks deal extra damage. The more moths he has collected, the stronger it gets.",
 "tip": "Saml møl i ro og mag, før du går ind. Med fuld Super er han farlig for alle."
 },
 {
@@ -1101,8 +1101,8 @@
 "slug": "thunder-frogs",
 "cls": "Artillery",
 "rar": 6,
-"a": "En frø hopper ud og skader et område. Når nummer to er landet, løber der strøm mellem dem i en trekant, som skader mest i kanten.",
-"s": "De tre frøer bliver til én kæmpefrø, der kan hoppe tre gange. Det sidste hop er det største.",
+"a": "A frog hops out and damages an area. Once the second has landed, electricity runs between them in a triangle, strongest at the edge.",
+"s": "The three frogs become one giant frog that can jump three times. The last jump is the biggest.",
 "tip": "Ram med trekantens sider, for de skader mere end midten. Gem Super til, når flere står samlet."
 },
 {
@@ -1111,9 +1111,9 @@
 "slug": "rey",
 "cls": "Marksman",
 "rar": 5,
-"a": "Rey sigter og mærker fjenden. Jo længere han sigter, jo mere skade gør skuddet.",
-"s": "Rey får et skjold og sigter i op til 3 sekunder. Så skyder han alle fjender, han kan se.",
-"x": "Hans angreb healer Ruby, og han løber hurtigere hen mod hende.",
+"a": "Rey takes aim and marks the enemy. The longer he aims, the more damage the shot deals.",
+"s": "Rey gets a shield and aims for up to 3 seconds. Then he shoots every enemy he can see.",
+"x": "His attack heals Ruby, and he moves faster toward her.",
 "tip": "Bliv ved med at ramme den samme fjende. Spiller en ven Ruby, healer I hinanden."
 },
 {
@@ -1122,9 +1122,9 @@
 "slug": "ruby",
 "cls": "Damage Dealer",
 "rar": 5,
-"a": "Ruby kaster to kort i et ottetal. Rammer begge, gør de ekstra skade.",
-"s": "Ruby laver et område, der holder fjender på jorden i 4 sekunder, mens fem skud hvirvler rundt og skader dem.",
-"x": "Hendes angreb healer Rey, og hun løber hurtigere hen mod ham.",
+"a": "Ruby throws two cards in a figure eight. If both hit, they deal extra damage.",
+"s": "Ruby creates an area that keeps enemies on the ground for 4 seconds while five shots swirl around and damage them.",
+"x": "Her attack heals Rey, and she moves faster toward him.",
 "tip": "Øv dig på afstanden, hvor begge kort rammer. Super skader i procent, så brug den på tanks."
 }
 ]
