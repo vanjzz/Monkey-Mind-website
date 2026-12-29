@@ -6,6 +6,11 @@ export const BLAD=`<svg viewBox="0 -120 420 270" aria-hidden="true"><path d="M20
 
 export const ABE=`<svg class="abe" viewBox="0 0 64 74" aria-hidden="true"><g fill="#0b2a2f" stroke="#ffc93c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M38 53C50 58 58 50 54 41C51 35 44 38 47 43M27 53C22 56 18 60 22 66M35 54C38 58 40 62 35 67" fill="none"/><ellipse cx="31" cy="44" rx="8.5" ry="11.5"/><path d="M25 38C17 42 13 47 16 54M36 37C41 28 38 14 33 5" fill="none"/><circle cx="14" cy="28" r="4"/><circle cx="35" cy="26" r="4"/><circle cx="24.5" cy="27" r="10"/><path d="M16 19L14 9L19.5 14L24 6L28 13L34 9L32 19Z" fill="#ffc93c" stroke="none"/><path d="M17 25H23.500Q23.5 30 20.5 30Q17 30 17 25ZM25.5 25H32Q32 30 28.5 30Q25.5 30 25.5 25Z" fill="#2fe0ff" stroke="none"/><path d="M21.5 33.500Q25 35.5 28 33" fill="none" stroke-width="1.8"/></g></svg>`;
 
+// Aben, der løber om Ugens abe. Kun den forreste har krone på.
+export const LOEBER=krone=>`<svg viewBox="0 0 64 46" aria-hidden="true"><g fill="#0b2a2f" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 25C3 24 1 12 8 9C13 7 15 13 11 14" fill="none"/><path class="ben a" d="M18 30C14 34 10 34 7 39M38 30C43 33 47 33 51 37" fill="none"/><path class="ben b" d="M22 32C23 36 21 38 25 42M34 32C32 36 35 38 32 42" fill="none"/><ellipse cx="28" cy="25" rx="15" ry="8.5"/><circle cx="39" cy="17" r="4"/><circle cx="47" cy="19" r="9.5"/><path d="M44.5 16H56Q56 21.500 50.5 21.500Q44.5 21.500 44.5 16Z" fill="currentColor" stroke="none"/>${krone?'<path d="M40 11L37 2L43 6L47 0L51 6L57 2L54.500 11Z" fill="currentColor" stroke="none"/>':''}</g></svg>`;
+
+export const MEDALJE='<svg viewBox="0 0 24 28" aria-hidden="true"><path d="M7 1L11 11M17 1L13 11" fill="none" stroke="#ff4d5e" stroke-width="4"/><circle cx="12" cy="18" r="8.5" fill="#ffc93c"/><path d="M12 12.500L13.700 16.100L17.500 16.600L14.700 19.300L15.400 23.200L12 21.300L8.600 23.200L9.300 19.300L6.500 16.600L10.300 16.100Z" fill="#7a4a00"/></svg>';
+
 const ik=(d,v=48)=>`<svg viewBox="0 0 ${v} ${v}" aria-hidden="true"><path d="${d}"/></svg>`;
 
 export const MENU=[

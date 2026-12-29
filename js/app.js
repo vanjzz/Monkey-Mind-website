@@ -1,4 +1,4 @@
-import {SKILT,BLAD,ABE,MENU,MODES} from './tegn.js';
+import {SKILT,BLAD,ABE,LOEBER,MEDALJE,MENU,MODES} from './tegn.js';
 import {TABEL,TRIN,trin,gevinst,kampe,nulpunkt,loft} from './push.js';
 
 /* ---------- små hjælpere ---------- */
@@ -125,6 +125,7 @@ function hjem(){
     </div>
     <div class="skiltplads">${SKILT}</div>
   </section>
+  ${loebTeaser()}
   ${baner()}
   <section class="blok"><header><h2>${D.rot.length?'Det sker i Brawl Stars':'Lige nu i Brawl Stars'}</h2><a class="link" href="#/nyt/kalender">Se kalenderen</a></header>${tidslinje()}</section>
   <section class="blok"><header><h2>De seneste ændringer</h2><a class="link" href="#/nyt">Se alle balance changes</a></header>
@@ -345,25 +346,45 @@ function nyt(f){
 }
 
 /* ---------- klub ---------- */
-const pushet=()=>{
-  const k=D.klub,H=k.historik||{},graense=new Date(Date.now()-7.5*DAG).toISOString().slice(0,10),fra=Object.keys(H).sort().find(d=>d>=graense);
-  if(!fra||Date.parse(k.opdateret)-Date.parse(fra+'T00:00:00Z')<DAG)return '';
-  const dage=Math.max(1,Math.round((Date.parse(k.opdateret)-Date.parse(fra+'T00:00:00Z'))/DAG)),L=k.medlemmer.filter(m=>H[fra][m.g]!=null).map(m=>({...m,d:m.t-H[fra][m.g]})).sort((a,b)=>b.d-a.d).filter(m=>m.d>0).slice(0,8);
-  if(!L.length)return '';
-  return `<section class="blok"><header><h2>Pushet mest ${dage===1?'det sidste døgn':`de sidste ${dage} dage`}</h2><p>Så mange trofæer er de gået op siden ${dato(fra,false)}.</p></header><ol class="medlemmer">${L.map((m,i)=>`<li><span class="nr">${i+1}</span><span><a href="https://brawlify.com/player/${m.g}" rel="noopener">${esc(m.n)}</a></span><span class="spor" aria-hidden="true"><i style="width:${m.d/L[0].d*100}%"></i></span><span class="tal op">+${tal(m.d)}</span></li>`).join('')}</ol></section>`;
+// Ugens abe: hvem har hentet flest trofæer siden mandag?
+const ugensLoeb=()=>{
+  const k=D.klub,U=k.uge,start=U?Date.parse(U.start+'T00:00:00Z'):0,gang=!!U&&Date.now()<start+7.5*DAG;
+  const L=k.medlemmer.map(m=>({...m,d:gang&&U.t[m.g]!=null?m.t-U.t[m.g]:0})).sort((a,b)=>b.d-a.d||b.t-a.t);
+  return {L,gang,hentet:L.reduce((a,m)=>a+m.d,0),fra:U?.start,sent:U&&Date.parse(U.fra)-start>6*36e5?U.fra:'',slut:U&&new Date(start+6*DAG).toISOString(),igen:Math.round((start+6*DAG-idag())/DAG),top:Math.max(0,L[0].d)};
 };
+const plus=n=>(n>0?'+':n<0?'−':'')+tal(Math.abs(n));
+const medaljer=g=>{const n=(D.klub.vindere||[]).filter(v=>v.g===g).length;return n?`<span class="medalje" role="img" aria-label="Har været Ugens abe ${n===1?'én gang':n+' gange'}" title="Ugens abe">${MEDALJE}${n>1?`×${n}`:''}</span>`:''};
+const spiller=(m,med=true)=>`<a href="https://brawlify.com/player/${m.g}" rel="noopener">${esc(m.n)}</a>${med?medaljer(m.g):''}`;
+const bane=(R,m,i)=>{
+  const p=i<5&&m.d>0?i+1:0;
+  return `<li${p?` class="p${p}"`:''}><span class="nr">${i+1}</span><span class="hvem">${spiller(m)}<small>${tal(m.t)} i alt</small></span><span class="lob" aria-hidden="true"><i style="--x:${R.top?(Math.max(0,m.d)/R.top).toFixed(4):0};--n:${i}">${LOEBER(p===1)}</i></span><span class="tal ${m.d<0?'ned':''}">${plus(m.d)}</span></li>`;
+};
+const loebTeaser=()=>{
+  const R=ugensLoeb();
+  return `<section class="blok"><header><h2>Ugens abe</h2><a class="link" href="#/ugens-abe">Se hele løbet</a><p>${R.top?`${esc(R.L[0].n)} fører lige nu med ${plus(R.top)} trofæer.`:'Hvem henter flest trofæer fra mandag til søndag? Alle står stadig på startlinjen.'}</p></header>${R.top?`<ol class="loeb">${R.L.slice(0,5).map((m,i)=>bane(R,m,i)).join('')}</ol>`:''}</section>`;
+};
+function ugensAbe(){
+  const k=D.klub,R=ugensLoeb(),V=k.vindere||[];
+  return {titel:'Ugens abe',lys:'#ffc93c',html:`
+  <h1>Ugens abe</h1><p class="under">Hele klubben løber om kap. Den, der har hentet flest trofæer, når ugen slutter søndag ved midnat, er Ugens abe.</p>
+  <section class="blok"><div class="traek"><div><strong>${tal(k.trofaeer)}</strong><span>trofæer har klubben i alt</span></div><div><strong>${plus(R.hentet)}</strong><span>trofæer har klubben hentet i denne uge</span></div>${R.gang?`<div><strong>${R.igen<=0?'I dag':R.igen===1?'1 dag':R.igen+' dage'}</strong><span>${R.igen<=0?'slutter løbet':'til sidste dag i løbet'}</span></div>`:''}</div></section>
+  <section class="blok"><header><h2>${R.top?`${esc(R.L[0].n)} fører`:'Alle står på startlinjen'}</h2><p>${R.gang?`${dato(R.fra,false)} til ${dato(R.slut,false)}. Opdateret ${siden(k.opdateret)}, og der kommer nye tal cirka hver tredje time.${R.sent?` I denne uge tæller vi først fra ${dato(R.sent,false)}, for der begyndte siden at måle.`:''}`:'Løbet går i gang, så snart de nye tal er hentet.'}</p></header>
+    <ol class="loeb">${R.L.map((m,i)=>bane(R,m,i)).join('')}</ol>
+    <p class="kilde">Aberne står efter, hvor mange trofæer de har hentet i forhold til den forreste. Nye medlemmer starter fra det antal, de kom ind med.</p></section>
+${V.length?`<section class="blok"><header><h2>Medaljer</h2><p>Vinderen får en medalje ved sit navn, hver gang en uge slutter.</p></header><ol class="vindere">${V.map(v=>`<li>${MEDALJE}<span>${spiller(v,false)}<small>Ugens abe, ${dato(v.start,false)} til ${dato(new Date(Date.parse(v.start)+6*DAG).toISOString())}</small></span>${v.d?`<b>${plus(v.d)}</b>`:''}</li>`).join('')}</ol></section>`:''}`};
+}
 function klub(){
   const k=D.klub,L=k.medlemmer,max=L[0].t,snit=k.trofaeer/L.length,ROLLE={president:'President',vicePresident:'Vice President'};
   return {titel:'Klubben',lys:'#ffc93c',side:'klub',html:`
   <section class="klubtop"><img src="img/logo.svg" alt="Klubbens logo: en abe med krone, solbriller og pokal" width="360" height="360"><div><h1>Klubben Monkey Mind</h1><p class="under">Dansk og engelsk klub med egen Discord-server. Top 2 i Danmark i 23/24, og Mega Pig bliver fyldt hver gang.</p>
     <div class="efter"><button type="button" class="knap fuld" id="kopi">Kopiér #${k.tag}</button>${k.discord?`<a class="knap" href="https://discord.gg/${k.discord}" rel="noopener">Åbn Discord</a>`:''}</div><p class="kilde" id="kopisvar" role="status">Søg på tagget under Social i spillet, og tryk på Join.</p></div></section>
   <section class="blok"><div class="traek">${k.plads?`<div><strong>Nr. ${k.plads}</strong><span>af alle klubber i Danmark</span></div>`:''}<div><strong>${tal(k.trofaeer)}</strong><span>trofæer i alt</span></div><div><strong>${L.length} af 30</strong><span>medlemmer</span></div><div><strong>${tal(snit)}</strong><span>trofæer pr. medlem i snit</span></div><div><strong>${tal(k.krav)}</strong><span>trofæer er kravet i spillet, men vi går efter 115.000 og op</span></div></div></section>
-  ${pushet()}
+  ${loebTeaser()}
   <section class="blok"><header><h2>Fylder vi Mega Pig?</h2><p>Den er fuld ved 80 sejre, og hvert medlem har 6 billetter. Prøv, hvad der sker, når flere spiller med.</p></header>
     <div class="plan"><form id="gris"><label class="skyder"><span>Medlemmer, der spiller <output id="om" for="gm"></output></span><input id="gm" type="range" min="1" max="30" value="${L.length}"></label><label class="skyder"><span>Så tit vinder de <output id="ov" for="gv"></output></span><input id="gv" type="range" min="35" max="80" value="55"></label></form><div class="facit" id="gfacit" aria-live="polite"></div></div>
   </section>
   <section class="blok"><header><h2>Medlemmer</h2><p>Opdateret ${siden(k.opdateret)}. Tryk på et navn for at se spilleren på Brawlify.</p></header>
-    <ol class="medlemmer">${L.map((m,i)=>`<li><span class="nr">${i+1}</span><span><a href="https://brawlify.com/player/${m.g}" rel="noopener">${esc(m.n)}</a>${ROLLE[m.r]?`<small>${ROLLE[m.r]}</small>`:''}</span><span class="spor" aria-hidden="true"><i style="width:${m.t/max*100}%"></i></span><span class="tal">${tal(m.t)}</span></li>`).join('')}</ol>
+    <ol class="medlemmer">${L.map((m,i)=>`<li><span class="nr">${i+1}</span><span>${spiller(m)}${ROLLE[m.r]?`<small>${ROLLE[m.r]}</small>`:''}</span><span class="spor" aria-hidden="true"><i style="width:${m.t/max*100}%"></i></span><span class="tal">${tal(m.t)}</span></li>`).join('')}</ol>
   </section>`,
   efter(){
     $('#kopi').addEventListener('click',async()=>{const s=$('#kopisvar');try{await navigator.clipboard.writeText('#'+k.tag);s.textContent='Kopieret. Åbn Brawl Stars, gå til Social, og sæt tagget ind i søgefeltet.'}catch{s.textContent=`Det kunne ikke kopieres. Skriv #${k.tag} i søgefeltet under Social i spillet.`}});
@@ -415,7 +436,7 @@ function flytAbe(side,straks){
 /* ---------- rute ---------- */
 const indhold=$('#indhold');let nuv=null,sidste='',aktuel='',klik=false;
 const pos={};   // hvor langt nede man var på hver side, så tilbage-knappen lander samme sted
-const SIDER={'':hjem,meta,brawlers,push,nyt,klub};
+const SIDER={'':hjem,meta,brawlers,push,nyt,klub,'ugens-abe':ugensAbe};
 function rute(behold){
   const dele=location.hash.replace(/^#\/?/,'').split('/').map(x=>{try{return decodeURIComponent(x)}catch{return x}}),[s='',a,b]=dele;
   const S=s==='brawlers'&&a?brawler(a):SIDER[s]?SIDER[s](a,b):fejl('Siden findes ikke','Linket er måske gammelt eller skrevet forkert.');
@@ -425,7 +446,7 @@ function rute(behold){
   lys(S.lys);
   indhold.innerHTML=S.html;
   document.title=S.titel==='Monkey Mind'?'Monkey Mind, Brawl Stars-klub og meta':`${S.titel}, Monkey Mind`;
-  const side=s in SIDER?s:'';
+  const side=s==='ugens-abe'?'klub':s in SIDER?s:'';
   $$('[data-side]',menu).forEach(x=>x.dataset.side===side?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current'));
   flytAbe(side);
   S.efter?.();
