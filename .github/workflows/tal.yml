@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [vaerktoej/opdater.mjs, .github/workflows/tal.yml]
+    paths: [vaerktoej/opdater.mjs, vaerktoej/hent_nyt.py, .github/workflows/tal.yml]
 
 permissions:
   contents: write
@@ -28,6 +28,8 @@ jobs:
           path: .tilstand
           key: kampe-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: kampe-
+      - name: Læs Supercells nyheder
+        run: python3 vaerktoej/hent_nyt.py
       - name: Spørg Brawl Stars
         env:
           BRAWL_API_KEY: ${{ secrets.BRAWL_API_KEY }}
