@@ -36,6 +36,7 @@ jobs:
       - name: Spørg Brawl Stars
         env:
           BRAWL_API_KEY: ${{ secrets.BRAWL_API_KEY }}
+          NINJA_API_KEY: ${{ secrets.NINJA_API_KEY }}
         run: node vaerktoej/opdater.mjs
       - name: Gem og udgiv
         if: always()
