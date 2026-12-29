@@ -58,7 +58,7 @@ body:not([data-side=""]) .jungle svg{filter:brightness(.52)}
 .top{position:sticky;top:0;z-index:20;display:flex;align-items:stretch;gap:24px;padding:0 max(20px,calc((100vw - 1180px)/2));height:98px;
   background:linear-gradient(color-mix(in srgb,var(--nat) 96%,transparent) 62%,transparent)}
 .hjemlink{white-space:nowrap;display:flex;align-items:center;gap:12px;text-decoration:none;font:400 25px/1 var(--neon);padding-top:8px}
-.hjemlink img{width:46px;height:46px;border-radius:50%;box-shadow:0 0 0 1px #000,0 0 18px color-mix(in srgb,var(--guld) 45%,transparent)}
+.hjemlink img{width:50px;height:50px;border-radius:50%;box-shadow:0 0 18px color-mix(in srgb,var(--guld) 45%,transparent)}
 .lian{position:relative;margin-left:auto;display:flex;align-items:stretch}
 .lian a{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;width:96px;padding:0 4px 10px;text-decoration:none;font-size:14.5px;color:var(--svag);transition:color .2s}
 .lian a svg{width:27px;height:27px;margin-bottom:9px;fill:none;stroke:var(--svag);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:opacity .18s,stroke .2s}
@@ -172,9 +172,22 @@ section.blok{margin-top:64px}
 .mid{color:#6fc3ff}
 
 .klubfelt{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px 38px;align-items:center;padding:30px 34px;border-radius:26px;background:linear-gradient(120deg,#1d1604,#0b1f20 70%);box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--guld) 60%,transparent),0 0 46px color-mix(in srgb,var(--guld) 14%,transparent);--lys:var(--guld)}
-.klubfelt .skilt{width:190px}
+.klubfelt img{width:220px;height:220px}
 .klubfelt p{color:var(--svag);max-width:60ch;margin-top:8px}
 .klubfelt .efter{margin-top:18px}
+
+/* baner lige nu */
+.nubaner{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 24px}
+.nubaner a{display:grid;grid-template-columns:104px minmax(0,1fr);gap:16px;align-items:stretch;text-decoration:none;border-bottom:4px solid color-mix(in oklab,var(--m) 76%,#fff);box-shadow:0 18px 22px -20px var(--m);background:linear-gradient(100deg,color-mix(in oklab,var(--m) 24%,var(--loev)),transparent 80%);border-radius:18px 18px 0 0;overflow:hidden}
+.nubaner .bane{position:relative;overflow:hidden;min-height:158px}
+.nubaner .bane img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:scale .35s ease-out}
+.nubaner a:hover .bane img{scale:1.06}
+.nutekst{display:flex;flex-direction:column;justify-content:center;padding:12px 10px 12px 0;font-size:14.5px;color:color-mix(in oklab,var(--svag) 60%,#fff);line-height:1.35}
+.nutekst b{font:400 21px/1.1 var(--neon);color:#fff}
+.numode{display:flex;align-items:center;gap:7px;margin:6px 0 1px;color:#fff}
+.numode svg{width:20px;height:20px;fill:none;stroke:color-mix(in oklab,var(--m) 78%,#fff);stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+.nutrio{display:flex;gap:6px;margin-top:10px}
+.nutrio .foto{width:42px;border-radius:9px;font-size:16px}
 
 /* --- meta ---------------------------------------------------------- */
 .metatop{margin-top:34px}
@@ -382,7 +395,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 
 /* --- klub ---------------------------------------------------------------- */
 .klubtop{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px 44px;align-items:center}
-.klubtop .skilt{width:340px}
+.klubtop img{width:360px;height:360px;border-radius:50%;box-shadow:0 0 80px color-mix(in srgb,var(--guld) 34%,transparent)}
 .medlemmer li{display:grid;grid-template-columns:34px minmax(0,230px) minmax(0,1fr) 92px;gap:0 16px;align-items:center;min-height:46px;padding:5px 0;border-top:1px solid var(--loev2)}
 .medlemmer .nr{color:var(--svag);text-align:right;font-variant-numeric:tabular-nums}
 .medlemmer a{color:#fff;text-decoration:none;font-weight:500;overflow-wrap:anywhere}
@@ -407,7 +420,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
   .scene{grid-template-columns:minmax(0,1fr)}
   .scene>.skiltplads{order:-1}
   .skilt{max-width:310px}
-  .kort{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .kort,.nubaner{grid-template-columns:repeat(2,minmax(0,1fr))}
   .trin{grid-template-columns:repeat(2,minmax(0,1fr))}
   .plan{grid-template-columns:minmax(0,1fr)}
   .pliste{columns:1}
@@ -422,7 +435,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
   section.blok{margin-top:52px}
   .top{position:relative;height:calc(66px + env(safe-area-inset-top,0px));padding:env(safe-area-inset-top,0px) 16px 0;background:none}
   .hjemlink{font-size:23px;padding:0}
-  .hjemlink img{width:40px;height:40px}
+  .hjemlink img{width:44px;height:44px}
   .lian{position:fixed;left:0;right:0;bottom:0;margin:0;height:calc(76px + var(--bund));padding-bottom:var(--bund);background:linear-gradient(color-mix(in srgb,var(--nat2) 92%,transparent),var(--nat2));backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
   .lian a{flex:1;width:auto;font-size:12.5px;padding:0 0 9px}
   .lian a svg{width:23px;height:23px;margin-bottom:6px}
@@ -440,6 +453,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
   .podie .pfoto{inset:0 0 50px}
   .podie a:first-child .pfoto{inset:0 0 62px}
   #podie::after{top:486px}
+  .nubaner{grid-template-columns:minmax(0,1fr);gap:18px}
   .fakta{grid-template-columns:minmax(0,1fr);gap:16px}
   .fakta a{display:grid;grid-template-columns:41% minmax(0,1fr);height:auto;min-height:140px;border-radius:22px 22px 0 0}
   .fakta .pfoto{position:relative;inset:auto}
@@ -456,7 +470,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
   .tidslinje li.nu::before{background:linear-gradient(var(--lys),var(--ror))}
   .toside,.regler,.zliste,.trin.tre{grid-template-columns:minmax(0,1fr)}
   .klubfelt{grid-template-columns:minmax(0,1fr);padding:24px 20px}
-  .klubfelt .skilt{width:150px;margin:0}
+  .klubfelt img{width:170px;height:170px}
   .hylde{grid-template-columns:minmax(0,1fr);padding-top:26px}
   .bogstav{display:flex;align-items:baseline;gap:12px;padding:0 0 10px}
   .bogstav p{font-size:16px;margin:0}
@@ -489,7 +503,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
   .trin{grid-template-columns:minmax(0,1fr);gap:22px}
   .nyheder li{grid-template-columns:minmax(0,1fr)}
   .klubtop{grid-template-columns:minmax(0,1fr)}
-  .klubtop .skilt{width:250px}
+  .klubtop img{width:270px;height:270px;margin:0 auto}
   .medlemmer li{grid-template-columns:26px minmax(0,1fr) 78px;gap:0 12px;padding:7px 0}
   .medlemmer .tal{grid-row:1;grid-column:3}
   .medlemmer .spor{grid-column:2/-1;height:8px;margin-top:5px}

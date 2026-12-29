@@ -35,10 +35,22 @@ const TYPE={buff:'Buff',nerf:'Nerf',mix:'Ændret'};
 /* ---------- data ---------- */
 let D={}, navn={}, slug={};
 const hentJson=n=>fetch(`data/${n}.json`).then(r=>{if(!r.ok)throw Error(n+' '+r.status);return r.json()});
+const live=n=>fetch(`data/live/${n}.json`,{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null);
 async function data(){
-  const[brawlers,meta,pro,nyt,klub]=await Promise.all(['brawlers','meta','pro','nyt','klub'].map(hentJson));
-  D={brawlers,meta,pro,nyt,klub};
+  const[brawlers,meta,pro,nyt,klub,lKlub,lRot,lMeta]=await Promise.all([...['brawlers','meta','pro','nyt','klub'].map(hentJson),...['klub','rotation','meta'].map(live)]);
+  D={brawlers,meta,pro,nyt,klub,rot:lRot?.baner||[]};
   for(const b of brawlers){navn[b.name]=b;slug[b.slug]=b}
+  // Friske tal fra Brawl Stars vinder over dem, siden blev født med
+  if(lKlub?.medlemmer?.length&&lKlub.opdateret>=klub.opdateret)D.klub={...klub,...lKlub};
+  const nr=Object.fromEntries(brawlers.map(b=>[b.id,b.name])),liste=L=>L.filter(x=>nr[x.i]).map(x=>({n:nr[x.i],w:x.w,g:x.g,t:x.t}));
+  meta.dato={r:meta.opdateret,sd:meta.opdateret};
+  if(lMeta?.klar){
+    const wf=Object.fromEntries(Object.values(meta.maps).flat().map(x=>[x[0],x[5]]));
+    for(const[m,L]of Object.entries(lMeta.modes))if(L.length)meta.modes[m]=liste(L);
+    for(const[m,L]of Object.entries(lMeta.maps)){const K=L.filter(x=>nr[x.b]&&nr[x.p]).map(x=>[x.n,nr[x.b],x.w,nr[x.p],x.id,wf[x.n]||null]);if(K.length)meta.maps[m]=K}
+    meta.egne=lMeta;meta.dato.r=lMeta.opdateret;
+  }
+  if(lMeta?.showdown?.liste?.length>60){meta.modes.showdown=liste(lMeta.showdown.liste);meta.egneSd=lMeta.showdown;meta.dato.sd=lMeta.opdateret}
   // plads i hver gamemode og samlet styrke i Ranked
   for(const m of MODES)meta.modes[m.id].forEach((x,i)=>{const b=navn[x.n];(b.m??={})[m.id]={...x,plads:i+1}});
   for(const b of brawlers){const v=MODES.filter(m=>m.id!=='showdown'&&b.m?.[m.id]).map(m=>b.m[m.id].w);b.snit=v.length>=3?v.reduce((a,c)=>a+c,0)/v.length:null}
@@ -63,7 +75,10 @@ const vaerdi=l=>{
   const e=l[3]||'',f=x=>(typeof x==='number'?tal(x,Number.isInteger(x)?0:1):x);
   return `<li><span>${esc(l[0])}</span><span class="foer"><s>${f(l[1])}</s> <span class="usynlig">til</span> <b>${f(l[2])}${esc(e)}</b></span></li>`;
 };
-const datoLinje=()=>`Tallene er fra ${dato(D.meta.opdateret)}.${omDage(D.meta.opdateret)<-30?' Der kan være sket ændringer siden.':''}`;
+const siden=s=>{const m=Math.max(0,Math.round((Date.now()-Date.parse(s))/6e4));return m<2?'lige nu':m<60?`for ${m} minutter siden`:m<120?'for en time siden':m<1440?`for ${Math.floor(m/60)} timer siden`:m<2880?'i går':dato(s)};
+const datoLinje=(k='r')=>{const d=D.meta.dato[k];return `Tallene er fra ${dato(d)}.${omDage(d)<-30?' Der kan være sket ændringer siden.':''}`};
+const kildeRanked=()=>D.meta.egne?`Vi regner dem selv ud fra ${tal(D.meta.egne.kampe)} Ranked-kampe siden ${dato(D.meta.egne.fra,false)}, hvor alle seks spillere var Legendary eller højere.`:`Kilde: Brawl Lab, ${tal(D.meta.kampe)} Ranked-kampe mellem topspillere fra hele verden over 20 dage.`;
+const kildeSd=()=>D.meta.egneSd?`Vi regner dem selv ud fra ${tal(D.meta.egneSd.kampe)} Solo Showdown-kampe med nogle af verdens og Danmarks bedste spillere.`:`Kilde: BrawlMetrics, ${tal(D.meta.showdownKampe)} Solo Showdown-kampe på alle niveauer.`;
 
 /* ---------- forside ---------- */
 let valgtMode=mode(hent('mode'))?.id||'gemGrab';
@@ -85,6 +100,11 @@ const tidslinje=()=>{
 const aendrRaekke=x=>{const b=navn[x.b],l=x.l[0],f=v=>typeof v==='number'?tal(v,Number.isInteger(v)?0:1):v;
   return `<a class="aendr" href="${til(b)}">${foto(b)}<span><b>${esc(b.name)}</b><span>${esc(l[0])}${l.length>1?`: ${f(l[1])} til ${f(l[2])}${esc(l[3]||'')}`:''}${x.l.length>1?`, og ${x.l.length-1} mere`:''}</span></span></a>`};
 
+const lukker=s=>{const t=(Date.parse(s)-Date.now())/36e5;return t<1?`Lukker om ${Math.max(1,Math.round(t*60))} minutter`:t<1.5?'Lukker om en time':t<48?`Lukker om ${Math.round(t)} timer`:`Lukker om ${Math.round(t/24)} dage`};
+const baner=()=>{
+  const nu=Date.now(),set=new Set(),L=D.rot.map(x=>({...x,m:mode(x.mode==='soloShowdown'?'showdown':x.mode)})).filter(x=>x.m&&Date.parse(x.start)<=nu&&Date.parse(x.slut)>nu&&!set.has(x.id)&&set.add(x.id)).sort((a,b)=>MODES.indexOf(a.m)-MODES.indexOf(b.m));
+  return L.length?`<section class="blok"><header><h2>Baner lige nu</h2><p>De baner, der er åbne i spillet, og de tre stærkeste brawlers til hver.</p></header><div class="nubaner">${L.map(x=>{const T=D.meta.modes[x.m.id].slice(0,3).map(y=>navn[y.n]);return `<a style="--m:${x.m.farve}" href="#/meta/${x.m.slug}"><span class="bane"><span aria-hidden="true"></span>${billede(`maps/regular/${x.id}.png`)}</span><span class="nutekst"><b>${esc(x.kort)}</b><span class="numode">${x.m.ikon}${x.m.navn}</span><span>${lukker(x.slut)}</span><span class="nutrio">${T.map(foto).join('')}<span class="usynlig">Stærkest: ${T.map(b=>esc(b.name)).join(', ')}</span></span></span></a>`}).join('')}</div></section>`:'';
+};
 function hjem(){
   const m=mode(valgtMode),k=D.klub,P=D.pro.all,ban=[...P].sort((a,b)=>b.b-a.b)[0],pick=[...P].sort((a,b)=>b.p-a.p)[0],alt=[...P].filter(x=>x.p>=5&&x.w===x.p).sort((a,b)=>b.p-a.p)[0];
   const buff=D.aendr.filter(x=>x.t==='buff').slice(0,4),nerf=D.aendr.filter(x=>x.t==='nerf').slice(0,4);
@@ -98,7 +118,8 @@ function hjem(){
     </div>
     <div class="skiltplads">${SKILT}</div>
   </section>
-  <section class="blok"><header><h2>Lige nu i Brawl Stars</h2><a class="link" href="#/nyt/kalender">Se kalenderen</a></header>${tidslinje()}</section>
+  ${baner()}
+  <section class="blok"><header><h2>${D.rot.length?'Det sker i Brawl Stars':'Lige nu i Brawl Stars'}</h2><a class="link" href="#/nyt/kalender">Se kalenderen</a></header>${tidslinje()}</section>
   <section class="blok"><header><h2>De seneste ændringer</h2><a class="link" href="#/nyt">Se alle balance changes</a></header>
     <div class="toside"><div class="tavle"><h3>▲ Blev bedre</h3>${buff.map(aendrRaekke).join('')}</div><div class="tavle n"><h3>▼ Blev dårligere</h3>${nerf.map(aendrRaekke).join('')}</div></div>
   </section>
@@ -109,7 +130,7 @@ function hjem(){
       <a class="r${navn[alt.n].rar}" href="${til(navn[alt.n])}">${portraet(navn[alt.n])}<span><strong>${alt.w} af ${alt.p} vundet</strong>${esc(alt.n)} vandt hver eneste gang, et hold valgte ham.</span></a>
     </div>
   </section>
-  <section class="blok"><div class="klubfelt">${SKILT.replaceAll('slor','slor2').replace('role="img" aria-label="Monkey Mind, klubbens logo som neonskilt"','aria-hidden="true"')}<div><h2>Kom med i Monkey Mind</h2><p>${tal(k.trofaeer)} trofæer og ${k.medlemmer.length} af 30 medlemmer. Klubben er åben for alle med mindst ${tal(k.krav)} trofæer, og Mega Pig bliver fyldt hver gang.</p><div class="efter"><a class="knap" href="#/klub">Se klubben</a>${k.discord?`<a class="link" href="https://discord.gg/${k.discord}" rel="noopener">Åbn vores Discord</a>`:`<a class="link" href="#/push">Lær at pushe først</a>`}</div></div></div></section>`,
+  <section class="blok"><div class="klubfelt"><img src="img/logo.svg" alt="" width="220" height="220" loading="lazy"><div><h2>Kom med i Monkey Mind</h2><p>${tal(k.trofaeer)} trofæer og ${k.medlemmer.length} af 30 medlemmer. Klubben er åben for alle med mindst ${tal(k.krav)} trofæer, og Mega Pig bliver fyldt hver gang.</p><div class="efter"><a class="knap" href="#/klub">Se klubben</a>${k.discord?`<a class="link" href="https://discord.gg/${k.discord}" rel="noopener">Åbn vores Discord</a>`:`<a class="link" href="#/push">Lær at pushe først</a>`}</div></div></div></section>`,
   efter(){
     const h=$('#hh');
     if(matchMedia('(hover:hover)').matches&&!roligt.matches)$('.scene').addEventListener('pointermove',e=>h.style.setProperty('--tilt',((e.clientX/innerWidth-.5)*-26).toFixed(1)));
@@ -132,8 +153,8 @@ function meta(s,f){
     panel=`${sd?'':`<p class="noegle"><span><span class="pro">PRO</span> en af de seks, proerne oftest valgte eller bannede til World Finals 2026. Står den lavt på listen, er den nok svær at bruge uden et fast hold.</span></p>`}
     ${'SABCD'.split('').map(t=>{const R=L.filter(x=>x.t===t);return R.length?`<section class="hylde ${t}" aria-label="${t}: ${TIER[t]}"><div class="bogstav"><h3>${t}</h3><p>${TIER[t]}</p></div><div class="rk">${R.map(x=>brik(navn[x.n],pct(x.w),top.has(x.n))).join('')}</div></section>`:''}).join('')}
     ${uden.length?`<details class="rest"><summary>${uden.length} brawlers har for få kampe til en plads</summary><p>${uden.map(b=>link(b.name)).join(', ')}.</p></details>`:''}
-    <details class="rest"><summary>Hvad betyder tallene?</summary><p>${sd?`Procenten er, hvor tit brawleren ender i top 4 i Solo Showdown. Gennemsnittet er ${tal(D.sdSnit)} %. S er 72,5 % og op, A er 69 %, B er 66 %, C er 62,5 %, og resten er D.`:`Procenten er, hvor tit brawleren vinder i Ranked. 50 % er helt i midten. Brawlers med få kampe er trukket lidt tilbage mod 50 %, så en heldig dag ikke giver et S. S er 52,4 % og op, A er 50,4 %, B er 48,6 %, C er 46,4 %, og resten er D.`} En høj procent betyder ikke, at brawleren er let. Den siger kun, at de, der kan spille den, vinder.</p></details>
-    <p class="kilde">${datoLinje()} ${sd?`Kilde: BrawlMetrics, ${tal(D.meta.showdownKampe)} Solo Showdown-kampe på alle niveauer.`:`Kilde: Brawl Lab, ${tal(D.meta.kampe)} Ranked-kampe mellem topspillere fra hele verden over 20 dage.`}</p>`;
+    <details class="rest"><summary>Hvad betyder tallene?</summary><p>${sd?`Procenten er, hvor tit brawleren ender i top 4 i Solo Showdown. Gennemsnittet er ${tal(D.sdSnit)} %. S ligger mindst 6,6 point over gennemsnittet, A mindst 3,1, B er omkring det, C er lidt under, og resten er D.`:`Procenten er, hvor tit brawleren vinder i Ranked. 50 % er helt i midten. Brawlers med få kampe er trukket lidt tilbage mod 50 %, så en heldig dag ikke giver et S. S er 52,4 % og op, A er 50,4 %, B er 48,6 %, C er 46,4 %, og resten er D.`} En høj procent betyder ikke, at brawleren er let. Den siger kun, at de, der kan spille den, vinder.</p></details>
+    <p class="kilde">${datoLinje(sd?'sd':'r')} ${sd?kildeSd():kildeRanked()}</p>`;
   }else if(fane==='proer'){
     const n=D.pro.sets[m.id],max=Math.max(...pro.map(x=>x.p+x.b));
     panel=`<p class="under">I ${m.navn} blev der spillet ${n} sæt til World Finals i Tokyo i november 2026. Jo længere linje, jo mere respekt havde proerne for brawleren.</p>
@@ -142,7 +163,7 @@ function meta(s,f){
     <p class="kilde">Kilde: brawlstats.org, alle 24 kampe og ${D.pro.total} sæt fra 20. til 22. november 2026. Natus Vincere vandt 4-3 over FUT Esports.</p>`;
   }else if(fane==='baner'){
     panel=`<div class="kort">${D.meta.maps[m.id].map(([n,b,w,mest,id,wf])=>`<figure><div class="bane">${`<span aria-hidden="true"></span>`}${billede(`maps/regular/${id}.png`)}</div><figcaption><h3>${esc(n)}</h3><dl><div><dt>Bedst</dt><dd>${link(b)}, ${pct(w)}</dd></div><div><dt>Mest spillet</dt><dd>${link(mest)}</dd></div>${wf?.[0].length?`<div><dt>Proernes valg</dt><dd>${wf[0].map(link).join(', ')}</dd></div>`:''}${wf?.[1].length?`<div><dt>Proernes bans</dt><dd>${wf[1].map(link).join(', ')}</dd></div>`:''}</dl></figcaption></figure>`).join('')}</div>
-    <p class="kilde">Bedst og mest spillet er fra Trophy Coach, 384.002 Ranked-kampe fra 19. november til 16. december 2026. Proernes valg og bans er fra World Finals og vises kun, hvis banen blev spillet flere gange der.</p>`;
+    <p class="kilde">${D.meta.egne?`Bedst og mest spillet: ${datoLinje()} ${kildeRanked()}`:'Bedst og mest spillet er fra Trophy Coach, 384.002 Ranked-kampe fra 19. november til 16. december 2026.'} Proernes valg og bans er fra World Finals og vises kun, hvis banen blev spillet flere gange der.</p>`;
   }else{
     const find=k=>L.find(x=>k.includes(navn[x.n].cls)),H=[['Forrest',find(FORAN)],['I midten',find(MIDT)],['Bagerst',find(BAG)]];
     panel=`<ol class="trin tre">${m.raad.map(r=>`<li><p>${r}</p></li>`).join('')}</ol>
@@ -218,7 +239,7 @@ function brawler(s){
   </section>
   <section class="blok"><div class="toside"><div><h2>Sådan bruger du ${n}</h2><p class="tip">${esc(b.tip)}</p></div>
     <div><h2>${esc(b.cls)}</h2><p class="under">${K[0]}</p><dl class="mod"><div><dt class="op">Ofte god mod</dt><dd>${K[1]}</dd></div><div><dt class="ned">Pas på</dt><dd>${K[2]}</dd></div></dl><p class="kilde">Gælder for klassen som helhed. Der er altid undtagelser.</p></div></div></section>
-  <section class="blok"><header><h2>Så god er ${n} i hver gamemode</h2><p>Stregen i midten er 50 % sejre. Til højre for den vinder ${n} mere end halvdelen. I Showdown er midten gennemsnittet, ${tal(D.sdSnit)} % i top 4.</p></header><ul class="maaler">${maaler}</ul><p class="kilde">${datoLinje()} Ranked fra Brawl Lab, Solo Showdown fra BrawlMetrics.</p></section>
+  <section class="blok"><header><h2>Så god er ${n} i hver gamemode</h2><p>Stregen i midten er 50 % sejre. Til højre for den vinder ${n} mere end halvdelen. I Showdown er midten gennemsnittet, ${tal(D.sdSnit)} % i top 4.</p></header><ul class="maaler">${maaler}</ul><p class="kilde">${datoLinje()} ${D.meta.egne?kildeRanked():'Ranked fra Brawl Lab, Solo Showdown fra BrawlMetrics.'}</p></section>
   <section class="blok"><header><h2>Til World Finals 2026</h2></header>${P?`<div class="traek tal3"><div><strong>${P.p}</strong><span>${P.p===1?'gang valgt':'gange valgt'}</span></div><div><strong>${P.b}</strong><span>${P.b===1?'gang bannet':'gange bannet'}</span></div><div><strong>${P.p?`${P.w} af ${P.p}`:'Ingen'}</strong><span>${P.p?'sæt vundet med '+n:'hold endte med at spille '+n}</span></div></div>`:`<p class="under">Ingen hold valgte eller bannede ${n} i de ${D.pro.total} sæt.</p>`}</section>
   <section class="blok"><header><h2>Gadgets og star powers</h2></header><div id="evner"><p class="under">Henter evner …</p></div></section>
   <section class="blok"><header><h2>Seneste ændringer</h2></header>${Z.length?`<div class="zliste">${Z.map(x=>`<article><h3>${dato(x.dato)} ${maerke(x.t)}</h3><ul>${x.l.map(vaerdi).join('')}</ul></article>`).join('')}</div>`:`<p class="under">${n} blev ikke ændret i de to balance changes i november 2026, og der er ikke kommet nye siden.</p>`}</section>
@@ -317,16 +338,24 @@ function nyt(f){
 }
 
 /* ---------- klub ---------- */
+const pushet=()=>{
+  const k=D.klub,H=k.historik||{},graense=new Date(Date.now()-7.5*DAG).toISOString().slice(0,10),fra=Object.keys(H).sort().find(d=>d>=graense);
+  if(!fra||Date.parse(k.opdateret)-Date.parse(fra+'T00:00:00Z')<DAG)return '';
+  const dage=Math.max(1,Math.round((Date.parse(k.opdateret)-Date.parse(fra+'T00:00:00Z'))/DAG)),L=k.medlemmer.filter(m=>H[fra][m.g]!=null).map(m=>({...m,d:m.t-H[fra][m.g]})).sort((a,b)=>b.d-a.d).filter(m=>m.d>0).slice(0,8);
+  if(!L.length)return '';
+  return `<section class="blok"><header><h2>Pushet mest ${dage===1?'det sidste døgn':`de sidste ${dage} dage`}</h2><p>Så mange trofæer er de gået op siden ${dato(fra,false)}.</p></header><ol class="medlemmer">${L.map((m,i)=>`<li><span class="nr">${i+1}</span><span><a href="https://brawlify.com/player/${m.g}" rel="noopener">${esc(m.n)}</a></span><span class="spor" aria-hidden="true"><i style="width:${m.d/L[0].d*100}%"></i></span><span class="tal op">+${tal(m.d)}</span></li>`).join('')}</ol></section>`;
+};
 function klub(){
   const k=D.klub,L=k.medlemmer,max=L[0].t,snit=k.trofaeer/L.length,ROLLE={president:'President',vicePresident:'Vice President'};
   return {titel:'Klubben',lys:'#ffc93c',side:'klub',html:`
-  <section class="klubtop">${SKILT}<div><h1>Klubben Monkey Mind</h1><p class="under">Dansk og engelsk klub med egen Discord-server. Top 2 i Danmark i 23/24, og Mega Pig bliver fyldt hver gang.</p>
+  <section class="klubtop"><img src="img/logo.svg" alt="Klubbens logo: en abe med krone, solbriller og pokal" width="360" height="360"><div><h1>Klubben Monkey Mind</h1><p class="under">Dansk og engelsk klub med egen Discord-server. Top 2 i Danmark i 23/24, og Mega Pig bliver fyldt hver gang.</p>
     <div class="efter"><button type="button" class="knap fuld" id="kopi">Kopiér #${k.tag}</button>${k.discord?`<a class="knap" href="https://discord.gg/${k.discord}" rel="noopener">Åbn Discord</a>`:''}</div><p class="kilde" id="kopisvar" role="status">Søg på tagget under Social i spillet, og tryk på Join.</p></div></section>
-  <section class="blok"><div class="traek"><div><strong>${tal(k.trofaeer)}</strong><span>trofæer i alt</span></div><div><strong>${L.length} af 30</strong><span>medlemmer</span></div><div><strong>${tal(snit)}</strong><span>trofæer pr. medlem i snit</span></div><div><strong>${tal(k.krav)}</strong><span>trofæer er kravet i spillet, men vi går efter 115.000 og op</span></div></div></section>
+  <section class="blok"><div class="traek">${k.plads?`<div><strong>Nr. ${k.plads}</strong><span>af alle klubber i Danmark</span></div>`:''}<div><strong>${tal(k.trofaeer)}</strong><span>trofæer i alt</span></div><div><strong>${L.length} af 30</strong><span>medlemmer</span></div><div><strong>${tal(snit)}</strong><span>trofæer pr. medlem i snit</span></div><div><strong>${tal(k.krav)}</strong><span>trofæer er kravet i spillet, men vi går efter 115.000 og op</span></div></div></section>
+  ${pushet()}
   <section class="blok"><header><h2>Fylder vi Mega Pig?</h2><p>Den er fuld ved 80 sejre, og hvert medlem har 6 billetter. Prøv, hvad der sker, når flere spiller med.</p></header>
     <div class="plan"><form id="gris"><label class="skyder"><span>Medlemmer, der spiller <output id="om" for="gm"></output></span><input id="gm" type="range" min="1" max="30" value="${L.length}"></label><label class="skyder"><span>Så tit vinder de <output id="ov" for="gv"></output></span><input id="gv" type="range" min="35" max="80" value="55"></label></form><div class="facit" id="gfacit" aria-live="polite"></div></div>
   </section>
-  <section class="blok"><header><h2>Medlemmer</h2><p>Tallene er fra ${dato(k.opdateret)}. Tryk på et navn for at se spilleren på Brawlify.</p></header>
+  <section class="blok"><header><h2>Medlemmer</h2><p>Opdateret ${siden(k.opdateret)}. Tryk på et navn for at se spilleren på Brawlify.</p></header>
     <ol class="medlemmer">${L.map((m,i)=>`<li><span class="nr">${i+1}</span><span><a href="https://brawlify.com/player/${m.g}" rel="noopener">${esc(m.n)}</a>${ROLLE[m.r]?`<small>${ROLLE[m.r]}</small>`:''}</span><span class="spor" aria-hidden="true"><i style="width:${m.t/max*100}%"></i></span><span class="tal">${tal(m.t)}</span></li>`).join('')}</ol>
   </section>`,
   efter(){
@@ -411,6 +440,7 @@ indhold.addEventListener('keydown',e=>{
 });
 
 $('#jungle').innerHTML=BLAD.repeat(4);
+const apiKilde=()=>{if(D.rot.length||D.meta.egne)$('#apikilde').textContent='Brawl Stars’ officielle API, '};
 addEventListener('resize',()=>{const a=$('[aria-current]',menu);if(a)flytAbe(a.dataset.side,true)});
 document.fonts?.ready.then(()=>{const a=$('[aria-current]',menu);if(a)flytAbe(a.dataset.side,true)});
 
@@ -419,6 +449,6 @@ async function start(){
     indhold.innerHTML=`<section class="fejl"><h1>Siden kunne ikke hente sine tal</h1><p class="under">Tjek din forbindelse, og prøv igen.</p><button type="button" class="knap" id="igen">Prøv igen</button></section>`;
     $('#igen').addEventListener('click',start);return;
   }
-  addEventListener('hashchange',()=>rute());rute();
+  apiKilde();addEventListener('hashchange',()=>rute());rute();
 }
 start();

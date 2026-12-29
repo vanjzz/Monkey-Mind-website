@@ -1,0 +1,46 @@
+name: Hent nye tal
+
+on:
+  schedule:
+    - cron: '41 */3 * * *'   # hver tredje time
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [vaerktoej/opdater.mjs, .github/workflows/tal.yml]
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: tal
+  cancel-in-progress: false
+
+jobs:
+  hent:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - name: Find de kampe, vi allerede har talt
+        uses: actions/cache@v5
+        with:
+          path: .tilstand
+          key: kampe-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: kampe-
+      - name: Spørg Brawl Stars
+        env:
+          BRAWL_API_KEY: ${{ secrets.BRAWL_API_KEY }}
+        run: node vaerktoej/opdater.mjs
+      - name: Gem og udgiv
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add data/live
+          if git diff --cached --quiet; then echo "Ingen nye tal"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "Nye tal fra Brawl Stars"
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" --jq .status   # GitHub udgiver ikke af sig selv, når det er en robot, der gemmer
