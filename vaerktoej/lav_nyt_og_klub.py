@@ -106,5 +106,5 @@ ml=[]
 for l in M:
     n,r,t,g=l.rsplit(';',3); ml.append(dict(n=n,r=R[r],t=int(t),g=g))
 assert len(ml)==29 and sum(m['t'] for m in ml)==3361516,sum(m['t'] for m in ml)
-json.dump(dict(opdateret='2026-12-28T22:57:00Z',navn='Monkey Mind',tag='2QVYJ8QRC',trofaeer=3361516,krav=100000,type='open',discord=None,medlemmer=ml),open(OUT+'klub.json','w',encoding='utf-8'),ensure_ascii=False,indent=1)
+json.dump(dict(opdateret='2026-12-28T22:57:00Z',navn='Monkey Mind',tag='2QVYJ8QRC',trofaeer=3361516,krav=100000,type='open',discord=None,vindere=[dict(start='2026-12-21',n='Heracles',g='8UPULLGUU')],medlemmer=ml),open(OUT+'klub.json','w',encoding='utf-8'),ensure_ascii=False,indent=1)
 print('klub ok',len(ml))

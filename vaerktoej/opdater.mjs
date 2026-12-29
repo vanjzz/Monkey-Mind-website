@@ -1,7 +1,7 @@
 // Henter nye tal fra Brawl Stars' officielle API og lægger dem i data/live/.
 // Køres automatisk af .github/workflows/tal.yml. Uden nøglen BRAWL_API_KEY gør scriptet ingenting.
 //
-//   klub.json      klubben, placering i Danmark og trofæer dag for dag
+//   klub.json      klubben, placering i Danmark og løbet om Ugens abe
 //   rotation.json  de baner, der er åbne nu og bagefter
 //   meta.json      vores egne win rates fra Ranked-kampe i Legendary og op
 //   status.json    om nøglen virker
@@ -57,16 +57,27 @@ async function api(sti,forsoeg=4){
 const kode=t=>encodeURIComponent(t[0]==='#'?t:'#'+t);
 
 /* ---------- klub ---------- */
-export function lavKlub(k,rang,gammel,nu=new Date()){
+// Mandagen i denne uge efter dansk tid
+export function mandag(nu=new Date()){
+  const d=new Date(new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Copenhagen',year:'numeric',month:'2-digit',day:'2-digit'}).format(nu)+'T00:00:00Z');
+  d.setUTCDate(d.getUTCDate()-(d.getUTCDay()+6)%7);return d.toISOString().slice(0,10);
+}
+// gammel er den forrige klub.json, grund er den, siden blev født med
+export function lavKlub(k,rang,gammel,nu=new Date(),grund=null){
   if(!Array.isArray(k?.members)||!k.members.length)throw Error('klubben kom tom tilbage');
-  const dag=nu.toISOString().slice(0,10);
   const medlemmer=k.members.map(m=>({n:m.name,r:m.role,t:m.trophies,g:m.tag.replace('#','')})).sort((a,b)=>b.t-a.t);
-  // én måling pr. dag: den første, så "de sidste 7 dage" altid måler fra dagens start
-  const historik={...(gammel?.historik||{})};
-  historik[dag]??=Object.fromEntries(medlemmer.map(m=>[m.g,m.t]));
-  for(const d of Object.keys(historik).sort().slice(0,-9))delete historik[d];
+  // Ugens abe: alles trofæer ved ugens første måling. Den samme måling slutter ugen før, så ingen trofæer falder imellem.
+  const tag=L=>Object.fromEntries(L.map(m=>[m.g,m.t])),start=mandag(nu);
+  let uge=gammel?.uge,vindere=gammel?.vindere||grund?.vindere||[];
+  if(!uge&&gammel?.opdateret&&mandag(new Date(gammel.opdateret))===start)uge={start,fra:gammel.opdateret,t:tag(gammel.medlemmer)};
+  if(uge?.start!==start){
+    const v=uge&&medlemmer.map(m=>({start:uge.start,n:m.n,g:m.g,d:m.t-uge.t[m.g]})).filter(m=>m.d>0).sort((a,b)=>b.d-a.d)[0];
+    if(v)vindere=[v,...vindere]; // medaljen for Ugens abe
+    uge={start,fra:nu.toISOString(),t:tag(medlemmer)};
+  }
+  uge={...uge,t:{...tag(medlemmer),...uge.t}}; // nye medlemmer starter fra det, de kom med
   const i=rang?.items?.findIndex(x=>x.tag===k.tag)??-1;
-  return {opdateret:nu.toISOString(),navn:k.name,tag:k.tag.replace('#',''),trofaeer:k.trophies,krav:k.requiredTrophies,type:k.type,plads:i>=0?rang.items[i].rank:null,medlemmer,historik};
+  return {opdateret:nu.toISOString(),navn:k.name,tag:k.tag.replace('#',''),trofaeer:k.trophies,krav:k.requiredTrophies,type:k.type,plads:i>=0?rang.items[i].rank:null,medlemmer,uge,vindere};
 }
 
 /* ---------- baner lige nu ---------- */
@@ -156,7 +167,7 @@ async function main(){
   if(!NOEGLE){await status({noegle:false});await sig('Der er ingen nøgle endnu. Læg den ind som BRAWL_API_KEY under Settings, Secrets and variables, Actions.');return}
   const proev=async(navn,f)=>{try{await f();log.push(navn+' er hentet')}catch(e){if(e instanceof NoegleFejl)throw e;log.push(`${navn} blev ikke hentet: ${e.message}`)}};
   try{
-    await proev('Klubben',async()=>{const f=path.join(LIVE,'klub.json'),g=await laes(f),k=await api('/clubs/'+kode(KLUB)),r=await api(`/rankings/${LAND}/clubs?limit=200`).catch(()=>null);await skriv(f,lavKlub(k,r,g))});
+    await proev('Klubben',async()=>{const f=path.join(LIVE,'klub.json'),g=await laes(f),k=await api('/clubs/'+kode(KLUB)),r=await api(`/rankings/${LAND}/clubs?limit=200`).catch(()=>null);await skriv(f,lavKlub(k,r,g,new Date(),await laes(path.join(HER,'../data/klub.json'))))});
     await proev('Banerne',async()=>{const r=lavRotation(await api('/events/rotation'));if(!r.baner.length)throw Error('ingen baner i svaret');await skriv(path.join(LIVE,'rotation.json'),r)});
     await proev('Kampene',async()=>{
       const f=path.join(LIVE,'meta.json'),g=await laes(f),m=await kampe(log);
