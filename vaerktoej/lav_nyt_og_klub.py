@@ -8,7 +8,7 @@ def B(n,t,*l):
     return dict(b=n,t=t,l=[list(x) for x in l])
 KILDE='https://supercell.com/brawlstars/en/blog/game-updates/release-notes-november-2026/'
 balance=[
-dict(dato='2026-11-11',titel='Lille balance-patch',tekst='En mindre omgang ni dage før World Finals. Næsten kun nerfs. Der er ikke kommet nye balance changes siden.',kilde=KILDE,liste=[
+dict(dato='2026-11-11',titel='Lille balance-patch',tekst='En mindre omgang ni dage før World Finals. Næsten kun nerfs.',kilde=KILDE,liste=[
  B('Amber','nerf',('Angreb',2100,1800),('Super-opladning fra Super',53,40)),
  B('Mr. P','nerf',('Porter Reinforcements koster nu ammo',),('Porter Reinforcements, ventetid',22,26,S)),
  B('Vince','nerf',('Larver pr. Hypercharge-Super',6,4),('Hypercharge-larver mister liv 30 % hurtigere',)),
