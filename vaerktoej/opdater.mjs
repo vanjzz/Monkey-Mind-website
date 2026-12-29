@@ -65,7 +65,7 @@ export function mandag(nu=new Date()){
 // gammel er den forrige klub.json, grund er den, siden blev født med
 export function lavKlub(k,rang,gammel,nu=new Date(),grund=null){
   if(!Array.isArray(k?.members)||!k.members.length)throw Error('klubben kom tom tilbage');
-  const medlemmer=k.members.map(m=>({n:m.name,r:m.role,t:m.trophies,g:m.tag.replace('#','')})).sort((a,b)=>b.t-a.t);
+  const medlemmer=k.members.map(m=>({n:m.name,r:m.role,t:m.trophies,g:m.tag.replace('#',''),i:m.icon?.id})).sort((a,b)=>b.t-a.t);
   // Ugens abe: alles trofæer ved ugens første måling. Den samme måling slutter ugen før, så ingen trofæer falder imellem.
   const tag=L=>Object.fromEntries(L.map(m=>[m.g,m.t])),start=mandag(nu);
   let uge=gammel?.uge,vindere=gammel?.vindere||grund?.vindere||[];
