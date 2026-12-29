@@ -1,5 +1,5 @@
-import {SKILT,BLAD,ABE,LOEBER,MEDALJE,MENU,MODES} from './tegn.js?v=8';
-import {TABEL,TRIN,trin,gevinst,kampe,nulpunkt,loft} from './push.js?v=8';
+import {SKILT,BLAD,ABE,LOEBER,MEDALJE,MENU,MODES} from './tegn.js?v=9';
+import {TABEL,TRIN,trin,gevinst,kampe,nulpunkt,loft} from './push.js?v=9';
 
 /* ---------- små hjælpere ---------- */
 const $=(s,r=document)=>r.querySelector(s);
@@ -37,7 +37,7 @@ let D={}, navn={}, slug={};
 const hentJson=n=>fetch(`data/${n}.json`).then(r=>{if(!r.ok)throw Error(n+' '+r.status);return r.json()});
 const live=n=>fetch(`data/live/${n}.json`,{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null);
 async function data(){
-  const[brawlers,meta,pro,nyt,klub,lKlub,lRot,lMeta,lNyt]=await Promise.all([...['brawlers','meta','pro','nyt','klub'].map(hentJson),...['klub','rotation','meta','nyt'].map(live)]);
+  const[brawlers,meta,pro,nyt,klub,lKlub,lRot,lMeta,lNyt,lMaps]=await Promise.all([...['brawlers','meta','pro','nyt','klub'].map(hentJson),...['klub','rotation','meta','nyt','maps'].map(live)]);
   D={brawlers,meta,pro,nyt,klub,rot:lRot?.baner||[]};
   for(const b of brawlers){navn[b.name]=b;slug[b.slug]=b}
   // Friske tal fra Brawl Stars vinder over dem, siden blev født med
@@ -51,6 +51,13 @@ async function data(){
     meta.egne=lMeta;meta.dato.r=lMeta.opdateret;
   }
   if(lMeta?.showdown?.liste?.length>60){meta.modes.showdown=liste(lMeta.showdown.liste);meta.egneSd=lMeta.showdown;meta.dato.sd=lMeta.opdateret}
+  // De bedste brawlers og combos på hvert map. Tallene i filen er brawler-id minus 16000000
+  const nv=i=>nr[16000000+i],omsaet=x=>({...x,sd:/Showdown/.test(x.m),l:x.l.filter(y=>nv(y[0])).map(([i,w,g])=>({n:nv(i),w,g,t:trinFor(w,x)})),d:x.d.filter(y=>nv(y[0])&&nv(y[1])).map(([a,b,w,g])=>({h:[nv(a),nv(b)],w,g})),h:x.h.filter(y=>y.slice(0,3).every(nv)).map(([a,b,c,w])=>({h:[nv(a),nv(b),nv(c)],w}))});
+  D.mapInfo=lMaps;D.modeCombo={};D.kort={};
+  for(const[m,x]of Object.entries(lMaps?.modes||{}))D.modeCombo[m]=omsaet({...x,m});
+  for(const[id,x]of Object.entries(lMaps?.maps||{}))D.kort[id]={id:+id,...omsaet(x)};
+  for(const[m,L]of Object.entries(meta.maps))for(const x of L)(D.kort[x[4]]??={id:x[4],n:x[0],m,l:[],d:[],h:[],k:0}).pro=x[5];
+  for(const x of D.rot)D.kort[x.id]??={id:x.id,n:x.kort,m:x.mode,sd:/Showdown/.test(x.mode),l:[],d:[],h:[],k:0};
   // plads i hver gamemode og samlet styrke i Ranked
   for(const m of MODES)meta.modes[m.id].forEach((x,i)=>{const b=navn[x.n];(b.m??={})[m.id]={...x,plads:i+1}});
   for(const b of brawlers){const v=MODES.filter(m=>m.id!=='showdown'&&b.m?.[m.id]).map(m=>b.m[m.id].w);b.snit=v.length>=3?v.reduce((a,c)=>a+c,0)/v.length:null}
@@ -65,6 +72,10 @@ async function data(){
   D.aendr=nyt.balance.flatMap(p=>p.liste.map(x=>({...x,dato:p.dato})));
 }
 const mode=id=>MODES.find(m=>m.id===id);
+const trinFor=(w,x)=>{const d=/Showdown/.test(x.m)&&!x.a?[w-x.s,6.6,3.1,.1,-3.4]:[w,52.4,50.4,48.6,46.4],i=d.slice(1).findIndex(g=>d[0]>=g);return i<0?'D':'SABC'[i]};
+// de gamemodes, der ikke har deres egen side
+const EKSTRA={duoShowdown:['Duo Showdown','#9df03c'],trioShowdown:['Trio Showdown','#9df03c'],airHockey:['Brawl Hockey','#5fd0ff'],brawlArena:['Brawl Arena','#ffb13d'],brawlBall5V5:['Brawl Ball 5v5','#5e9bff'],deathmatch:['Deathmatch','#ff6a4d'],wipeout:['Wipeout','#ff6a4d'],wipeout5V5:['Wipeout 5v5','#ff6a4d'],gemGrab5V5:['Gem Grab 5v5','#c86bff'],knockout5V5:['Knockout 5v5','#ff9838'],presentPlunder:['Present Plunder','#ff5c6c'],tagTeam:['Tag Team','#ff7bdc'],duels:['Duels','#ff5c6c'],siege:['Siege','#ff9838'],searchAndDestroy:['Search and Destroy','#ff6a4d']};
+const modeAf=m=>mode(m==='soloShowdown'?'showdown':m)||(e=>({id:m,navn:e?.[0]||m.replace(/([a-z0-9])([A-Z])/g,'$1 $2').replace(/^./,c=>c.toUpperCase()),farve:e?.[1]||'#ffc93c',ikon:mode(/Showdown/.test(m)?'showdown':m.replace(/5V5$/,''))?.ikon||mode('knockout').ikon,ekstra:true}))(EKSTRA[m]);
 const modeSlug=s=>MODES.find(m=>m.slug===s);
 
 /* ---------- byggeklodser ---------- */
@@ -89,10 +100,27 @@ const kildeSd=()=>D.meta.egneSd?`Vi regner dem selv ud fra ${tal(D.meta.egneSd.k
 
 /* ---------- forside ---------- */
 let valgtMode=mode(hent('mode'))?.id||'gemGrab';
-const podie=id=>{
-  const m=mode(id),L=D.meta.modes[id].slice(0,3),sd=id==='showdown';
-  return `<div class="podie">${L.map((x,i)=>{const b=navn[x.n];return `<a class="r${b.rar}" href="${til(b)}"><span class="ptekst"><b>${esc(b.name)}</b><span>Nr. ${i+1}, ${sd?`i top 4 i <strong>${pct(x.w)}</strong>`:`vinder <strong>${pct(x.w)}</strong>`}</span></span>${portraet(b)}</a>`}).join('')}</div>
-  <div class="efter"><a class="knap" href="#/meta/${m.slug}">Se hele listen for ${m.navn}</a><a class="link" href="#/push">Regn dit push ud</a></div>`;
+const ninjaLink=k=>D.mapInfo?.link?`<a href="${esc(k?.u||D.mapInfo.link.url)}" rel="noopener">${esc(D.mapInfo.link.text)}</a>`:'';
+const holdKort=(c,x)=>`<li><span class="hfoto">${c.h.map(n=>`<a href="${til(navn[n])}" title="${esc(n)}">${foto(navn[n])}</a>`).join('')}</span><span class="hnavn">${c.h.map(link).join(' + ')}${c.g?`<small>${tal(c.g)} kampe sammen</small>`:''}</span><b>${pct(c.w)}</b></li>`;
+const combos=(x,n=12,hold=true)=>`${hold&&x.h.length?`<h3>Hele hold</h3><ul class="combo">${x.h.slice(0,n).map(c=>holdKort(c,x)).join('')}</ul>`:''}${x.d.length?`${hold&&x.h.length?'<h3>To, der passer sammen</h3>':''}<ul class="combo">${x.d.slice(0,n).map(c=>holdKort(c,x)).join('')}</ul>`:''}`;
+// Showdown alene har ingen makker, så der viser vi combos fra Duo Showdown på det samme map
+const comboFra=k=>k.d.length||k.m!=='soloShowdown'?k:Object.values(D.kort).find(x=>x.m==='duoShowdown'&&x.n===k.n&&x.d.length)||k;
+const aaben=id=>D.rot.find(x=>x.id===id&&Date.parse(x.start)<=Date.now()&&Date.parse(x.slut)>Date.now());
+const kortI=m=>Object.values(D.kort).filter(k=>modeAf(k.m).id===m).sort((a,b)=>a.n.localeCompare(b.n,'da'));
+const mapPanel=(k,m,top)=>{
+  const egne=k?.l.length>=5,L=(egne?k.l:D.meta.modes[m.id]).slice(0,5),c=k&&comboFra(k),C=c?.d.length?c:D.modeCombo[m.id==='showdown'?'duoShowdown':m.id];
+  return `<article class="mapnu" style="--m:${m.farve}">${top}
+    <div class="mapkrop">${k?`<a class="bane" href="#/map/${k.id}"><span aria-hidden="true"></span>${billede(`maps/regular/${k.id}.png`)}<span class="usynlig">Se hele meta for ${esc(k.n)}</span></a>`:''}
+    <div><h3>${egne?'Stærkest på mappet':`Stærkest i ${m.navn}`}</h3><ol class="staerk">${L.map(x=>`<li><a href="${til(navn[x.n])}">${foto(navn[x.n])}<span>${esc(x.n)}</span><b>${pct(x.w)}</b></a></li>`).join('')}</ol></div></div>
+    ${C?.d.length?`<h3>${C===c?'Combos på mappet':m.id==='showdown'?'Combos i Duo Showdown':`Combos i ${m.navn}`}</h3><ul class="combo">${C.d.slice(0,3).map(y=>holdKort(y,C)).join('')}</ul>`:''}
+    ${k&&!egne?`<p class="kilde">Vi har ikke kampe nok fra ${esc(k.n)} endnu, så her er tallene for hele ${m.navn}.</p>`:''}
+    ${(egne&&k.a)||C?.a?`<p class="kilde">${ninjaLink(egne&&k.a?k:C)}</p>`:''}
+    ${k?`<a class="knap" href="#/map/${k.id}">Se hele mappet</a>`:`<a class="knap" href="#/meta/${m.slug}">Se hele ${m.navn}</a>`}</article>`;
+};
+const mapPar=id=>{
+  const m=mode(id),nu=kortI(id).map(k=>[k,aaben(k.id)]).find(x=>x[1]&&modeAf(x[0].m).id===id),A=kortI(id).filter(k=>k!==nu?.[0]),gemt=+hent('naeste_'+id),n=A.find(k=>k.id===gemt)||[...A].sort((a,b)=>b.k-a.k)[0];
+  return `<div class="mappar">${mapPanel(nu?.[0],m,nu?`<header><p>Lige nu</p><h2>${esc(nu[0].n)}</h2><p class="lukker">${lukker(nu[1].slut)}</p></header>`:`<header><p>Lige nu</p><h2>${m.navn} er ikke åben</h2><p class="lukker">Her er det, der virker bedst i ${m.navn}.</p></header>`)}
+  ${n?mapPanel(n,m,`<header><p>Næste map</p><label class="valg"><span class="usynlig">Vælg det næste map i ${m.navn}</span><select data-naeste="${id}">${A.map(k=>`<option value="${k.id}"${k===n?' selected':''}>${esc(k.n)}</option>`).join('')}</select></label><p class="lukker">Vælg det map, spillet viser som det næste.</p></header>`):''}</div>`;
 };
 const kalenderPunkter=()=>D.nyt.kalender.map(k=>{
   const a=omDage(k.fra),s=omDage(k.til);
@@ -108,10 +136,30 @@ const aendrRaekke=x=>{const b=navn[x.b],l=x.l[0],f=v=>typeof v==='number'?tal(v,
   return `<a class="aendr" href="${til(b)}">${foto(b)}<span><b>${esc(b.name)}</b><span>${esc(l[0])}${l.length>1?`: ${f(l[1])} til ${f(l[2])}${esc(l[3]||'')}`:''}${x.l.length>1?`, og ${x.l.length-1} mere`:''}</span></span></a>`};
 
 const lukker=s=>{const t=(Date.parse(s)-Date.now())/36e5;return t<1?`Lukker om ${Math.max(1,Math.round(t*60))} minutter`:t<1.5?'Lukker om en time':t<48?`Lukker om ${Math.round(t)} timer`:`Lukker om ${Math.round(t/24)} dage`};
-const baner=()=>{
-  const nu=Date.now(),set=new Set(),L=D.rot.map(x=>({...x,m:mode(x.mode==='soloShowdown'?'showdown':x.mode)})).filter(x=>x.m&&Date.parse(x.start)<=nu&&Date.parse(x.slut)>nu&&!set.has(x.id)&&set.add(x.id)).sort((a,b)=>MODES.indexOf(a.m)-MODES.indexOf(b.m));
-  return L.length?`<section class="blok"><header><h2>Baner lige nu</h2><p>De baner, der er åbne i spillet, og de tre stærkeste brawlers til hver.</p></header><div class="nubaner">${L.map(x=>{const T=D.meta.modes[x.m.id].slice(0,3).map(y=>navn[y.n]);return `<a style="--m:${x.m.farve}" href="#/meta/${x.m.slug}"><span class="bane"><span aria-hidden="true"></span>${billede(`maps/regular/${x.id}.png`)}</span><span class="nutekst"><b>${esc(x.kort)}</b><span class="numode">${x.m.ikon}${x.m.navn}</span><span>${lukker(x.slut)}</span><span class="nutrio">${T.map(foto).join('')}<span class="usynlig">Stærkest: ${T.map(b=>esc(b.name)).join(', ')}</span></span></span></a>`}).join('')}</div></section>`:'';
+const mapBrik=(k,linje='')=>{
+  const m=modeAf(k.m),T=(k.l.length>=3?k.l:D.meta.modes[m.id]||[]).slice(0,3).map(y=>navn[y.n]);
+  return `<a style="--m:${m.farve}" href="#/map/${k.id}"><span class="bane"><span aria-hidden="true"></span>${billede(`maps/regular/${k.id}.png`)}</span><span class="nutekst"><b>${esc(k.n)}</b><span class="numode">${m.ikon}${m.navn}</span>${linje?`<span>${linje}</span>`:''}${T.length?`<span class="nutrio">${T.map(foto).join('')}<span class="usynlig">Stærkest: ${T.map(b=>esc(b.name)).join(', ')}</span></span>`:'<span>For få kampe endnu</span>'}</span></a>`;
 };
+const baner=()=>{
+  const plads=m=>(MODES.indexOf(modeAf(m))+20)%20,L=D.rot.filter((x,i,A)=>aaben(x.id)===x&&A.findIndex(y=>y.id===x.id)===i).sort((a,b)=>plads(a.mode)-plads(b.mode));
+  return L.length?`<section class="blok"><header><h2>Alle maps lige nu</h2><p>Tryk på et map, og se dets tier list og combos.</p></header><div class="nubaner">${L.map(x=>mapBrik(D.kort[x.id],lukker(x.slut))).join('')}</div><p class="kilde">${ninjaLink()}</p></section>`:'';
+};
+/* ---------- ét map ---------- */
+const hylder=(L,extra=()=>false)=>'SABCD'.split('').map(t=>{const R=L.filter(x=>x.t===t);return R.length?`<section class="hylde ${t}" aria-label="${t}: ${TIER[t]}"><div class="bogstav"><h3>${t}</h3><p>${TIER[t]}</p></div><div class="rk">${R.map(x=>brik(navn[x.n],pct(x.w),extra(x.n))).join('')}</div></section>`:''}).join('');
+const kildeMap=k=>k.a?`Cirka ${tal(k.k)} kampe siden ${dato(D.mapInfo.ninjaFra,false)}, fra Mythic og op i Ranked og fra 700 trofæer og op. ${ninjaLink(k)}`:`${tal(k.k)} kampe siden ${dato(D.mapInfo.fra,false)}${k.r&&k.r<k.k?`, og ${tal(k.r)} af dem er Ranked`:k.r?', alle fra Ranked':''}. Kampene er hentet fra nogle af verdens og Danmarks bedste spillere.`;
+const kildeCombo='Procenten for to er, hvor tit de vinder på samme hold. Et helt hold er vores beregning ud fra, hvor godt de tre passer sammen to og to. Få kampe er trukket lidt ned mod midten.';
+function kortside(id){
+  const k=D.kort[id];
+  if(!k)return fejl('Det map kender vi ikke','Vi har ikke mødt mappet i nogen kampe endnu.','#/meta','Se meta');
+  const m=modeAf(k.m),nu=aaben(k.id),c=comboFra(k);
+  return {titel:k.n,lys:m.farve,side:'meta',html:`
+  <a class="tilbage" href="${m.ekstra?'#/':`#/meta/${m.slug}/baner`}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5L8 12L15 19"/></svg>${m.ekstra?'Forsiden':`Alle maps i ${m.navn}`}</a>
+  <section class="maptop" style="--m:${m.farve}"><div class="bane"><span aria-hidden="true"></span>${billede(`maps/regular/${k.id}.png`)}</div><div><h1>${esc(k.n)}</h1><p class="numode">${m.ikon}${m.navn}</p><p class="under">${nu?`Åbent lige nu. ${lukker(nu.slut)}.`:'Ikke åbent lige nu.'}</p>
+    ${c.d.length?`<h2>Bedste combos</h2><ul class="combo">${c.d.slice(0,4).map(y=>holdKort(y,c)).join('')}</ul>`:''}
+    ${k.pro?.[0].length?`<p class="under">Proerne valgte ${k.pro[0].map(link).join(', ')}${k.pro[1].length?` og bannede ${k.pro[1].map(link).join(', ')}`:''} her til World Finals.</p>`:''}</div></section>
+  <section class="blok"><header><h2>Tier list for ${esc(k.n)}</h2></header>${k.l.length?`${hylder(k.l)}<p class="kilde">Procenten er, hvor tit brawleren ${!k.sd?'vinder':k.a?'ender foran de andre. 50 % er midten':`ender i top ${/^solo/.test(k.m)?4:2}. Gennemsnittet er ${tal(k.s)} %`}. ${kildeMap(k)}</p>`:`<p class="under">Vi har ikke kampe nok fra mappet endnu. Der kommer nye tal flere gange om dagen.${m.ekstra?'':` Indtil da kan du bruge <a class="link" href="#/meta/${m.slug}">tier listen for hele ${m.navn}</a>.`}</p>`}</section>
+  ${c.d.length?`<section class="blok"><header><h2>Alle combos</h2>${c!==k?'<p>Fra Duo Showdown på det samme map.</p>':''}</header><div class="combovalg">${combos(c)}</div><p class="kilde">${kildeCombo}</p></section>`:''}`};
+}
 function hjem(){
   const m=mode(valgtMode),k=D.klub,P=D.pro.all,ban=[...P].sort((a,b)=>b.b-a.b)[0],pick=[...P].sort((a,b)=>b.p-a.p)[0],alt=[...P].filter(x=>x.p>=5&&x.w===x.p).sort((a,b)=>b.p-a.p)[0];
   const buff=D.aendr.filter(x=>x.t==='buff').slice(0,4),nerf=D.aendr.filter(x=>x.t==='nerf').slice(0,4);
@@ -119,12 +167,12 @@ function hjem(){
   <section class="scene">
     <div>
       <h1 id="hh">Hvad pusher du i dag?</h1>
-      <p class="under">Vælg en gamemode, og se, hvem der vinder mest hos verdens bedste spillere lige nu.</p>
+      <p class="under">Vælg en gamemode, og se, hvem der er stærkest på mappet lige nu og på det næste.</p>
       ${kontakter(valgtMode)}
-      <div id="podie" aria-live="polite">${podie(valgtMode)}</div>
     </div>
     <div class="skiltplads">${SKILT}</div>
   </section>
+  <div id="mapnu" aria-live="polite">${mapPar(valgtMode)}</div>
   ${loebTeaser()}
   ${baner()}
   <section class="blok"><header><h2>${D.rot.length?'Det sker i Brawl Stars':'Lige nu i Brawl Stars'}</h2><a class="link" href="#/nyt/kalender">Se kalenderen</a></header>${tidslinje()}</section>
@@ -144,7 +192,7 @@ function hjem(){
     if(matchMedia('(hover:hover)').matches&&!roligt.matches)$('.scene').addEventListener('pointermove',e=>h.style.setProperty('--tilt',((e.clientX/innerWidth-.5)*-26).toFixed(1)));
     try{if(!sessionStorage.getItem('mm_taendt')){sessionStorage.setItem('mm_taendt','1');$('.scene .skilt').classList.add('taend')}}catch{}
   },
-  mode(id){valgtMode=id;gem('mode',id);lys(mode(id).farve);$('#podie').innerHTML=podie(id);$$('.kontakter button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===id))}};
+  mode(id){valgtMode=id;gem('mode',id);lys(mode(id).farve);$('#mapnu').innerHTML=mapPar(id);$$('.kontakter button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===id))}};
 }
 
 /* ---------- meta ---------- */
@@ -152,14 +200,14 @@ const FORAN=['Tank','Assassin'],MIDT=['Controller','Support','Artillery'],BAG=['
 function meta(s,f){
   const m=modeSlug(s)||mode(valgtMode),sd=m.id==='showdown',L=D.meta.modes[m.id];
   valgtMode=m.id;gem('mode',m.id);
-  const liste=[['tier','Tier list'],...(sd?[]:[['proer','World Finals'],['baner','Baner']]),['raad','Tips']];
+  const liste=[['tier','Tier list'],['combos','Combos'],['baner','Maps'],...(sd?[]:[['proer','World Finals']]),['raad','Tips']];
   const fane=liste.some(x=>x[0]===f)?f:'tier';
   const pro=D.pro.modes[m.id]||[],top=new Set(pro.slice(0,6).map(x=>x.n));
   let panel='';
   if(fane==='tier'){
     const med=new Set(L.map(x=>x.n)),uden=D.brawlers.filter(b=>!med.has(b.name));
     panel=`${sd?'':`<p class="noegle"><span><span class="pro">PRO</span> en af de seks, proerne oftest valgte eller bannede til World Finals 2026. Står den lavt på listen, er den nok svær at bruge uden et fast hold.</span></p>`}
-    ${'SABCD'.split('').map(t=>{const R=L.filter(x=>x.t===t);return R.length?`<section class="hylde ${t}" aria-label="${t}: ${TIER[t]}"><div class="bogstav"><h3>${t}</h3><p>${TIER[t]}</p></div><div class="rk">${R.map(x=>brik(navn[x.n],pct(x.w),top.has(x.n))).join('')}</div></section>`:''}).join('')}
+    ${hylder(L,n=>top.has(n))}
     ${uden.length?`<details class="rest"><summary>${uden.length} brawlers har for få kampe til en plads</summary><p>${uden.map(b=>link(b.name)).join(', ')}.</p></details>`:''}
     <details class="rest"><summary>Hvad betyder tallene?</summary><p>${sd?`Procenten er, hvor tit brawleren ender i top 4 i Solo Showdown. Gennemsnittet er ${tal(D.sdSnit)} %. S ligger mindst 6,6 point over gennemsnittet, A mindst 3,1, B er omkring det, C er lidt under, og resten er D.`:`Procenten er, hvor tit brawleren vinder i Ranked. 50 % er helt i midten. Brawlers med få kampe er trukket lidt tilbage mod 50 %, så en heldig dag ikke giver et S. S er 52,4 % og op, A er 50,4 %, B er 48,6 %, C er 46,4 %, og resten er D.`} En høj procent betyder ikke, at brawleren er let. Den siger kun, at de, der kan spille den, vinder.</p></details>
     <p class="kilde">${datoLinje(sd?'sd':'r')} ${sd?kildeSd():kildeRanked()}</p>`;
@@ -169,9 +217,12 @@ function meta(s,f){
     <p class="noegle"><span><i class="v"></i>Valgt</span><span><i class="b"></i>Bannet</span></p>
     <ol class="proliste">${pro.slice(0,16).map(x=>`<li>${foto(navn[x.n])}<span>${link(x.n)}</span><span class="stolpe" aria-hidden="true">${x.p?`<i class="v" style="width:${x.p/max*100}%"></i>`:''}${x.b?`<i class="b" style="width:${x.b/max*100}%"></i>`:''}</span><span class="tal">${x.p?`<strong>${x.p}</strong> valgt, ${x.w} vundet`:'aldrig valgt'}<br><strong>${x.b}</strong> bannet</span></li>`).join('')}</ol>
     <p class="kilde">Kilde: brawlstats.org, alle 24 kampe og ${D.pro.total} sæt fra 20. til 22. november 2026. Natus Vincere vandt 4-3 over FUT Esports.</p>`;
+  }else if(fane==='combos'){
+    const T=sd?['duoShowdown','trioShowdown']:[m.id],C=T.map(x=>D.modeCombo[x]).filter(x=>x?.d.length);
+    panel=C.length?C.map(x=>`${sd?`<h2 class="comboh">${modeAf(x.m).navn}</h2>`:''}<div class="combovalg">${combos(x)}</div>`).join('')+`<p class="kilde">${kildeCombo} ${kildeMap(C[0])}</p><p class="under">Vil du se combos til ét map? <a class="link" href="#/meta/${m.slug}/baner">Vælg det her</a>.</p>`:`<p class="tom">Vi samler stadig kampe til combos i ${m.navn}. Kig forbi igen lidt senere.</p>`;
   }else if(fane==='baner'){
-    panel=`<div class="kort">${D.meta.maps[m.id].map(([n,b,w,mest,id,wf])=>`<figure><div class="bane">${`<span aria-hidden="true"></span>`}${billede(`maps/regular/${id}.png`)}</div><figcaption><h3>${esc(n)}</h3><dl><div><dt>Bedst</dt><dd>${link(b)}, ${pct(w)}</dd></div><div><dt>Mest spillet</dt><dd>${link(mest)}</dd></div>${wf?.[0].length?`<div><dt>Proernes valg</dt><dd>${wf[0].map(link).join(', ')}</dd></div>`:''}${wf?.[1].length?`<div><dt>Proernes bans</dt><dd>${wf[1].map(link).join(', ')}</dd></div>`:''}</dl></figcaption></figure>`).join('')}</div>
-    <p class="kilde">${D.meta.egne?`Bedst og mest spillet: ${datoLinje()} ${kildeRanked()}`:'Bedst og mest spillet er fra Trophy Coach, 384.002 Ranked-kampe fra 19. november til 16. december 2026.'} Proernes valg og bans er fra World Finals og vises kun, hvis banen blev spillet flere gange der.</p>`;
+    const K=kortI(m.id).sort((x,y)=>!!aaben(y.id)-!!aaben(x.id)||x.n.localeCompare(y.n,'da'));
+    panel=K.length?`<div class="nubaner">${K.map(k=>mapBrik(k,aaben(k.id)?'Åbent lige nu':k.k?`${tal(k.k)} kampe`:'')).join('')}</div><p class="kilde">Der kommer selv flere maps på listen, når de bliver spillet. ${ninjaLink()}</p>`:`<p class="tom">Vi har ikke mødt nogen maps i ${m.navn} endnu.</p>`;
   }else{
     const find=k=>L.find(x=>k.includes(navn[x.n].cls)),H=[['Forrest',find(FORAN)],['I midten',find(MIDT)],['Bagerst',find(BAG)]];
     panel=`<ol class="trin tre">${m.raad.map(r=>`<li><p>${r}</p></li>`).join('')}</ol>
@@ -180,10 +231,11 @@ function meta(s,f){
   }
   return {titel:m.navn,lys:m.farve,side:'meta',html:`
   ${kontakter(m.id)}
+  ${fane==='tier'?`<div id="mapnu">${mapPar(m.id)}</div>`:''}
   <header class="metatop"><h1>Bedst i ${m.navn}</h1><p class="under">${m.maal}</p></header>
   ${faner(liste,fane,m.navn)}
   <div id="panel" role="tabpanel" aria-labelledby="fane-${fane}">${panel}</div>`,
-  mode(id){const nm=mode(id);location.hash=`#/meta/${nm.slug}${fane!=='tier'&&!(id==='showdown'&&fane!=='raad')?'/'+fane:''}`},
+  mode(id){const nm=mode(id);location.hash=`#/meta/${nm.slug}${fane!=='tier'&&!(id==='showdown'&&fane==='proer')?'/'+fane:''}`},
   fane(id){location.hash=`#/meta/${m.slug}${id==='tier'?'':'/'+id}`}};
 }
 
@@ -470,7 +522,7 @@ function flytAbe(side,straks){
 /* ---------- rute ---------- */
 const indhold=$('#indhold');let nuv=null,sidste='',aktuel='',klik=false;
 const pos={};   // hvor langt nede man var på hver side, så tilbage-knappen lander samme sted
-const SIDER={'':hjem,meta,brawlers,push,nyt,klub,'ugens-abe':ugensAbe};
+const SIDER={'':hjem,meta,brawlers,push,nyt,klub,'ugens-abe':ugensAbe,map:kortside};
 function rute(behold){
   const dele=location.hash.replace(/^#\/?/,'').split('/').map(x=>{try{return decodeURIComponent(x)}catch{return x}}),[s='',a,b]=dele;
   const S=s==='brawlers'&&a?brawler(a):SIDER[s]?SIDER[s](a,b):fejl('Siden findes ikke','Linket er måske gammelt eller skrevet forkert.');
@@ -480,7 +532,7 @@ function rute(behold){
   lys(S.lys);
   indhold.innerHTML=S.html;
   document.title=S.titel==='Monkey Mind'?'Monkey Mind':`${S.titel}, Monkey Mind`;
-  const side=s in SIDER?s:'';
+  const side=s==='map'?'meta':s in SIDER?s:'';
   $$('[data-side]',menu).forEach(x=>x.dataset.side===side?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current'));
   flytAbe(side);
   S.efter?.();
@@ -492,6 +544,7 @@ indhold.addEventListener('click',e=>{
   const m=e.target.closest('[data-mode]'),f=e.target.closest('[data-fane]');
   if(m)nuv.mode?.(m.dataset.mode);else if(f)nuv.fane?.(f.dataset.fane);
 });
+indhold.addEventListener('change',e=>{const v=e.target.closest('[data-naeste]');if(v){const id=v.dataset.naeste;gem('naeste_'+id,v.value);$('#mapnu').innerHTML=mapPar(id);$('[data-naeste]')?.focus()}});
 if('scrollRestoration' in history)history.scrollRestoration='manual';
 addEventListener('scroll',()=>{if(location.hash===aktuel)pos[aktuel]=scrollY},{passive:true});
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#/"]');klik=!!a&&!a.classList.contains('tilbage')});
