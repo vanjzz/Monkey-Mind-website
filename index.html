@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Monkey Mind">
 <meta property="og:title" content="Monkey Mind">
-<meta property="og:description" content="Pro-meta for hver gamemode, balance changes, push-beregner og alle 111 brawlers på dansk.">
+<meta property="og:description" content="Pro-meta for hver gamemode, balance changes, push-beregner og alle 111 brawlers på dansk og engelsk.">
 <meta property="og:url" content="https://vanjzz.github.io/Monkey-Mind-website/">
 <meta property="og:image" content="https://vanjzz.github.io/Monkey-Mind-website/img/del.jpg">
 <meta property="og:image:width" content="1200">
@@ -26,7 +26,11 @@
 <link rel="preconnect" href="https://cdn.brawlify.com">
 <link rel="preload" href="fonts/tilt-neon.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/rubik.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=9">
+<script>
+/* Tema og sprog sættes, før siden bliver tegnet, så den ikke blinker */
+try{var r=document.documentElement,g=function(k){return localStorage.getItem('mm_'+k)};r.dataset.tema=g('tema')||'jungle';if(g('sprog')==='en')r.lang='en';if(g('ro')==='1')r.classList.add('rolig')}catch(e){}
+</script>
+<link rel="stylesheet" href="css/style.css?v=10">
 </head>
 <body>
 <a class="spring" href="#indhold" onclick="document.getElementById('indhold').focus();return false">Spring til indhold</a>
@@ -34,15 +38,27 @@
 <header class="top">
   <a class="hjemlink" href="#/"><img src="img/lille.svg" alt="" width="50" height="50">Monkey Mind</a>
   <nav class="lian" id="menu" aria-label="Menu"></nav>
+  <div class="valgknap">
+    <button type="button" id="globus" aria-expanded="false" aria-controls="sprog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18ZM3 12H21M12 3C8.500 6 8.500 18 12 21M12 3C15.500 6 15.500 18 12 21"/></svg><span></span></button>
+    <button type="button" id="gear" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7H13M17 7H20M4 17H7M11 17H20M15 4.800a2.200 2.200 0 1 0 0 4.400a2.200 2.200 0 1 0 0-4.400ZM9 14.800a2.200 2.200 0 1 0 0 4.400a2.200 2.200 0 1 0 0-4.400Z"/></svg></button>
+    <div id="sprog" hidden></div>
+  </div>
 </header>
 <main id="indhold" tabindex="-1">
   <noscript><section class="fejl"><h1>Monkey Mind</h1><p class="under">Siden kræver, at JavaScript er slået til i din browser.</p></section></noscript>
 </main>
+<dialog id="indstil" aria-labelledby="indt"></dialog>
 <footer class="bund"><div>
+  <div class="paa-da">
   <p>Lavet af klubben Monkey Mind (#2QVYJ8QRC) til alle, der vil pushe klogere.</p>
-  <p>Tal og billeder kommer fra <span id="apikilde"></span><a href="https://brawllab.gg" rel="noopener">Brawl Lab</a>, <a href="https://brawlmetrics.gg" rel="noopener">BrawlMetrics</a>, <a href="https://brawlstats.org" rel="noopener">brawlstats.org</a>, <a href="https://trophycoach.com" rel="noopener">Trophy Coach</a>, <a href="https://brawlify.com" rel="noopener">Brawlify</a>, <a href="https://brawlstars.fandom.com" rel="noopener">Brawl Stars Wiki</a> og <a href="https://supercell.com/brawlstars/en/blog/" rel="noopener">Supercell</a>.</p>
+  <p>Tal og billeder kommer fra <span class="apikilde"></span><a href="https://brawllab.gg" rel="noopener">Brawl Lab</a>, <a href="https://brawlmetrics.gg" rel="noopener">BrawlMetrics</a>, <a href="https://brawlstats.org" rel="noopener">brawlstats.org</a>, <a href="https://trophycoach.com" rel="noopener">Trophy Coach</a>, <a href="https://brawlify.com" rel="noopener">Brawlify</a>, <a href="https://brawlstars.fandom.com" rel="noopener">Brawl Stars Wiki</a> og <a href="https://supercell.com/brawlstars/en/blog/" rel="noopener">Supercell</a>.</p>
+  </div>
+  <div class="paa-en" lang="en">
+  <p>Made by the club Monkey Mind (#2QVYJ8QRC) for everyone who wants to push smarter.</p>
+  <p>Numbers and pictures come from <span class="apikilde"></span><a href="https://brawllab.gg" rel="noopener">Brawl Lab</a>, <a href="https://brawlmetrics.gg" rel="noopener">BrawlMetrics</a>, <a href="https://brawlstats.org" rel="noopener">brawlstats.org</a>, <a href="https://trophycoach.com" rel="noopener">Trophy Coach</a>, <a href="https://brawlify.com" rel="noopener">Brawlify</a>, <a href="https://brawlstars.fandom.com" rel="noopener">Brawl Stars Wiki</a> and <a href="https://supercell.com/brawlstars/en/blog/" rel="noopener">Supercell</a>.</p>
+  </div>
   <p lang="en">This material is unofficial and is not endorsed by Supercell. For more information see Supercell's Fan Content Policy: <a href="https://www.supercell.com/fan-content-policy" rel="noopener">www.supercell.com/fan-content-policy</a>.</p>
 </div></footer>
-<script type="module" src="js/app.js?v=9"></script>
+<script type="module" src="js/app.js?v=10"></script>
 </body>
 </html>

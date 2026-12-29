@@ -1,6 +1,6 @@
 # Monkey Mind
 
-Hjemmeside for Brawl Stars-klubben Monkey Mind (#2QVYJ8QRC): meta for hver gamemode, alle brawlers på dansk, push-beregner, balance changes og klubben.
+Hjemmeside for Brawl Stars-klubben Monkey Mind (#2QVYJ8QRC): meta for hver gamemode, alle brawlers, push-beregner, balance changes og klubben. På dansk og engelsk og med seks temaer.
 
 Siden ligger på https://vanjzz.github.io/Monkey-Mind-website/
 
@@ -12,9 +12,18 @@ Ren HTML, CSS og JavaScript uden byggetrin. GitHub Pages viser filerne, som de e
 |---|---|
 | `js/app.js` | Alle sider og menuen med aben |
 | `js/push.js` | Trofætabellen og beregningerne |
+| `js/en.js` | De engelske tekster til tips, nyheder og skadetal |
 | `js/tegn.js` | Neonskilt, ikoner, tips til hver gamemode |
 | `data/` | De færdige tal, som siden læser |
 | `vaerktoej/` | Kilderne og de scripts, der laver `data/` |
+
+## Sprog og temaer
+
+Tekster på siderne står på begge sprog i `js/app.js` som `tt(dansk, engelsk)`. Tips til brawlers, nyheder, kalender og navne på skadetal ligger på dansk i `data/`, og oversættelsen står i `js/en.js`. Skriver du en ny nyhed, så tilføj den også i `EN_NYT`, ellers vises den på dansk.
+
+Beskrivelser af brawlers er på engelsk som i spillet. Den danske udgave ligger i `data/beskrivelser-da.json` og kan vælges under indstillinger.
+
+Et tema er kun en blok med farver øverst i `css/style.css`. Et nyt tema skal også stå i `TEMAER` i `js/app.js`.
 
 ## Tal, der opdaterer sig selv
 
