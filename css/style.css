@@ -416,6 +416,39 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 .fejl .knap{margin-top:22px}
 
 /* --- mindre skærme ---------------------------------------------------------- */
+/* --- Ugens abe: medaljer ---------------------------------------------- */
+.medalje{display:inline-flex;align-items:center;gap:3px;margin-left:7px;vertical-align:-4px;color:var(--guld);font-size:13.5px;font-weight:500}
+.medalje svg{width:17px;height:20px}
+.vindere{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:20px 34px}
+.vindere li{display:flex;align-items:center;gap:16px}
+.vindere svg{flex:none;width:48px;height:56px;filter:drop-shadow(0 0 10px color-mix(in srgb,var(--guld) 50%,transparent))}
+.vindere a{color:#fff;font:400 23px/1.2 var(--neon);text-decoration:none}
+.vindere a:hover{text-decoration:underline}
+.vindere small{display:block;color:var(--svag);font-size:14px}
+.vindere b{margin-left:auto;font-weight:500;color:var(--op)}
+
+/* --- Ugens abe: væddeløbet ------------------------------------------- */
+.loeb li{--f:#4f97a1;display:grid;grid-template-columns:38px minmax(0,220px) minmax(0,1fr) 92px;gap:0 16px;align-items:center;min-height:56px;border-top:1px solid var(--loev2)}
+.loeb .p1{--f:#ffc93c}.loeb .p2{--f:#dcebf5}.loeb .p3{--f:#ff9a52}.loeb .p4{--f:#2fe0ff}.loeb .p5{--f:#ff7bdc}
+.loeb .nr{justify-self:end;color:var(--svag);font-variant-numeric:tabular-nums}
+.loeb [class^=p] .nr{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--f);color:#0a1416;font:400 20px/1 var(--neon);box-shadow:0 0 16px color-mix(in srgb,var(--f) 55%,transparent)}
+.loeb a{color:#fff;text-decoration:none;font-weight:500;overflow-wrap:anywhere}
+.loeb a:hover{text-decoration:underline;text-underline-offset:4px}
+.loeb small{display:block;color:var(--svag);font-size:13px;line-height:1.3;font-variant-numeric:tabular-nums}
+.loeb .tal{text-align:right;font-weight:500;font-variant-numeric:tabular-nums}
+.loeb [class^=p] .tal{font:400 23px/1 var(--neon);color:color-mix(in oklab,var(--f) 75%,#fff)}
+.lob{--b:58px;position:relative;align-self:stretch;container-type:inline-size;overflow-x:clip;
+  background:repeating-conic-gradient(#ecf8f3 0 25%,#0a1416 0 50%) right/12px 12px repeat-y}
+.lob::before{content:"";position:absolute;left:0;right:12px;bottom:9px;border-bottom:2px dashed var(--ror)}
+.lob i{position:absolute;left:0;bottom:7px;width:var(--b);color:var(--f);transform:translateX(calc(var(--x)*(100cqw - var(--b) - 16px)));animation:loeb 1.5s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:calc(var(--n)*25ms)}
+.lob i::before{content:"";position:absolute;right:75%;bottom:2px;height:4px;width:calc(var(--x)*(100cqw - var(--b) - 16px));border-radius:4px;background:linear-gradient(90deg,transparent,var(--f));opacity:.75}
+.lob svg{position:relative;overflow:visible;width:100%;height:auto}
+.loeb [class^=p] .lob svg{filter:drop-shadow(0 0 7px color-mix(in srgb,var(--f) 70%,transparent))}
+.ben{transform-box:fill-box;transform-origin:50% 0;animation:ben .24s ease-in-out 6 alternate}
+.ben.b{animation-direction:alternate-reverse}
+@keyframes loeb{from{transform:none}}
+@keyframes ben{from{transform:scaleX(1.15)}to{transform:scaleX(.6)}}
+
 @media (max-width:1000px){
   .scene{grid-template-columns:minmax(0,1fr)}
   .scene>.skiltplads{order:-1}
@@ -507,6 +540,9 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
   .medlemmer li{grid-template-columns:26px minmax(0,1fr) 78px;gap:0 12px;padding:7px 0}
   .medlemmer .tal{grid-row:1;grid-column:3}
   .medlemmer .spor{grid-column:2/-1;height:8px;margin-top:5px}
+  .loeb li{grid-template-columns:34px minmax(0,1fr) auto;gap:0 12px;padding:9px 0 4px}
+  .loeb .tal{grid-row:1;grid-column:3}
+  .lob{--b:46px;grid-column:1/-1;height:42px;margin-top:2px}
   .tabel{font-size:13.5px}.tabel th{font-size:13px}.tabel th,.tabel td{padding-right:6px}.tabel td{white-space:nowrap}.tabel td[colspan]{white-space:normal}.tabel tr.her td:first-child{padding-left:9px}
 }
 @media (prefers-reduced-motion:reduce){
