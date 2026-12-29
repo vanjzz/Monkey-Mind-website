@@ -1,111 +1,111 @@
-Shelly|Shelly fyrer en bred byge af hagl af. Jo flere hagl der rammer, jo større er skaden.|Et kæmpe skud, der smadrer både vægge og fjender. Dem, der overlever, bliver skubbet tilbage.
-Colt|Colt skyder seks lige skud på lang afstand med sine revolvere.|En lang byge af kugler, der når ekstra langt og ødelægger vægge.
-Bull|Bulls dobbeltløbede haglgevær gør enorm skade, men kun helt tæt på.|Bull sænker hovedet og stormer gennem alt på sin vej. Han skader fjender undervejs og gør dem langsomme til sidst.
-Brock|Brock affyrer en raket, der når rigtig langt og sætter ild til jorden.|En regn af raketter, der rammer både fjender og vægge.
-Rico|Ricos kugler hopper på vægge og når længere, hver gang de gør det. Så kan han ramme fjender i skjul.|En lang byge af kugler, der går gennem fjender og hopper på vægge.
-Spike|Spike skyder en lille kaktus, der eksploderer og sender pigge ud til alle sider.|Spike kaster en tornet granat. Fjender i området tager skade og bliver langsomme.
-Barley|Barley kaster en flaske, der går i stykker på jorden. Fjender tager skade, så længe de står i pølen.|Barley kaster en stribe brændende flasker, der dækker et stort område med ild.
-Jessie|Jessie skyder en energikugle, der hopper videre og kan ramme op til tre fjender. Hvert hop gør 25 % mindre skade.|Jessie stiller et tårn op, der selv skyder efter fjender.
-Nita|Nita sender en chokbølge afsted, der skader alle fjender, den går igennem.|Nita kalder en stor bjørn frem, som jager hendes fjender.
-Dynamike|Dynamike kaster to stænger dynamit hen over vægge. Lunten er kort!|En stor tønde dynamit, der sprænger vægge væk og skubber de fjender, der overlever.
-El Primo|El Primo slår fire hurtige, brændende slag tæt på.|El Primo hopper højt op og lander med albuen først. Han skubber fjender væk og smadrer vægge.
-Mortis|Mortis dasher frem og svinger sin skovl. Er alle tre dashes klar, bliver det næste længere.|En sværm af vampyrflagermus, der skader fjender og giver Mortis liv.
-Crow|Crow kaster tre giftige dolke. Giften skader over tid og gør, at fjenden healer mindre.|Crow flyver op i luften og kaster en ring af giftige dolke, både når han letter, og når han lander.
-Poco|Poco spiller en lydbølge, der skader fjender og healer de venner, den rammer.|En melodi, der healer Poco og alle venner, den når. Den påvirker ikke fjender.
-Bo|Bo skyder tre eksploderende pile afsted.|Bo gemmer miner i jorden. Træder en fjende på dem, eksploderer de efter et øjeblik og skubber fjenden væk.
-Piper|Piper skyder et snigskud med sin parasol. Skuddet gør mere skade, jo længere det flyver.|Piper hopper væk fra fjenden og efterlader granater på det sted, hun stod.
-Pam|Pam sprøjter metalskrot ud over et stort område.|Pam stiller et tårn op, der healer hende selv og de venner, der bliver i nærheden.
-Tara|Tara kaster tre tarotkort, der går gennem fjender.|Tara laver et sort hul, der trækker fjender ind til midten, så de støder hårdt sammen.
-Darryl|Darryls to haglgeværer skyder lige efter hinanden og gør stor skade tæt på.|Darryl ruller frem i sin tønde. Han skubber fjender, tager mindre skade og hopper på vægge. Super lader op af sig selv.
-Penny|Penny skyder en pose falsk guld. Rammer den en fjende, springer den, og mønterne rammer dem, der står bagved.|Penny stiller sin kanon op. Den skyder langt hen over vægge og sætter ild til jorden.
-Frank|Frank er længe om at svinge hammeren, men slaget sender en chokbølge afsted. Han slår hurtigere, når han har mindre liv.|Et kæmpe slag, der smadrer vægge og stunner alle fjender, det rammer.
-Gene|Gene skyder en kugle af magisk røg. Rammer den ikke nogen, deler den sig og spreder skaden.|En magisk hånd flyver ud af lampen. Rammer den en fjende, bliver fjenden trukket hen til Gene.
-Tick|Tick kaster en klynge miner, der spreder sig og eksploderer, når nogen rører dem, eller efter et par sekunder.|Tick skyder sit hoved afsted. Det hopper hen til den nærmeste fjende og eksploderer.
-Leon|Leon kaster fire klinger. De gør mindre skade, jo længere de flyver.|Leon bliver usynlig i 6 sekunder. Angriber han, bliver han synlig igen, og fjender helt tæt på kan godt se ham.
-Rosa|Rosa slår en hurtig serie af stærke slag med boksehandskerne.|Rosa får en hud af seje ranker, så hun tager 70 % mindre skade i 4 sekunder.
-Carl|Carl kaster sin hakke som en boomerang. Når han griber den, kan han kaste igen.|Carl snurrer vildt rundt i et par sekunder og skader alle fjender omkring sig.
-Bibi|Bibi svinger sit bat. Er hendes Home Run-bar fuld, skubber det næste slag fjender væk.|Bibi slår en tyggegummiboble afsted. Den hopper på vægge, går gennem fjender og kan ramme den samme flere gange.
-8-Bit|8-Bit skyder en byge af laserstråler, der spreder sig en smule.|8-Bit stiller et tårn op, som får alle venner i nærheden til at gøre mere skade.
-Sandy|Sandy kaster skarpe småsten, der går gennem fjender.|Sandy laver en sandstorm, der skjuler alle venner, som står inde i den, i 9 sekunder.
-Bea|Bea skyder på lang afstand. Rammer hun, bliver det næste skud superladet og gør enorm skade.|En sværm af droner, der gør fjender langsomme.
-Emz|Emz sprayer en sky af hårlak, der skader fjender, så længe de står i den.|Emz laver en giftig sky omkring sig, der skader fjender og gør dem langsomme.
-Mr. P|Mr. P kaster en tung kuffert. Rammer den noget, hopper den videre og skader et område, når den lander.|Mr. P stiller en base op, der sender små robotportører ud for at angribe fjender.
-Max|Max skyder mange hurtige skud og lader hurtigt igen.|Max og venner i nærheden løber hurtigere i en kort periode.
-Jacky|Jacky får jorden til at ryste med sit trykluftbor og skader alle fjender tæt på.|Jacky borer et hul i jorden og trækker fjender ind til sig.
-Gale|Gale blæser en bred mur af snebolde mod fjenden.|Et kraftigt vindstød med sne, der skubber alle fjender tilbage.
-Nani|Nani skyder tre lyskugler, der flyver hver sin vej og mødes dér, hvor du sigter.|Nani overtager styringen af Peep og flyver ham direkte ind i fjenden, hvor han eksploderer.
-Sprout|Sprout kaster en kugle af frø, der hopper rundt og eksploderer, når den rammer en fjende.|Sprout får en tyk hæk til at gro op, som ingen kan gå igennem i et stykke tid.
-Surge|Surge skyder et skud juice, der deler sig i to, når det rammer en fjende.|Hver Super opgraderer Surge: først hurtigere, så længere rækkevidde og til sidst flere splinter. Han mister det hele, når han dør.
-Colette|Colettes skud tager en del af fjendens liv. Jo mere liv fjenden har, jo mere skade gør det.|Colette dasher frem og tilbage og skader alle på sin vej ud fra, hvor meget liv de højst kan have.
-Amber|Amber spyr en lang stråle af ild mod fjenden.|Amber kaster en flaske brændbar væske, som hun kan sætte ild til. Den brænder både buske og fjender.
-Lou|Lou skyder iskugler. Rammer han nok gange, fryser fjenden fast.|Lou laver en iskold, glat plet på jorden, der skader fjender og langsomt fryser dem.
-Byron|Byron skyder en pil på lang afstand. Fjender tager skade over tid, og venner healer over tid.|Byron kaster en flaske, der healer venner og skader fjender.
-Edgar|Edgar slår hurtigt med sit tørklæde og får liv for hvert slag, der rammer.|Edgar hopper hen over alle forhindringer og løber hurtigere et øjeblik. Super lader langsomt op af sig selv.
-Ruffs|Ruffs skyder to lasere, der hopper på vægge og kan ramme fjender i skjul.|Ruffs kalder en forsyningskasse ned. Den skader fjender og efterlader et power-up, der giver en ven mere liv og skade.
-Stu|Stu affyrer to skud fyrværkeri.|Et kort dash, der efterlader et brændende spor på jorden. Stu behøver kun at ramme én gang for at få det igen.
-Belle|Belle skyder strøm på lang afstand. Efter et øjeblik hopper strømmen videre til fjender i nærheden.|Belle mærker en fjende, som så tager ekstra skade fra alle. Kun én kan være mærket ad gangen.
-Squeak|Squeak kaster en klistret klump, der sætter sig fast på fjenden og eksploderer lidt efter.|En stor klump, der eksploderer og sender seks mindre klumper ud til alle sider.
-Grom|Grom kaster sin walkie-talkie. Eksplosionen breder sig som et kryds.|En kæmpe bombe, der gør stor skade, smadrer vægge og skubber fjender tilbage.
-Buzz|Buzz blæser i sin fløjte og sender fem lydbølger ud i en bue.|Buzz kaster sin redningsbøje og trækker sig selv hen til det, den rammer. Fjender dér bliver stunnet, og længst hvis han kom langt fra.
-Griff|Griff kaster tre bølger af mønter, der spreder sig ud.|Griff kaster skarpe pengesedler, som kommer tilbage og kan ramme to gange. De gør mest skade langt væk.
-Ash|Ash slår hårdt ned med sin kost. Jo mere vred han er, jo mere skade gør han.|Ash sender robotrotter ud. De eksploderer, når de rammer, og gør ham meget mere vred.
-Meg|Meg skyder en kort byge med sin blaster. I sin robot skyder hun mange flere skud.|Meg hopper ind i sin kæmperobot, som skader fjender, når den lander.
-Lola|Lola skyder korte byger af juveler ud fra sine solbriller.|Lola kalder en kopi af sig selv frem, der gør alt det samme som hende. Den gør mindre skade, hvis den er for tæt på.
-Fang|Fang sparker hårdt tæt på. Rammer han ikke, flyver skoen af og kan ramme længere væk.|Et flyvespark, der kan hoppe videre til op til tre fjender mere i nærheden.
-Eve|Eve skyder tre æg i træk. Hvert æg er større og gør mere skade end det forrige.|Eve lægger et stort æg fuldt af unger. De sætter sig fast på fjender og skader over tid.|Kan bevæge sig hen over vand.
-Janet|Janet synger en høj tone. Jo længere du holder den, jo smallere bliver den, og jo længere når den.|Janet flyver op med sin jetpack og kaster bomber på fjenderne under sig.
-Bonnie|Bonnie skyder en kæmpe tand ud af kanonen Clyde. Uden kanonen kaster hun i stedet granater tæt på.|Clyde skyder Bonnie op i luften. Hun flyver over vægge og skader fjender, når hun lander.
-Otis|Otis skyder en stribe klatter blæk ud af sin arm.|Otis kaster søstjernen Cil. Den griber fat i den første fjende, så fjenden ikke kan angribe i kort tid.
-Sam|Sam slår to hårde slag. Med knojernene på gør han meget mere skade.|Sam kaster sine knojern og skader alle, de rammer. Næste Super kalder dem tilbage og skader igen.|Starter altid med en fuld Super.
-Gus|Gus skyder balloner. Efter nogle træffere dukker en ånd op, som healer den, der samler den op.|Gus giver sig selv eller en ven et skjold og skubber fjender i nærheden væk.
-Buster|Buster lyser i en bred kegle med sin projektor og skader alle fjender i lyset.|Et skjold foran Buster, der stopper alle skud og sender energien tilbage mod fjenden.
-Chester|Chester kaster klokker fra sin hat: først én, så to, så tre og til sidst fire.|Chester har flere forskellige Supers. Du får en tilfældig og en ny, hver gang du har brugt den.
-Gray|Gray skyder et præcist skud med fingeren på lang afstand. Er kuglen overhovedet ægte?|Gray laver to døre, som han og hans venner kan gå igennem, når de vil flygte eller snige sig ind.
-Mandy|Mandy skyder slik. Står hun stille, får hun fokus og skyder længere.|En lang stråle af sukker, der går gennem både fjender og vægge og gør enorm skade.
-R-T|R-T skyder et skud, der mærker fjenden. Det næste, der rammer den mærkede fjende, gør ekstra skade.|R-T deler sig i to. Både han og benene får et stærkt angreb tæt på, og han bevæger sig hurtigere.
-Willow|Willow kaster sin lanterne, der skader fjender over tid.|Willow skyder en haletudse. Rammer den, overtager hun styringen af fjenden i et kort stykke tid.
-Maisie|Maisie skyder et skud på lang afstand, der flyver hurtigere, jo længere det kommer.|En trykbølge, der skader og skubber alle fjender omkring hende væk.
-Hank|Hank puster en boble op. Jo længere du holder den, jo mere skade gør den.|Hank skyder fisketorpedoer ud til alle sider og får noget af sit tabte liv igen.
-Cordelius|Cordelius skyder to svampe, der skader fjender.|En skyggesvamp, der går gennem vægge. Den tager ham og fjenden med til Skyggeriget i 8 sekunder, hvor de er alene.
-Doug|Doug deler hotdogs ud: friske til venner, som healer, og for gamle til fjender, som skader.|En ekstra stærk hotdog til Doug selv eller en ven. Dør den, der har fået den, vender personen tilbage med fuldt liv.
-Pearl|Pearl skyder varme småkager lige fra ovnen. Jo varmere ovnen er, jo mere skade gør de.|Pearl slipper al varmen løs i en eksplosion. Jo varmere ovnen er, jo mere skade gør den.|Ovnen bliver langsomt varmere af sig selv.
-Chuck|Chuck skyder en sky af damp, der går gennem fjender og gør mest skade tæt på.|Chuck dasher til den nærmeste stolpe, han kan se, og skader fjender på vejen. Er der ingen, stiller han en ny op.|Starter altid med en fuld Super.
-Charlie|Charlie kaster sin yoyo, der skader den første fjende og kommer tilbage til hende.|Charlie pakker en fjende ind i en kokon af hår. Fjenden kan ikke gøre noget, før kokonen er ødelagt.
-Mico|Mico hopper et kort stykke frem og skader fjender dér, hvor han lander.|Mico hopper helt ud af billedet, så ingen kan ramme ham. Du styrer selv, hvor han lander og gør skade.
-Kit|Kit kradser alle fjender tæt på.|Kit hopper op på ryggen af en anden brawler. Han healer venner og skader fjender over tid.|Super lader langsomt op af sig selv.
-Larry & Lawrie|Larry kaster et bundt billetter hen over vægge. De eksploderer to gange, efter de er landet.|Larry tilkalder sin tvilling Lawrie, der selv opsøger fjender og skyder efter dem.
-Melodie|Melodie skyder små toner. Rammer de, begynder toner at kredse om hende og skade fjender tæt på.|Melodie kan dashe flere gange i træk for at nå sine fjender.
-Angelo|Angelo spænder sin bue. Jo længere du holder, jo mere skade gør pilen.|En giftsky, der skader fjender i 8 sekunder. Står Angelo i den, bliver hans pile også giftige.|Kan bevæge sig hen over vand.
-Draco|Draco stikker frem med sin lanse og rammer alle foran sig. Spidsen gør mest skade.|Draco sætter sig op på sin drage, der spyr ild. Han bliver hurtigere og tager mindre skade.
-Lily|Lily stikker med sine torne tæt på.|Lily kaster et frø lige frem. Rammer det en fjende, dukker hun op bag fjenden.|Super lader op, når hun er tæt på fjender.
-Berry|Berry kaster smeltet is på et område. Isen skader fjender og healer venner, både når den lander, og så længe de står i den.|Berry dasher snurrende frem og spilder is omkring sig. Den skader fjender og healer venner.
-Clancy|Clancy skyder med paintball. Når han rammer nok gange, går han op i niveau og skyder flere kugler ad gangen.|En byge af paintballs i en kegle. Den når længere og gør mere skade, når Clancy er gået op i niveau.
-Moe|Moe kaster en sten, der hopper én gang og går i mindre stykker. Alle stykkerne gør skade.|Moe kører under jorden i sit bor. Fjender ryger i vejret, dér hvor han kommer op, og boret giver ham et nyt angreb.
-Kenji|Kenji skifter mellem et dash i lige linje og et bredt sværdhug.|Kenji hugger præcist i et område og gør stor skade. Ingen kan ramme ham imens.|Får liv, hver gang hans angreb skader en fjende.
-Shade|Shade giver et stort kram, der skader mest i midten. Krammet går også gennem vægge.|Shade kan gå gennem vægge og bevæger sig hurtigere i et stykke tid.|Super lader op, når Shade er tæt på fjender.
-Juju|Jujus angreb afhænger af, hvor hun står. Jord giver mere skade, græs når længere, og vand gør fjender langsomme.|Juju kalder dukken Gris-Gris frem, der går hen til den nærmeste fjende og kaster nåle.|Kan bevæge sig hen over vand.
-Meeple|Meeple skyder et kraftigt skud, der drejer en smule mod den nærmeste fjende.|Meeple snyder med terningen, så alle holdets skud i området går gennem vægge i 10 sekunder.
-Ollie|Ollies hoverboard sender lydbølger ud, der går gennem fjender.|Ollie dasher frem og fyrer op for musikken. Alle fjender omkring ham tager skade og bliver hypnotiseret.
-Lumi|Lumi kaster sine to morgenstjerner én ad gangen. Tredje angreb kalder dem tilbage, så de rammer igen.|Lumi slår i jorden tre gange. Hvert slag eksploderer, og det sidste holder fjender fast et øjeblik.
-Finx|Finx skyder tre skud på lang afstand. De yderste gør halvt så meget skade som det i midten.|Finx ændrer tiden i et område. Fjendens skud bliver langsommere, og holdets skud bliver hurtigere.
-Jae-Yong|Jae-Yong har to tilstande. På arbejde laver hans skud spor, der giver holdet fart. Til fest healer de holdet.|Skifter mellem arbejde og fest. Arbejde giver venner i nærheden fart, og fest healer dem.|Super lader langsomt op af sig selv.
-Kaze|Som geisha dasher Kaze hen og slår den nærmeste fjende, med dobbelt skade i det rigtige punkt. Som ninja kaster hun på afstand.|Som geisha laver Kaze en storm af vifter, der skader fjender og spærrer for deres udsyn. Som ninja mærker og rammer hun fjender.
-Alli|Alli dasher frem og kradser. Står hun i en busk eller i vand, springer hun i stedet.|Alli bliver næsten usynlig. Hendes næste angreb gør ekstra skade, og mest hvis fjenden har meget liv.|Kan bevæge sig hen over vand.
-Trunk|Trunk snurrer rundt og taber myrer. Kanten gør mest skade, og myrerne gør Trunk hurtigere og stærkere.|Trunk slynger sig mod fjenden og taber myrer på vejen. Trunk hopper også på vægge.
-Mina|Mina har tre angreb i en fast rækkefølge. Venter hun for længe, starter hun forfra.|Et slag i luften, der laver en stærk orkan. Den gør stor skade og kaster fjender op i luften.
-Ziggy|Ziggy kalder et lyn ned på et område. Det slår ned efter et øjeblik.|En kæmpe tordenstorm, der farer hen over banen. Den bliver langsommere, når der er en fjende i den.
-Pierce|Pierce skyder et hårdt skud på lang afstand. Rammer det, taber han en patron, og den skyder af sig selv, når han samler den op.|Pierce mærker et område og skyder alle fjender, der er i det. Hvert skud, der rammer, giver en patron.
-Gigi|Gigi snurrer rundt, skader alle omkring sig og bevæger sig hurtigere imens.|Gigi dukker op på et sted, du vælger, og kan vende tilbage igen. Hun gør skade, når hun forsvinder.|Super lader op, når hun er tæt på fjendens angreb.
-Glowy|Glowy skyder en lysstråle, der binder sig fast. Den skader fjender og healer venner, så længe de er tæt nok på.|Glowy viser sit ansigt. Fjender, der kigger, bliver bange og løber væk, mens han skyder efter dem.
-Sirius|Sirius skyder en bombe og et skyggeslag. Hver fjerde træffer giver ham en brawlers skygge, og han kan gemme tre.|Sirius slipper alle sine skygger løs. De kæmper ligesom de brawlers, de kommer fra.|Super lader langsomt op af sig selv.
-Najia|Najia kaster en krukke med en slange i. Du kan slippe slangen fri undervejs, og dens gift bliver stærkere, jo flere gange den rammer.|Najia slipper tre papirslanger løs, der eksploderer og forgifter alle fjender i området.
-Damian|Damian slår hårdt. Efter to slag i træk kommer et spark, der skubber fjender væk og sætter ild til dem.|Damian hopper ind og laver en moshpit i 5 sekunder. Fjender, der rammer højttalerne, bliver skubbet og skadet.
-Starr Nova|Starr Nova skyder to skud med sit lange, lyse hår.|Starr Nova dasher frem og forvandler sig i 7 sekunder. Hun får sit sværd, bliver hurtigere og får liv, når hun skader.
-Bolt|Bolt skader ved at køre ind i fjender, og mest når han kører stærkt. Angrebet giver ham fart og dobbelt skade.|Bolt kører i overgear. Han bliver hurtigere, tager mindre skade og efterlader et spor, der skader.|Super lader op, når han bevæger sig.
-Nori|Nori hugger frem. Holder du angrebet, kaster han sin fiskestang og trækker sig selv hen til en væg eller en fjende.|Nori dykker ned og kommer op igen med stor skade i et område. Hver fisk, han har fanget, gør den større og stærkere.
-Wendy|Wendy skyder og får selv skjold. Rammer hun en ven, får vennen et endnu større skjold.|Wendy stiller en skjoldgenerator op, der tager 60 % af skaden for holdet i nærheden.|Kan bevæge sig hen over vand.
-Cosmo|Cosmo skyder tre skud, der kredser i en cirkel. De bliver større og gør mere skade, jo længere de når.|Cosmo skyder en magnet fast på en fjende. Så drejer holdets skud selv hen mod den.
-Vince|Vince serverer en skoldhed kop kaffe, der skader fjenden.|Et skud, der sætter en larve på fjenden, så Vinces angreb gør ekstra skade. Jo flere møl han har samlet, jo stærkere bliver det.
-Thunder Frogs|En frø hopper ud og skader et område. Når nummer to er landet, løber der strøm mellem dem i en trekant, som skader mest i kanten.|De tre frøer bliver til én kæmpefrø, der kan hoppe tre gange. Det sidste hop er det største.
-Rey|Rey sigter og mærker fjenden. Jo længere han sigter, jo mere skade gør skuddet.|Rey får et skjold og sigter i op til 3 sekunder. Så skyder han alle fjender, han kan se.|Hans angreb healer Ruby, og han løber hurtigere hen mod hende.
-Ruby|Ruby kaster to kort i et ottetal. Rammer begge, gør de ekstra skade.|Ruby laver et område, der holder fjender på jorden i 4 sekunder, mens fem skud hvirvler rundt og skader dem.|Hendes angreb healer Rey, og hun løber hurtigere hen mod ham.
+Shelly|Shelly fires a wide burst of pellets. The more pellets that hit, the bigger the damage.|A massive blast that destroys both walls and enemies. Anyone who survives gets knocked back.
+Colt|Colt fires six straight, long-range shots from his revolvers.|A long burst of bullets that reaches extra far and destroys walls.
+Bull|Bull's double-barreled shotgun deals huge damage, but only up close.|Bull lowers his head and charges through everything in his way. He damages enemies as he goes and slows them at the end.
+Brock|Brock launches a rocket that flies really far and sets the ground on fire.|A barrage of rockets that hits both enemies and walls.
+Rico|Rico's bullets bounce off walls and gain range with each bounce, so he can hit enemies behind cover.|A long burst of bullets that pierces enemies and bounces off walls.
+Spike|Spike fires a small cactus that explodes and shoots spikes in all directions.|Spike throws a thorny grenade. Enemies in the area take damage and are slowed.
+Barley|Barley throws a bottle that shatters on the ground. Enemies take damage for as long as they stand in the puddle.|Barley hurls a string of burning bottles that covers a large area in flames.
+Jessie|Jessie fires an energy orb that bounces on and can hit up to three enemies. Each bounce deals 25% less damage.|Jessie deploys a turret that shoots at enemies on its own.
+Nita|Nita sends out a shockwave that damages every enemy it passes through.|Nita summons a big bear that hunts down her enemies.
+Dynamike|Dynamike lobs two sticks of dynamite over walls. The fuses are short!|A big barrel of dynamite that blows up walls and knocks back any enemies who survive.
+El Primo|El Primo throws four fast, fiery punches up close.|El Primo leaps high and lands elbow first. He knocks enemies away and smashes walls.
+Mortis|Mortis dashes forward and swings his shovel. When all three dashes are ready, the next one is longer.|A swarm of vampire bats that damages enemies and heals Mortis.
+Crow|Crow throws three poisoned daggers. The poison deals damage over time and makes the enemy heal less.|Crow flies into the air and throws a ring of poisoned daggers, both on takeoff and on landing.
+Poco|Poco plays a sound wave that damages enemies and heals the allies it hits.|A melody that heals Poco and every ally it reaches. It doesn't affect enemies.
+Bo|Bo shoots three exploding arrows.|Bo hides mines in the ground. When an enemy steps on them, they explode after a moment and knock the enemy back.
+Piper|Piper fires a sniper shot from her parasol. The farther it flies, the more damage it deals.|Piper hops away from the enemy and leaves grenades where she was standing.
+Pam|Pam sprays scrap metal over a wide area.|Pam deploys a turret that heals her and any allies who stay close to it.
+Tara|Tara throws three tarot cards that pierce enemies.|Tara creates a black hole that pulls enemies into the center and slams them together.
+Darryl|Darryl's two shotguns fire one after the other and deal big damage up close.|Darryl rolls forward in his barrel. He knocks enemies back, takes less damage and bounces off walls. The Super charges over time.
+Penny|Penny fires a pouch of fake gold. If it hits an enemy, it bursts and the coins hit anyone standing behind.|Penny sets up her cannon. It shoots far over walls and sets the ground on fire.
+Frank|Frank is slow to swing his hammer, but the blow sends out a shockwave. He swings faster when he has less health.|A giant blow that smashes walls and stuns every enemy it hits.
+Gene|Gene fires a ball of magic smoke. If it hits no one, it splits up and spreads the damage.|A magic hand flies out of the lamp. If it hits an enemy, the enemy is pulled to Gene.
+Tick|Tick throws a cluster of mines that spreads out and explodes when touched, or after a couple of seconds.|Tick launches his own head. It bounces to the nearest enemy and explodes.
+Leon|Leon throws four blades. The farther they fly, the less damage they deal.|Leon turns invisible for 6 seconds. Attacking reveals him, and enemies right next to him can still see him.
+Rosa|Rosa throws a quick series of strong punches with her boxing gloves.|Rosa grows a skin of tough vines and takes 70% less damage for 4 seconds.
+Carl|Carl throws his pickaxe like a boomerang. Once he catches it, he can throw it again.|Carl spins wildly for a couple of seconds and damages all enemies around him.
+Bibi|Bibi swings her bat. When her Home Run bar is full, the next swing knocks enemies back.|Bibi bats a bubble of gum. It bounces off walls, pierces enemies and can hit the same one several times.
+8-Bit|8-Bit fires a burst of laser beams that spread out a little.|8-Bit sets up a turret that makes all nearby allies deal more damage.
+Sandy|Sandy throws sharp pebbles that pierce enemies.|Sandy summons a sandstorm that hides all allies inside it for 9 seconds.
+Bea|Bea shoots at long range. If she hits, her next shot is supercharged and deals huge damage.|A swarm of drones that slows enemies.
+Emz|Emz sprays a cloud of hairspray that damages enemies for as long as they stand in it.|Emz creates a toxic cloud around herself that damages and slows enemies.
+Mr. P|Mr. P throws a heavy suitcase. If it hits something, it bounces on and damages an area where it lands.|Mr. P sets up a base that sends out little robot porters to attack enemies.
+Max|Max fires lots of quick shots and reloads fast.|Max and nearby allies move faster for a short time.
+Jacky|Jacky shakes the ground with her jackhammer and damages all enemies close to her.|Jacky drills a hole in the ground and pulls enemies toward her.
+Gale|Gale blows a wide wall of snowballs at the enemy.|A powerful gust of snowy wind that pushes all enemies back.
+Nani|Nani fires three orbs of light that take separate paths and meet where you aim.|Nani takes control of Peep and flies him straight into the enemy, where he explodes.
+Sprout|Sprout throws a ball of seeds that bounces around and explodes when it hits an enemy.|Sprout grows a thick hedge that no one can walk through for a while.
+Surge|Surge fires a shot of juice that splits in two when it hits an enemy.|Each Super upgrades Surge: first more speed, then more range and finally more splinters. He loses it all when he is defeated.
+Colette|Colette's shot takes a share of the enemy's health. The more health the enemy has, the more damage it deals.|Colette dashes out and back, damaging everyone in her path based on their maximum health.
+Amber|Amber breathes a long stream of fire at the enemy.|Amber throws a bottle of flammable fluid that she can set on fire. It burns both bushes and enemies.
+Lou|Lou shoots ice cones. If he hits enough times, the enemy freezes solid.|Lou creates an icy, slippery patch on the ground that damages enemies and slowly freezes them.
+Byron|Byron fires a long-range dart. Enemies take damage over time, and allies heal over time.|Byron throws a vial that heals allies and damages enemies.
+Edgar|Edgar strikes fast with his scarf and heals with every punch that hits.|Edgar jumps over any obstacle and moves faster for a moment. The Super slowly charges over time.
+Ruffs|Ruffs fires two lasers that bounce off walls and can hit enemies behind cover.|Ruffs calls down a supply crate. It damages enemies and leaves a power-up that gives an ally more health and damage.
+Stu|Stu fires two fireworks.|A short dash that leaves a burning trail on the ground. Stu only needs a single hit to charge it again.
+Belle|Belle fires a long-range bolt of electricity. After a moment, it jumps on to nearby enemies.|Belle marks an enemy, who then takes extra damage from everyone. Only one can be marked at a time.
+Squeak|Squeak throws a sticky blob that clings to the enemy and explodes shortly after.|A big blob that explodes and sends six smaller blobs in all directions.
+Grom|Grom throws his walkie-talkie. The explosion spreads out in a cross.|A giant bomb that deals big damage, smashes walls and knocks enemies back.
+Buzz|Buzz blows his whistle and sends out five sound waves in an arc.|Buzz throws his life buoy and pulls himself to whatever it hits. Enemies there are stunned, longer if he came from far away.
+Griff|Griff throws three waves of coins that spread out.|Griff throws razor-sharp banknotes that come back and can hit twice. They deal the most damage far away.
+Ash|Ash slams his broom into the ground. The angrier he is, the more damage he deals.|Ash sends out robot rats. They explode on impact and make him a lot angrier.
+Meg|Meg fires a short burst from her blaster. In her mecha, she fires many more shots.|Meg jumps into her giant mecha, which damages enemies when it lands.
+Lola|Lola fires short bursts of gems from her sunglasses.|Lola summons a copy of herself that does everything she does. It deals less damage if it is too close to her.
+Fang|Fang lands a hard kick up close. If he misses, his shoe flies off and can hit farther away.|A flying kick that can jump on to up to three more enemies nearby.
+Eve|Eve fires three eggs in a row. Each egg is bigger and deals more damage than the last.|Eve lays a big egg full of hatchlings. They latch onto enemies and deal damage over time.|Can move over water.
+Janet|Janet sings a high note. The longer you hold it, the narrower it gets and the farther it reaches.|Janet takes off with her jetpack and drops bombs on the enemies below.
+Bonnie|Bonnie fires a giant tooth from her cannon, Clyde. Without the cannon, she throws grenades up close instead.|Clyde launches Bonnie into the air. She flies over walls and damages enemies when she lands.
+Otis|Otis fires a line of ink blobs from his arm.|Otis throws Cil the starfish. It grabs the first enemy, who then can't attack for a short time.
+Sam|Sam throws two heavy punches. With his Knuckle Busters on, he deals much more damage.|Sam throws his Knuckle Busters and damages everyone they hit. The next Super calls them back and deals damage again.|Always starts with a full Super.
+Gus|Gus fires balloons. After a few hits, a spirit appears that heals whoever picks it up.|Gus gives himself or an ally a shield and pushes nearby enemies away.
+Buster|Buster shines a wide cone of light from his projector and damages all enemies in it.|A shield in front of Buster that blocks all shots and sends the energy back at the enemy.
+Chester|Chester throws bells from his hat: first one, then two, then three and finally four.|Chester has several different Supers. You get a random one, and a new one each time you use it.
+Gray|Gray fires a precise, long-range shot with his finger. Is the bullet even real?|Gray creates two doors that he and his allies can walk through to escape or sneak in.
+Mandy|Mandy shoots candy. When she stands still, she gains focus and shoots farther.|A long ray of sugar that pierces both enemies and walls and deals huge damage.
+R-T|R-T fires a shot that marks the enemy. The next one to hit the marked enemy deals extra damage.|R-T splits in two. Both he and his legs get a strong close-range attack, and he moves faster.
+Willow|Willow lobs her lantern, which damages enemies over time.|Willow shoots a tadpole. If it hits, she takes control of the enemy for a short time.
+Maisie|Maisie fires a long-range shot that speeds up the farther it goes.|A shockwave that damages all enemies around her and knocks them back.
+Hank|Hank blows up a bubble. The longer you hold it, the more damage it deals.|Hank fires fish torpedoes in all directions and regains some of his lost health.
+Cordelius|Cordelius fires two mushrooms that damage enemies.|A shadow mushroom that passes through walls. It takes him and the enemy to the Shadow Realm for 8 seconds, where they are alone.
+Doug|Doug serves hot dogs: fresh ones that heal allies, and expired ones that damage enemies.|An extra strong hot dog for Doug or an ally. If whoever got it is defeated, they come back with full health.
+Pearl|Pearl fires cookies straight from the oven. The hotter the oven, the more damage they deal.|Pearl releases all her heat in one explosion. The hotter the oven, the more damage it deals.|The oven slowly heats up over time.
+Chuck|Chuck fires a cloud of steam that pierces enemies and deals the most damage up close.|Chuck dashes to the nearest post he can see and damages enemies on the way. If there is none, he puts up a new one.|Always starts with a full Super.
+Charlie|Charlie throws her yo-yo, which damages the first enemy and returns to her.|Charlie wraps an enemy in a cocoon of hair. The enemy can't do anything until the cocoon is destroyed.
+Mico|Mico jumps a short way forward and damages enemies where he lands.|Mico jumps right out of the picture, so no one can hit him. You choose where he lands and deals damage.
+Kit|Kit scratches all enemies up close.|Kit jumps onto another Brawler's back. He heals allies and damages enemies over time.|The Super slowly charges over time.
+Larry & Lawrie|Larry lobs a bundle of tickets over walls. They explode twice after landing.|Larry calls in his twin Lawrie, who seeks out enemies and shoots at them on his own.
+Melodie|Melodie fires small notes. When they hit, notes start circling her and damage enemies up close.|Melodie can dash several times in a row to reach her enemies.
+Angelo|Angelo draws his bow. The longer you hold, the more damage the arrow deals.|A toxic cloud that damages enemies for 8 seconds. While Angelo stands in it, his arrows are poisoned too.|Can move over water.
+Draco|Draco thrusts his lance and hits everyone in front of him. The tip deals the most damage.|Draco mounts his fire-breathing dragon. He moves faster and takes less damage.
+Lily|Lily stabs with her thorns up close.|Lily throws a seed straight ahead. If it hits an enemy, she appears behind them.|The Super charges when she is close to enemies.
+Berry|Berry lobs melted ice cream onto an area. It damages enemies and heals allies, both on landing and while they stand in it.|Berry spins forward and spills ice cream around him. It damages enemies and heals allies.
+Clancy|Clancy shoots a paintball gun. When he hits enough times, he levels up and fires more balls at once.|A cone of paintballs. It reaches farther and deals more damage once Clancy has leveled up.
+Moe|Moe throws a rock that bounces once and breaks into smaller pieces. Every piece deals damage.|Moe drills underground. Enemies are thrown into the air where he comes up, and the driller gives him a new attack.
+Kenji|Kenji switches between a straight dash and a wide sword slash.|Kenji slashes an area with precision and deals big damage. No one can hit him while he does it.|Heals every time his attack damages an enemy.
+Shade|Shade gives a big hug that deals the most damage in the middle. The hug also goes through walls.|Shade can walk through walls and moves faster for a while.|The Super charges when Shade is close to enemies.
+Juju|Juju's attack depends on where she stands. Earth deals more damage, grass reaches farther and water slows enemies.|Juju summons her doll Gris-Gris, which walks to the nearest enemy and throws needles.|Can move over water.
+Meeple|Meeple fires a powerful shot that curves slightly toward the nearest enemy.|Meeple cheats with the dice, so all of the team's shots in the area pass through walls for 10 seconds.
+Ollie|Ollie's hoverboard sends out sound waves that pierce enemies.|Ollie dashes forward and turns up the music. All enemies around him take damage and are hypnotized.
+Lumi|Lumi throws her two morning stars one at a time. The third attack calls them back, so they hit again.|Lumi strikes the ground three times. Each strike explodes, and the last one holds enemies in place for a moment.
+Finx|Finx fires three long-range shots. The outer ones deal half as much damage as the one in the middle.|Finx bends time in an area. Enemy shots get slower, and the team's shots get faster.
+Jae-Yong|Jae-Yong has two modes. In work mode, his shots leave trails that speed up the team. In party mode, they heal the team.|Switches between work and party. Work speeds up nearby allies, and party heals them.|The Super slowly charges over time.
+Kaze|As a geisha, Kaze dashes in and strikes the nearest enemy, with double damage in the right spot. As a ninja, she throws from range.|As a geisha, Kaze creates a storm of fans that damages enemies and blocks their view. As a ninja, she marks and strikes enemies.
+Alli|Alli dashes forward and claws. In a bush or in water, she leaps instead.|Alli turns almost invisible. Her next attack deals extra damage, most of all if the enemy has a lot of health.|Can move over water.
+Trunk|Trunk spins around and drops ants. The edge deals the most damage, and the ants make Trunk faster and stronger.|Trunk slings himself at the enemy and drops ants on the way. Trunk also bounces off walls.
+Mina|Mina has three attacks in a fixed order. If she waits too long, she starts over.|A strike in the air that creates a strong hurricane. It deals big damage and throws enemies into the air.
+Ziggy|Ziggy calls lightning down on an area. It strikes after a moment.|A huge thunderstorm that sweeps across the map. It slows down when there is an enemy inside it.
+Pierce|Pierce fires a hard-hitting, long-range shot. If it hits, he drops a shell that fires on its own when he picks it up.|Pierce marks an area and shoots every enemy in it. Each shot that hits gives him a shell.
+Gigi|Gigi spins around, damages everyone near her and moves faster while doing it.|Gigi appears at a spot you choose and can return again. She deals damage when she vanishes.|The Super charges when she is close to enemy attacks.
+Glowy|Glowy fires a beam of light that latches on. It damages enemies and heals allies for as long as they are close enough.|Glowy shows his face. Enemies who look get scared and run away while he shoots after them.
+Sirius|Sirius fires a bomb and a shadow strike. Every fourth hit gives him a Brawler's shadow, and he can store three.|Sirius unleashes all his shadows. They fight just like the Brawlers they came from.|The Super slowly charges over time.
+Najia|Najia throws a jar with a snake in it. You can release the snake along the way, and its poison gets stronger the more times it hits.|Najia releases three paper snakes that explode and poison all enemies in the area.
+Damian|Damian hits hard. After two punches in a row comes a kick that knocks enemies back and sets them on fire.|Damian jumps in and starts a mosh pit for 5 seconds. Enemies who hit the speakers are knocked back and damaged.
+Starr Nova|Starr Nova fires two shots with her long, blonde hair.|Starr Nova dashes forward and transforms for 7 seconds. She gets her sword, moves faster and heals when she deals damage.
+Bolt|Bolt deals damage by driving into enemies, most of all at high speed. His attack gives him speed and double damage.|Bolt goes into overdrive. He moves faster, takes less damage and leaves a trail that deals damage.|The Super charges when he moves.
+Nori|Nori slashes forward. Hold the attack and he casts his fishing rod, pulling himself to a wall or an enemy.|Nori dives down and comes back up with big damage in an area. Every fish he has caught makes it bigger and stronger.
+Wendy|Wendy shoots and gains a shield. If she hits an ally, the ally gets an even bigger shield.|Wendy sets up a shield generator that takes 60% of the damage for nearby teammates.|Can move over water.
+Cosmo|Cosmo fires three shots that orbit in a circle. The farther out they get, the bigger they are and the more damage they deal.|Cosmo sticks a magnet to an enemy. The team's shots then curve toward it on their own.
+Vince|Vince serves a scalding cup of coffee that damages the enemy.|A shot that puts a larva on the enemy, so Vince's attacks deal extra damage. The more moths he has collected, the stronger it gets.
+Thunder Frogs|A frog hops out and damages an area. Once the second has landed, electricity runs between them in a triangle, strongest at the edge.|The three frogs become one giant frog that can jump three times. The last jump is the biggest.
+Rey|Rey takes aim and marks the enemy. The longer he aims, the more damage the shot deals.|Rey gets a shield and aims for up to 3 seconds. Then he shoots every enemy he can see.|His attack heals Ruby, and he moves faster toward her.
+Ruby|Ruby throws two cards in a figure eight. If both hit, they deal extra damage.|Ruby creates an area that keeps enemies on the ground for 4 seconds while five shots swirl around and damage them.|Her attack heals Rey, and she moves faster toward him.
