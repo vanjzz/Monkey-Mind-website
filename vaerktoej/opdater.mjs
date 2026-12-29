@@ -241,11 +241,11 @@ async function ninja(M,log){
   const spoerg=async(sti,q)=>{
     for(let i=1;;i++){
       await sov(250);
-      const r=await fetch(`https://api.brawltime.ninja/v1/stats/${sti}?${new URLSearchParams(q)}`,{headers:{Authorization:'Bearer '+noegle,Accept:'application/json','User-Agent':'klubside/1.0'},signal:AbortSignal.timeout(60000)}).catch(e=>({status:e.name}));
+      const r=await fetch(`https://api.brawltime.ninja/v1/stats/${sti}?${new URLSearchParams(q)}`,{headers:{Authorization:'Bearer '+noegle,Accept:'application/json','User-Agent':'MonkeyMind/1.0 (+https://vanjzz.github.io/Monkey-Mind-website/)'},signal:AbortSignal.timeout(60000)}).catch(e=>({status:e.name}));
       if(r.ok)return r.json();
-      const f=await r.json?.().catch(()=>null);
+      const raa=await r.text?.().catch(()=>'')||'';let f=null;try{f=JSON.parse(raa)}catch{}
       if(i<3&&(r.status===503||r.status==='TimeoutError'||f?.code==='too_many_requests')){await sov(5000*i);continue}
-      throw Object.assign(Error(`${sti} ${q.map(x=>x[1]).slice(-2).join(' ')}: ${f?.detail||r.status}`),{stop:[401,429].includes(r.status)});
+      throw Object.assign(Error(`${sti} ${q.map(x=>x[1]).slice(-2).join(' ')}: ${f?.detail||`${r.status} ${raa.replace(/<(style|script)[\s\S]*?<\/\1>/g,' ').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim().slice(0,160)}`}`),{stop:[401,403,429].includes(r.status)});
     }
   };
   const rot=(await laes(path.join(LIVE,'rotation.json')))?.baner||[],kendte=Object.fromEntries([...Object.entries(M.maps).map(([id,x])=>[x.m+'|'+x.n,+id]),...rot.map(x=>[x.mode+'|'+x.kort,x.id])]);
