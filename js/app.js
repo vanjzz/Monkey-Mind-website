@@ -1,5 +1,5 @@
-import {SKILT,BLAD,ABE,LOEBER,MEDALJE,MENU,MODES} from './tegn.js';
-import {TABEL,TRIN,trin,gevinst,kampe,nulpunkt,loft} from './push.js';
+import {SKILT,BLAD,ABE,LOEBER,MEDALJE,MENU,MODES} from './tegn.js?v=8';
+import {TABEL,TRIN,trin,gevinst,kampe,nulpunkt,loft} from './push.js?v=8';
 
 /* ---------- små hjælpere ---------- */
 const $=(s,r=document)=>r.querySelector(s);
@@ -225,7 +225,7 @@ function brawlers(){
 }
 
 /* ---------- én brawler ---------- */
-let evner=null;
+let evner=null,skade=null;
 function brawler(s){
   const b=slug[s];
   if(!b)return fejl('Den brawler findes ikke',`Vi kender ikke nogen, der hedder "${esc(s)}". Søg efter den på listen i stedet.`,'#/brawlers','Se alle brawlers');
@@ -243,24 +243,42 @@ function brawler(s){
   <a class="tilbage" href="#/brawlers"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5L8 12L15 19"/></svg>Alle brawlers</a>
   <section class="scenekort r${b.rar}">
     ${portraet(b)}
-    <div class="stekst"><h1>${n}</h1><div class="maerker"><span class="rf">${SJAELDEN[b.rar]}</span><span>${esc(b.cls)}</span>${bedst?`<span>Bedst i ${bedst.navn}</span>`:''}</div><p class="kort-tekst">${esc(b.da)}</p></div>
+    <div class="stekst"><h1>${n}</h1><div class="maerker"><span class="rf">${SJAELDEN[b.rar]}</span><span>${esc(b.cls)}</span>${bedst?`<span>Bedst i ${bedst.navn}</span>`:''}</div>${b.x?`<p class="kort-tekst">${esc(b.x)}</p>`:''}
+      <div class="power" role="group" aria-label="Vælg power"><p>Power <output id="pw">11</output></p><div>${Array.from({length:11},(_,i)=>`<button type="button" data-pw="${i+1}" aria-pressed="${i===10}" aria-label="Power ${i+1}">${i+1}</button>`).join('')}</div></div></div>
+  </section>
+  <section class="kortbund r${b.rar}" aria-label="Skade og evner">
+    <div class="liv"><h2 id="livt">Liv</h2><div id="t-hp"></div></div>
+    <div class="toside"><div><h2>Angreb</h2><p>${esc(b.a)}</p><div id="t-a"></div></div><div><h2>Super</h2><p>${esc(b.s)}</p><div id="t-s"></div></div></div>
+    <div id="evner"><p class="under">Henter evner …</p></div>
+    <p class="kilde" id="skadekilde"></p>
   </section>
   <section class="blok"><div class="toside"><div><h2>Sådan bruger du ${n}</h2><p class="tip">${esc(b.tip)}</p></div>
     <div><h2>${esc(b.cls)}</h2><p class="under">${K[0]}</p><dl class="mod"><div><dt class="op">Ofte god mod</dt><dd>${K[1]}</dd></div><div><dt class="ned">Pas på</dt><dd>${K[2]}</dd></div></dl><p class="kilde">Gælder for klassen som helhed. Der er altid undtagelser.</p></div></div></section>
   <section class="blok"><header><h2>Så god er ${n} i hver gamemode</h2><p>Stregen i midten er 50 % sejre. Til højre for den vinder ${n} mere end halvdelen. I Showdown er midten gennemsnittet, ${tal(D.sdSnit)} % i top 4.</p></header><ul class="maaler">${maaler}</ul><p class="kilde">${datoLinje()} ${D.meta.egne?kildeRanked():'Ranked fra Brawl Lab, Solo Showdown fra BrawlMetrics.'}</p></section>
   <section class="blok"><header><h2>Til World Finals 2026</h2></header>${P?`<div class="traek tal3"><div><strong>${P.p}</strong><span>${P.p===1?'gang valgt':'gange valgt'}</span></div><div><strong>${P.b}</strong><span>${P.b===1?'gang bannet':'gange bannet'}</span></div><div><strong>${P.p?`${P.w} af ${P.p}`:'Ingen'}</strong><span>${P.p?'sæt vundet med '+n:'hold endte med at spille '+n}</span></div></div>`:`<p class="under">Ingen hold valgte eller bannede ${n} i de ${D.pro.total} sæt.</p>`}</section>
-  <section class="blok"><header><h2>Gadgets og star powers</h2></header><div id="evner"><p class="under">Henter evner …</p></div></section>
   <section class="blok"><header><h2>Seneste ændringer</h2></header>${Z.length?`<div class="zliste">${Z.map(x=>`<article><h3>${dato(x.dato)} ${maerke(x.t)}</h3><ul>${x.l.map(vaerdi).join('')}</ul></article>`).join('')}</div>`:`<p class="under">${n} er ikke blevet ændret i en balance change siden ${dato(D.nyt.balance.at(-1).dato)}.</p>`}</section>
   <nav class="videre" aria-label="Flere brawlers"><a href="${til(foer)}">${foto(foer)}<span>Forrige<b>${esc(foer.name)}</b></span></a><a href="${til(naest)}"><span>Næste<b>${esc(naest.name)}</b></span>${foto(naest)}</a></nav>`,
   async efter(){
     // er billedet bredere end pladsen, bliver kanten tonet ud i stedet for skåret af
     const im=$('.scenekort img'),klip=()=>im.classList.toggle('klip',im.naturalWidth/im.naturalHeight*im.parentNode.clientHeight>im.parentNode.clientWidth+2);
     if(im)im.complete&&im.naturalWidth?klip():im.addEventListener('load',klip);
-    const boks=$('#evner');
-    try{evner??=await hentJson('evner')}catch{if(boks.isConnected)boks.innerHTML=`<p class="under">Evnerne kunne ikke hentes. Tjek din forbindelse, og åbn siden igen.</p>`;return}
+    const bund=$('.kortbund'),boks=$('#evner');
+    try{[evner,skade]=await Promise.all([evner??hentJson('evner'),skade??live('skade')])}catch{if(boks.isConnected)boks.innerHTML=`<p class="under">Evnerne kunne ikke hentes. Tjek din forbindelse, og åbn siden igen.</p>`;return}
     if(!boks.isConnected)return;
-    const blok=(t,ov,sti)=>{const L=evner[b.id].filter(e=>e.t===t);return `<div><h3>${ov}</h3><ul class="evner">${L.map((e,i)=>`<li class="${t}"><span class="ik"><span aria-hidden="true">${i+1}</span>${e.i?billede(`${sti}/${e.i}.png`):''}</span><div><b>${esc(e.n)}</b><p>${esc(e.d)}</p></div></li>`).join('')}</ul></div>`};
-    boks.innerHTML=`<div class="toside">${blok('g','Gadgets','gadgets/regular')}${blok('s','Star powers','star-powers/regular')}</div>`;
+    const T=skade?.[b.id],flad=t=>t.toLowerCase().replace(/[^a-z0-9]/g,'');
+    // tallene i filen er for Power 1, og hver power giver 10 % mere
+    const v=x=>`<b data-v="${x}"></b>`,raekker=L=>L?.length?`<ul class="stal">${L.map(([t,x,n,e])=>`<li><span>${esc(t)}${n?`<small>${n} ${esc(e)}, ${v(x*n)} hvis alle rammer</small>`:''}</span>${v(x)}</li>`).join('')}</ul>`:'';
+    if(T){$('#t-hp').innerHTML=v(T.hp);if(T.hpt)$('#livt').textContent=T.hpt;$('#t-a').innerHTML=raekker(T.a);$('#t-s').innerHTML=raekker(T.s);$('#skadekilde').innerHTML=`Skade, liv og healing er fra <a href="https://brawlstars.fandom.com/wiki/${encodeURIComponent(b.name.replace(/ /g,'_'))}" rel="noopener">Brawl Stars Wiki</a>, uden gears og Hypercharge.`}
+    else $('.liv').hidden=true;
+    const blok=(t,ov,sti,fra)=>{const L=evner[b.id].filter(e=>e.t===t);return `<div data-laas="${fra}"><h2>${ov}</h2><p class="laas">Låses op ved Power ${fra}</p><ul class="evner">${L.map((e,i)=>`<li class="${t}"><span class="ik"><span aria-hidden="true">${i+1}</span>${e.i?billede(`${sti}/${e.i}.png`):''}</span><div><b>${esc(e.n)}</b><p>${esc(e.d)}</p>${raekker(T?.[t==='g'?'g':'p'][flad(e.n)])}</div></li>`).join('')}</ul></div>`};
+    boks.innerHTML=`<div class="toside">${blok('g','Gadgets','gadgets/regular',7)}${blok('s','Star powers','star-powers/regular',9)}</div>`;
+    const vis=()=>{
+      const p=+$('[data-pw][aria-pressed=true]').dataset.pw;$('#pw').textContent=p;
+      $$('[data-v]',bund).forEach(x=>x.textContent=tal(Math.round(x.dataset.v*(1+(p-1)/10))));
+      $$('[data-laas]',bund).forEach(x=>x.classList.toggle('laast',p<x.dataset.laas));
+    };
+    $('.power').addEventListener('click',e=>{const k=e.target.closest('[data-pw]');if(k){$$('[data-pw]').forEach(x=>x.setAttribute('aria-pressed',x===k));vis()}});
+    vis();
   }};
 }
 
@@ -350,8 +368,10 @@ function nyt(f){
 const ugensLoeb=()=>{
   const k=D.klub,U=k.uge,start=U?Date.parse(U.start+'T00:00:00Z'):0,gang=!!U&&Date.now()<start+7.5*DAG;
   const L=k.medlemmer.map(m=>({...m,d:gang&&U.t[m.g]!=null?m.t-U.t[m.g]:0})).sort((a,b)=>b.d-a.d||b.t-a.t);
-  return {L,gang,hentet:L.reduce((a,m)=>a+m.d,0),fra:U?.start,sent:U&&Date.parse(U.fra)-start>6*36e5?U.fra:'',slut:U&&new Date(start+6*DAG).toISOString(),igen:Math.round((start+6*DAG-idag())/DAG),top:Math.max(0,L[0].d)};
+  return {L,gang,hentet:L.reduce((a,m)=>a+m.d,0),fra:U?.start,sent:U&&Date.parse(U.fra)-start>6*36e5?U.fra:'',slut:U&&new Date(start+6*DAG).toISOString(),top:Math.max(0,L[0].d)};
 };
+// midnat i Danmark den dag, både sommer og vinter
+const midnatDK=t=>[2,1].map(h=>t-h*36e5).find(x=>new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Copenhagen',hour:'2-digit',hourCycle:'h23'}).format(x)==='00')??t;
 const plus=n=>(n>0?'+':n<0?'−':'')+tal(Math.abs(n));
 const medaljer=g=>{const n=(D.klub.vindere||[]).filter(v=>v.g===g).length;return n?`<span class="medalje" role="img" aria-label="Har været Ugens abe ${n===1?'én gang':n+' gange'}" title="Ugens abe">${MEDALJE}${n>1?`×${n}`:''}</span>`:''};
 const spiller=(m,med=true)=>`<a href="https://brawlify.com/player/${m.g}" rel="noopener">${esc(m.n)}</a>${med?medaljer(m.g):''}`;
@@ -367,11 +387,25 @@ function ugensAbe(){
   const k=D.klub,R=ugensLoeb(),V=k.vindere||[];
   return {titel:'Ugens abe',lys:'#ffc93c',html:`
   <h1>Ugens abe</h1><p class="under">Hele klubben løber om kap. Den, der har hentet flest trofæer, når ugen slutter søndag ved midnat, er Ugens abe.</p>
-  <section class="blok"><div class="traek"><div><strong>${tal(k.trofaeer)}</strong><span>trofæer har klubben i alt</span></div><div><strong>${plus(R.hentet)}</strong><span>trofæer har klubben hentet i denne uge</span></div>${R.gang?`<div><strong>${R.igen<=0?'I dag':R.igen===1?'1 dag':R.igen+' dage'}</strong><span>${R.igen<=0?'slutter løbet':'til sidste dag i løbet'}</span></div>`:''}</div></section>
+  <section class="blok ugetop">${R.gang?`<div class="ur" role="timer" aria-label="Løbet slutter søndag ved midnat"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="88"/><circle class="ring" cx="100" cy="100" r="88" pathLength="100"/></svg><p><strong id="ur-d"></strong><b id="ur-t"></b><span id="ur-s"></span></p></div>`:''}<div class="traek"><div><strong>${tal(k.trofaeer)}</strong><span>trofæer har klubben i alt</span></div><div><strong>${plus(R.hentet)}</strong><span>trofæer har klubben hentet i denne uge</span></div></div></section>
   <section class="blok"><header><h2>${R.top?`${esc(R.L[0].n)} fører`:'Alle står på startlinjen'}</h2><p>${R.gang?`${dato(R.fra,false)} til ${dato(R.slut,false)}. Opdateret ${siden(k.opdateret)}, og der kommer nye tal cirka hver tredje time.${R.sent?` I denne uge tæller vi først fra ${dato(R.sent,false)}, for der begyndte siden at måle.`:''}`:'Løbet går i gang, så snart de nye tal er hentet.'}</p></header>
     <ol class="loeb">${R.L.map((m,i)=>bane(R,m,i)).join('')}</ol>
     <p class="kilde">Aberne står efter, hvor mange trofæer de har hentet i forhold til den forreste. Nye medlemmer starter fra det antal, de kom ind med.</p></section>
-${V.length?`<section class="blok"><header><h2>Medaljer</h2><p>Vinderen får en medalje ved sit navn, hver gang en uge slutter.</p></header><ol class="vindere">${V.map(v=>`<li>${MEDALJE}<span>${spiller(v,false)}<small>Ugens abe, ${dato(v.start,false)} til ${dato(new Date(Date.parse(v.start)+6*DAG).toISOString())}</small></span>${v.d?`<b>${plus(v.d)}</b>`:''}</li>`).join('')}</ol></section>`:''}`};
+${V.length?`<section class="blok"><header><h2>Medaljer</h2><p>Vinderen får en medalje ved sit navn, hver gang en uge slutter.</p></header><ol class="vindere">${V.map(v=>`<li>${MEDALJE}<span>${spiller(v,false)}<small>Ugens abe, ${dato(v.start,false)} til ${dato(new Date(Date.parse(v.start)+6*DAG).toISOString())}</small></span>${v.d?`<b>${plus(v.d)}</b>`:''}</li>`).join('')}</ol></section>`:''}`,
+  efter(){
+    const ring=$('.ring');if(!ring)return;
+    const t0=Date.parse(R.fra+'T00:00:00Z'),fra=midnatDK(t0),til=midnatDK(t0+7*DAG),to=n=>String(n).padStart(2,'0');
+    const tik=()=>{
+      if(!ring.isConnected)return clearInterval(ur);
+      const s=Math.max(0,Math.ceil((til-Date.now())/1000)),d=Math.floor(s/86400);
+      ring.style.strokeDasharray=`${Math.min(100,Math.max(0,(Date.now()-fra)/(til-fra)*100)).toFixed(3)} 100`;
+      $('#ur-d').textContent=!s?'Slut':d?`${d} ${d===1?'dag':'dage'}`:'I dag';
+      $('#ur-t').textContent=s?[s/3600%24,s/60%60,s%60].map(x=>to(Math.floor(x))).join(':'):'';
+      $('#ur-s').textContent=s?'til løbet slutter':'Vinderen er på vej';
+      if(!s)clearInterval(ur);
+    };
+    const ur=setInterval(tik,1000);tik();
+  }};
 }
 function klub(){
   const k=D.klub,L=k.medlemmer,max=L[0].t,snit=k.trofaeer/L.length,ROLLE={president:'President',vicePresident:'Vice President'};
@@ -445,8 +479,8 @@ function rute(behold){
   aktuel=location.hash;
   lys(S.lys);
   indhold.innerHTML=S.html;
-  document.title=S.titel==='Monkey Mind'?'Monkey Mind, Brawl Stars-klub og meta':`${S.titel}, Monkey Mind`;
-  const side=s==='ugens-abe'?'klub':s in SIDER?s:'';
+  document.title=S.titel==='Monkey Mind'?'Monkey Mind':`${S.titel}, Monkey Mind`;
+  const side=s in SIDER?s:'';
   $$('[data-side]',menu).forEach(x=>x.dataset.side===side?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current'));
   flytAbe(side);
   S.efter?.();
