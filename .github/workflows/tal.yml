@@ -3,6 +3,7 @@ name: Hent nye tal
 on:
   schedule:
     - cron: '41 */3 * * *'   # hver tredje time
+    - cron: '3 22,23 * * 0'  # søndag ved midnat i Danmark (sommer og vinter), hvor Ugens abe bliver fundet
   workflow_dispatch:
   push:
     branches: [main]
