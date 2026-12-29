@@ -7,10 +7,11 @@ CLS={'D':'Damage Dealer','T':'Tank','M':'Marksman','R':'Artillery','K':'Controll
 def slug(n):
     n=unicodedata.normalize('NFKD',n.lower()).replace('&','og')
     return re.sub(r'[^a-z0-9]+','-',n).strip('-')
+TXT={l.split('|')[0]:l.rstrip('\n').split('|')[1:] for l in open(RAW+'beskrivelser.txt',encoding='utf-8')}
 B=[]
 for l in open(RAW+'brawlers.txt',encoding='utf-8'):
-    i,n,c,r,da,tip=l.rstrip('\n').split('|')
-    B.append(dict(id=16000000+int(i),name=n,slug=slug(n),cls=CLS[c],rar=int(r),da=da,tip=tip))
+    i,n,c,r,tip=l.rstrip('\n').split('|'); an,su,*tr=TXT[n]   # angreb, Super og evt. træk
+    B.append(dict(id=16000000+int(i),name=n,slug=slug(n),cls=CLS[c],rar=int(r),a=an,s=su,**({'x':tr[0]} if tr else {}),tip=tip))
 names={b['name'] for b in B}
 assert len(B)==111 and len(names)==111 and len({b['slug'] for b in B})==111
 json.dump(B,open(OUT+'brawlers.json','w',encoding='utf-8'),ensure_ascii=False,indent=0)
