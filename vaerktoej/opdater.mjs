@@ -32,7 +32,7 @@ export const REGLER={
   mapTrofaeer:500,   // trofækampe tæller kun, når alles brawlers har mindst så mange trofæer
   mapKampe:40,       // så mange kampe skal et map have, før det kommer med
   mapMin:12,         // så mange kampe skal en brawler have på mappet
-  duoMin:8,          // og så mange skal to brawlers have sammen
+  duoMin:10,         // og så mange skal to brawlers have sammen
   pause:+(process.env.PAUSE_MS??95), // ms mellem hver forespørgsel
 };
 const MODES=['gemGrab','brawlBall','heist','bounty','hotZone','knockout'];
@@ -187,23 +187,83 @@ export function lavMaps(T,nu=new Date()){
     const[m,id,navn,type]=n.split('|'),e=egne[m+type],f=/Showdown/.test(m)||e[0]<200?0:e[1]/e[0]-.5;
     for(const x of[kort[id]??={n:navn,m,k:0,r:0,b:{},p:{}},modes[m]??={k:0,r:0,b:{},p:{}}]){x.k+=K.k;if(type==='r')x.r+=K.k;saml(x.b,K.b,f);saml(x.p,K.p,f)}
   }
-  const regn=(x,min,duoMin,traek)=>{
-    const sum=Object.values(x.b).reduce((a,b)=>[a[0]+b[0],a[1]+b[1]],[0,0]),midt=/Showdown/.test(x.m)?100*sum[1]/sum[0]:50,w={};
-    for(const[i,[g,v]]of Object.entries(x.b))w[i]=(100*v+midt*traek)/(g+traek);
-    const l=Object.entries(x.b).filter(([,b])=>b[0]>=min).map(([i,[g]])=>[+i,rund(w[i]),g]).sort((a,b)=>b[1]-a[1]||b[2]-a[2]);
-    // to brawlers sammen måles mod det, man ville vente af dem hver for sig, så få kampe ikke giver vilde tal
-    const D=Object.entries(x.p).filter(([,b])=>b[0]>=duoMin).map(([n,[g,v]])=>{const[a,b]=n.split('-').map(Number),vent=w[a]+w[b]-midt;return[a,b,(100*v+vent*30)/(g+30),g]}).sort((a,b)=>b[2]-a[2]);
-    // et helt hold: tre, hvor alle tre par har spillet sammen, og parrene i snit vinder mest
-    const par=new Map(D.map(([a,b,z])=>[a+'-'+b,z])),h=[],T=D.slice(0,400),nabo={};
-    for(const[a,b]of T){(nabo[a]??=new Set).add(b);(nabo[b]??=new Set).add(a)}
-    if(!/^(solo|duo)Showdown$/.test(x.m))for(const[a,b,z]of T)for(const c of nabo[a])if(c>b&&nabo[b].has(c))h.push([a,b,c,(z+par.get(a+'-'+c)+par.get(b+'-'+c))/3]);
-    const brugt={},hold=h.sort((a,b)=>b[3]-a[3]).filter(y=>y.slice(0,3).every(i=>(brugt[i]||0)<2)&&(y.slice(0,3).forEach(i=>brugt[i]=(brugt[i]||0)+1),true)).slice(0,6).map(y=>[y[0],y[1],y[2],rund(y[3])]);
-    return{k:x.k,r:x.r,s:rund(midt),l,d:D.slice(0,12).map(y=>[y[0],y[1],rund(y[2]),y[3]]),h:hold};
-  };
   const ud={opdateret:nu.toISOString(),fra:Object.keys(T.kort||{}).sort()[0]||null,maps:{},modes:{}};
   for(const[id,x]of Object.entries(kort))if(x.k>=REGLER.mapKampe)ud.maps[id]={n:x.n,m:x.m,...regn(x,REGLER.mapMin,REGLER.duoMin,60)};
   for(const[m,x]of Object.entries(modes))if(x.k>=REGLER.mapKampe)ud.modes[m]=regn({...x,m},REGLER.mapMin*2,REGLER.duoMin*2,100);
   return ud;
+}
+// Fra optalte kampe til lister. x: {m,k,r,b:{id:[kampe,vundet]},p:{'id-id':[kampe,vundet]}}
+function regn(x,min,duoMin,traek,duoTraek=50,fast){
+    const sum=Object.values(x.b).reduce((a,b)=>[a[0]+b[0],a[1]+b[1]],[0,0]),midt=!fast&&/Showdown/.test(x.m)?100*sum[1]/sum[0]:50,w={};
+    for(const[i,[g,v]]of Object.entries(x.b))w[i]=(100*v+midt*traek)/(g+traek);
+    const l=Object.entries(x.b).filter(([,b])=>b[0]>=min).map(([i,[g]])=>[+i,rund(w[i]),g]).sort((a,b)=>b[1]-a[1]||b[2]-a[2]);
+    // to brawlers sammen måles mod det, man ville vente af dem hver for sig, så få kampe ikke giver vilde tal
+    const D=Object.entries(x.p).filter(([,b])=>b[0]>=duoMin).map(([n,[g,v]])=>{const[a,b]=n.split('-').map(Number),vent=w[a]+w[b]-midt;return[a,b,(100*v+vent*duoTraek)/(g+duoTraek),g]}).sort((a,b)=>b[2]-a[2]);
+    // et helt hold: tre, hvor alle tre par har spillet sammen, og parrene i snit vinder mest
+    const par=new Map(D.map(([a,b,z])=>[a+'-'+b,z])),h=[],T=D.slice(0,400),nabo={};
+    for(const[a,b]of T){(nabo[a]??=new Set).add(b);(nabo[b]??=new Set).add(a)}
+    if(!/^(solo|duo)Showdown$/.test(x.m))for(const[a,b,z]of T)for(const c of nabo[a])if(c>b&&nabo[b].has(c))h.push([a,b,c,(z+par.get(a+'-'+c)+par.get(b+'-'+c))/3]);
+    const brugt={},hold=h.sort((a,b)=>b[3]-a[3]).filter(y=>y.slice(0,3).every(i=>(brugt[i]||0)<2)&&(y.slice(0,3).forEach(i=>brugt[i]=(brugt[i]||0)+1),true)).filter(y=>y[3]>midt+1).slice(0,6).map(y=>[y[0],y[1],y[2],rund(y[3])]);
+    return{k:x.k,r:x.r,s:rund(midt),l,d:D.filter(y=>y[2]>midt+1).slice(0,12).map(y=>[y[0],y[1],rund(y[2]),y[3]]),h:hold};
+}
+
+/* ---------- Brawl Time Ninja: mange flere kampe pr. map ---------- */
+// Laver deres rækker om til optalte kampe pr. map. Deres spillere vinder oftere end halvdelen, så hvert map bliver rettet ind, så midten er 50.
+export function lavNinja(svar,kendte={}){
+  const K={};
+  for(const{type,brawlers,allies,u}of svar){
+    const M={};
+    for(const x of brawlers)if(x.map&&x.brawler_id&&x.win_rate!=null&&x.picks)((M[x.mode+'|'+x.map]??={id:0,L:[],P:{}}).L.push(x),x.map_id&&(M[x.mode+'|'+x.map].id=x.map_id));
+    for(const x of allies){
+      const y=M[x.mode+'|'+x.map];if(!y||!x.brawler_id||!x.ally_id||x.win_rate==null||x.brawler_id===x.ally_id)continue;
+      const n=[x.brawler_id,x.ally_id].map(i=>i-16000000).sort((a,b)=>a-b).join('-');(y.P[n]??=[]).push([x.picks,x.win_rate]);
+    }
+    for(const[n,y]of Object.entries(M)){
+      const[m,navn]=n.split('|'),id=y.id||kendte[n];if(!id)continue;
+      const g=y.L.reduce((a,x)=>a+x.picks,0),f=y.L.reduce((a,x)=>a+x.picks*x.win_rate,0)/g-.5,hold=/^solo/.test(m)?1:/^duo/.test(m)?2:/5V5$/i.test(m)?5:3;
+      const x=K[id]??={n:navn,m,u,k:0,r:0,b:{},p:{}},k=Math.round(g/hold);x.k+=k;if(type==='r')x.r+=k;
+      for(const z of y.L){const q=x.b[z.brawler_id-16000000]??=[0,0];q[0]+=z.picks;q[1]+=z.picks*(z.win_rate-f)}
+      // det samme par kan stå begge veje rundt: brug snittet, men tæl kampene én gang
+      for(const[p,L]of Object.entries(y.P)){const a=Math.max(...L.map(z=>z[0])),s=L.reduce((c,z)=>c+z[0],0),w=L.reduce((c,z)=>c+z[0]*z[1],0)/s,q=x.p[p]??=[0,0];q[0]+=a;q[1]+=a*(w-f)}
+    }
+  }
+  const maps={},modes={},sum={};
+  for(const[id,x]of Object.entries(K)){
+    if(x.k>=300)maps[id]={n:x.n,m:x.m,a:1,u:x.u,...regn(x,60,30,150,100,true)};
+    const S=sum[x.m]??={m:x.m,u:x.u,k:0,r:0,b:{},p:{}};S.k+=x.k;S.r+=x.r;
+    for(const f of['b','p'])for(const[n,[g,v]]of Object.entries(x[f])){const q=S[f][n]??=[0,0];q[0]+=g;q[1]+=v}
+  }
+  for(const[m,x]of Object.entries(sum))if(x.k>=1000)modes[m]={a:1,u:x.u,...regn(x,200,100,300,150,true)};
+  return{maps,modes};
+}
+async function ninja(M,log){
+  const noegle=(process.env.NINJA_API_KEY||'').trim();if(!noegle)return;
+  const spoerg=async(sti,q)=>{
+    for(let i=1;;i++){
+      await sov(250);
+      const r=await fetch(`https://api.brawltime.ninja/v1/stats/${sti}?${new URLSearchParams(q)}`,{headers:{Authorization:'Bearer '+noegle,Accept:'application/json','User-Agent':'klubside/1.0'},signal:AbortSignal.timeout(60000)}).catch(e=>({status:e.name}));
+      if(r.ok)return r.json();
+      const f=await r.json?.().catch(()=>null);
+      if(i<3&&(r.status===503||r.status==='TimeoutError'||f?.code==='too_many_requests')){await sov(5000*i);continue}
+      throw Object.assign(Error(`${sti} ${q.map(x=>x[1]).slice(-2).join(' ')}: ${f?.detail||r.status}`),{stop:[401,429].includes(r.status)});
+    }
+  };
+  const rot=(await laes(path.join(LIVE,'rotation.json')))?.baner||[],kendte=Object.fromEntries([...Object.entries(M.maps).map(([id,x])=>[x.m+'|'+x.n,+id]),...rot.map(x=>[x.mode+'|'+x.kort,x.id])]);
+  const fra=new Date(Date.now()-14*864e5).toISOString().slice(0,10),svar=[];let link=null,fejl=[];
+  ud:for(const m of new Set([...MODES,'soloShowdown','duoShowdown','trioShowdown',...rot.map(x=>x.mode)]))for(const[type,filter]of[['r',['rank_min','13']],['t',['trophies_min','700']]]){
+    if(type==='r'&&!MODES.includes(m))continue;
+    const q=(g,min)=>[...g.map(x=>['group_by',x]),['metric','picks'],['metric','win_rate'],['since',fra],['picks_min',min],['mode',m],filter];
+    try{
+      const b=await spoerg('brawlers',q(['map','brawler'],'5'));link??=b.attribution;
+      const a=m==='soloShowdown'?{data:[]}:await spoerg('allies',q(['map','brawler','ally'],'10'));
+      const mm=L=>L.map(x=>({...x,mode:x.mode||m}));svar.push({type,u:b.attribution?.url,brawlers:mm(b.data),allies:mm(a.data)});
+      if(b.truncated||a.truncated)fejl.push(`${m}: ikke alle rækker kom med`);
+    }catch(e){fejl.push(e.message);if(e.stop)break ud}
+  }
+  const N=lavNinja(svar,kendte);let brugt=0;
+  for(const f of['maps','modes'])for(const[n,x]of Object.entries(N[f]))if(x.k>=(M[f][n]?.k||0)&&x.l.length>=5){M[f][n]=x;if(f==='maps')brugt++}
+  if(link)M.link=link;if(brugt)M.ninjaFra=fra;
+  log.push(`Brawl Time Ninja: ${brugt} maps${fejl.length?`. Problemer: ${fejl.slice(0,5).join('; ')}`:''}`);
 }
 async function kampe(log){
   let T=await laes(TILSTAND);if(T?.v!==1)T=tomTilstand();
@@ -218,7 +278,11 @@ async function kampe(log){
   ryd(T,nu);await skriv(TILSTAND,T);
   log.push(`${set} spillere tjekket, ${nye} nye Ranked-kampe${fejl?`, ${fejl} fejl`:''}`);
   log.push('Set af hvert rank: '+(Object.entries(RANKS).map(([k,v])=>`${k}: ${v}`).join(', ')||'ingen'));
-  return[lavMeta(T),lavMaps(T)];
+  const M=lavMaps(T),gM=await laes(path.join(LIVE,'maps.json'));
+  // Ninja har en grænse pr. dag, så de bliver spurgt højst hver femte time
+  const nyTid=!gM?.opdateret||process.env.GITHUB_EVENT_NAME==='push'||Date.now()-Date.parse(gM.opdateret)>5*36e5;
+  if(nyTid)await ninja(M,log).catch(e=>log.push('Brawl Time Ninja svarede ikke: '+e.message));
+  return[lavMeta(T),nyTid?M:null];
 }
 
 /* ---------- kør ---------- */
@@ -231,9 +295,9 @@ async function main(){
     await proev('Klubben',async()=>{const f=path.join(LIVE,'klub.json'),g=await laes(f),k=await api('/clubs/'+kode(KLUB)),r=await api(`/rankings/${LAND}/clubs?limit=200`).catch(()=>null);await skriv(f,lavKlub(k,r,g,new Date(),await laes(path.join(HER,'../data/klub.json'))))});
     await proev('Banerne',async()=>{const r=lavRotation(await api('/events/rotation'));if(!r.baner.length)throw Error('ingen baner i svaret');await skriv(path.join(LIVE,'rotation.json'),r)});
     await proev('Kampene',async()=>{
-      const f=path.join(LIVE,'meta.json'),g=await laes(f),[m,M]=await kampe(log),fM=path.join(LIVE,'maps.json'),gM=await laes(fM);
-      const nK=Object.values(M.maps);log.push(`Maps med tal: ${nK.length}, og ${nK.filter(x=>x.d.length).length} af dem har combos`);
-      if(nK.length&&(!gM?.opdateret||Date.now()-Date.parse(gM.opdateret)>5.5*36e5))await skriv(fM,M);
+      const f=path.join(LIVE,'meta.json'),g=await laes(f),[m,M]=await kampe(log);
+      const nK=Object.values(M?.maps||{});if(nK.length)log.push(`Maps med tal: ${nK.length}, og ${nK.filter(x=>x.d.length).length} af dem har combos`);
+      if(nK.length)await skriv(path.join(LIVE,'maps.json'),M);
       log.push('Kampe pr. gamemode: '+Object.entries(m.pr).map(([k,v])=>`${k} ${v}`).join(', ')+(m.klar?'. Siden bruger nu vores egne tal.':`. Der skal ${REGLER.klarVed} til i hver.`));
       // højst to gange i døgnet, medmindre tallene lige er blevet klar
       if(!g?.opdateret||g.klar!==m.klar||Date.now()-Date.parse(g.opdateret)>11*36e5)await skriv(f,m);
