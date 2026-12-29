@@ -428,22 +428,31 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 .vindere b{margin-left:auto;font-weight:500;color:var(--op)}
 
 /* --- Ugens abe: væddeløbet ------------------------------------------- */
-.loeb li{--f:#4f97a1;display:grid;grid-template-columns:38px minmax(0,220px) minmax(0,1fr) 92px;gap:0 16px;align-items:center;min-height:56px;border-top:1px solid var(--loev2)}
+.loeb li{--f:#4f97a1;display:grid;grid-template-columns:38px minmax(0,1fr) 92px;gap:0 16px;align-items:center;min-height:78px;border-top:1px solid var(--loev2)}
 .loeb .p1{--f:#ffc93c}.loeb .p2{--f:#dcebf5}.loeb .p3{--f:#ff9a52}.loeb .p4{--f:#2fe0ff}.loeb .p5{--f:#ff7bdc}
 .loeb .nr{justify-self:end;color:var(--svag);font-variant-numeric:tabular-nums}
 .loeb [class^=p] .nr{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--f);color:#0a1416;font:400 20px/1 var(--neon);box-shadow:0 0 16px color-mix(in srgb,var(--f) 55%,transparent)}
-.loeb a{color:#fff;text-decoration:none;font-weight:500;overflow-wrap:anywhere}
+.loeb a{color:#fff;text-decoration:none;font-weight:500}
 .loeb a:hover{text-decoration:underline;text-underline-offset:4px}
 .loeb small{display:block;color:var(--svag);font-size:13px;line-height:1.3;font-variant-numeric:tabular-nums}
 .loeb .tal{text-align:right;font-weight:500;font-variant-numeric:tabular-nums}
 .loeb [class^=p] .tal{font:400 23px/1 var(--neon);color:color-mix(in oklab,var(--f) 75%,#fff)}
-.lob{--b:58px;position:relative;align-self:stretch;container-type:inline-size;overflow-x:clip;
+.lob{--b:64px;--vej:calc(100cqw - var(--b) - 16px);position:relative;align-self:stretch;container-type:inline-size;overflow-x:clip;
   background:repeating-conic-gradient(#ecf8f3 0 25%,#0a1416 0 50%) right/12px 12px repeat-y}
-.lob::before{content:"";position:absolute;left:0;right:12px;bottom:9px;border-bottom:2px dashed var(--ror)}
-.lob i{position:absolute;left:0;bottom:7px;width:var(--b);color:var(--f);transform:translateX(calc(var(--x)*(100cqw - var(--b) - 16px)));animation:loeb 1.5s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:calc(var(--n)*25ms)}
-.lob i::before{content:"";position:absolute;right:75%;bottom:2px;height:4px;width:calc(var(--x)*(100cqw - var(--b) - 16px));border-radius:4px;background:linear-gradient(90deg,transparent,var(--f));opacity:.75}
-.lob svg{position:relative;overflow:visible;width:100%;height:auto}
-.loeb [class^=p] .lob svg{filter:drop-shadow(0 0 7px color-mix(in srgb,var(--f) 70%,transparent))}
+.lob::before{content:"";position:absolute;left:0;right:12px;bottom:7px;border-bottom:2px dashed var(--ror)}
+.abe-l{position:absolute;left:0;bottom:5px;width:var(--b);color:var(--f);transform:translateX(calc(var(--x)*var(--vej)));animation:loeb 1.5s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:calc(var(--n)*25ms)}
+.abe-l::before{content:"";position:absolute;right:80%;bottom:2px;height:4px;width:calc(var(--x)*var(--vej));border-radius:4px;background:linear-gradient(90deg,transparent,var(--f));opacity:.75}
+.abe-l>svg{position:relative;display:block;overflow:visible;width:100%;height:auto}
+.abe-l>img{position:absolute;left:19%;top:22%;width:62.5%;height:auto;aspect-ratio:1;border-radius:10px;border:2px solid var(--f);background:var(--loev)}
+.pic .krop{display:none}
+.loeb [class^=p] .abe-l>img{box-shadow:0 0 13px color-mix(in srgb,var(--f) 65%,transparent)}
+.abe-l:not(.pic) .krone{transform:translate(15px,14px)}
+.navn{position:absolute;left:calc(100% + 6px);bottom:9px;width:max-content;max-width:calc((1 - var(--x))*var(--vej) - 8px);line-height:1.25}
+.navn.bag{left:auto;right:calc(100% + 6px);max-width:calc(var(--x)*var(--vej) - 8px);text-align:right}
+.navn>span{display:flex;align-items:center}
+.navn.bag>span{justify-content:flex-end}
+.navn a{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.navn .medalje{flex:none}
 .ben{transform-box:fill-box;transform-origin:50% 0;animation:ben .24s ease-in-out 6 alternate}
 .ben.b{animation-direction:alternate-reverse}
 @keyframes loeb{from{transform:none}}
@@ -540,9 +549,13 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
   .medlemmer li{grid-template-columns:26px minmax(0,1fr) 78px;gap:0 12px;padding:7px 0}
   .medlemmer .tal{grid-row:1;grid-column:3}
   .medlemmer .spor{grid-column:2/-1;height:8px;margin-top:5px}
-  .loeb li{grid-template-columns:34px minmax(0,1fr) auto;gap:0 12px;padding:9px 0 4px}
-  .loeb .tal{grid-row:1;grid-column:3}
-  .lob{--b:46px;grid-column:1/-1;height:42px;margin-top:2px}
+  .loeb li{grid-template-columns:30px minmax(0,1fr) auto;gap:0 9px;min-height:70px}
+  .loeb [class^=p] .nr{width:29px;height:29px;font-size:17px}
+  .loeb [class^=p] .tal{font-size:19px}
+  .loeb .tal{min-width:50px;font-size:15px}
+  .lob{--b:54px}
+  .navn a{font-size:14.5px}
+  .loeb small{font-size:12px}
   .tabel{font-size:13.5px}.tabel th{font-size:13px}.tabel th,.tabel td{padding-right:6px}.tabel td{white-space:nowrap}.tabel td[colspan]{white-space:normal}.tabel tr.her td:first-child{padding-left:9px}
 }
 @media (prefers-reduced-motion:reduce){
