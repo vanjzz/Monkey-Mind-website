@@ -24,6 +24,7 @@ Ren HTML, CSS og JavaScript uden byggetrin. GitHub Pages viser filerne, som de e
 - **Baner:** de baner, der er åbne nu.
 - **Meta:** win rates, vi selv regner ud fra Ranked-kampe, hvor alle er Legendary eller højere. Siden skifter først til dem, når der er 1.500 kampe i hver gamemode. Indtil da bruger den tallene i `data/meta.json`.
 
+- **Maps og combos:** de bedste brawlers og makkerpar på hvert map, både fra Ranked og trofækampe de sidste 21 dage. Et map kommer med efter 40 kampe. Med nøglen `NINJA_API_KEY` (gratis på https://brawltime.ninja/developers, ligger som hemmelighed ligesom den anden) kommer de fleste maps fra Brawl Time Ninja, som har mange flere kampe. Deres link skal stå, hvor tallene bliver vist. API'et fortæller ikke, hvilke maps der kommer som de næste.
 - **Balance changes og nyheder:** `vaerktoej/hent_nyt.py` læser Supercells blog og oversætter ændringerne til dansk. Det kræver ingen nøgle. Linjer, den ikke kender, bliver stående på engelsk.
 - **Skade, liv og healing:** `vaerktoej/hent_skade.py` læser tallene fra Brawl Stars Wiki (Fandom, CC BY-SA) og gemmer dem for Power 1. Siden ganger selv op til den valgte power. Springer et tal for meget, bliver det gamle stående.
 
