@@ -37,7 +37,7 @@ let D={}, navn={}, slug={};
 const hentJson=n=>fetch(`data/${n}.json`).then(r=>{if(!r.ok)throw Error(n+' '+r.status);return r.json()});
 const live=n=>fetch(`data/live/${n}.json`,{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null);
 async function data(){
-  const[brawlers,meta,pro,nyt,klub,lKlub,lRot,lMeta]=await Promise.all([...['brawlers','meta','pro','nyt','klub'].map(hentJson),...['klub','rotation','meta'].map(live)]);
+  const[brawlers,meta,pro,nyt,klub,lKlub,lRot,lMeta,lNyt]=await Promise.all([...['brawlers','meta','pro','nyt','klub'].map(hentJson),...['klub','rotation','meta','nyt'].map(live)]);
   D={brawlers,meta,pro,nyt,klub,rot:lRot?.baner||[]};
   for(const b of brawlers){navn[b.name]=b;slug[b.slug]=b}
   // Friske tal fra Brawl Stars vinder over dem, siden blev født med
@@ -55,6 +55,13 @@ async function data(){
   for(const m of MODES)meta.modes[m.id].forEach((x,i)=>{const b=navn[x.n];(b.m??={})[m.id]={...x,plads:i+1}});
   for(const b of brawlers){const v=MODES.filter(m=>m.id!=='showdown'&&b.m?.[m.id]).map(m=>b.m[m.id].w);b.snit=v.length>=3?v.reduce((a,c)=>a+c,0)/v.length:null}
   D.sdSnit=meta.modes.showdown.reduce((a,x)=>a+x.w,0)/meta.modes.showdown.length;
+  // Nyheder og balance changes, som robotten selv har fundet hos Supercell
+  if(lNyt?.nyheder){
+    const nyeste=nyt.balance[0].dato;
+    nyt.balance=[...(lNyt.balance||[]).filter(p=>p.dato>nyeste).map(p=>({...p,liste:p.liste.filter(x=>navn[x.b])})).filter(p=>p.liste.length),...nyt.balance];
+    nyt.nyheder=[...nyt.nyheder,...lNyt.nyheder.filter(x=>x.dato>=nyt.nyheder.at(-1).dato).slice(0,8)].sort((a,b)=>b.dato.localeCompare(a.dato));
+    if(lNyt.opdateret>nyt.opdateret)nyt.opdateret=lNyt.opdateret;
+  }
   D.aendr=nyt.balance.flatMap(p=>p.liste.map(x=>({...x,dato:p.dato})));
 }
 const mode=id=>MODES.find(m=>m.id===id);
@@ -242,7 +249,7 @@ function brawler(s){
   <section class="blok"><header><h2>Så god er ${n} i hver gamemode</h2><p>Stregen i midten er 50 % sejre. Til højre for den vinder ${n} mere end halvdelen. I Showdown er midten gennemsnittet, ${tal(D.sdSnit)} % i top 4.</p></header><ul class="maaler">${maaler}</ul><p class="kilde">${datoLinje()} ${D.meta.egne?kildeRanked():'Ranked fra Brawl Lab, Solo Showdown fra BrawlMetrics.'}</p></section>
   <section class="blok"><header><h2>Til World Finals 2026</h2></header>${P?`<div class="traek tal3"><div><strong>${P.p}</strong><span>${P.p===1?'gang valgt':'gange valgt'}</span></div><div><strong>${P.b}</strong><span>${P.b===1?'gang bannet':'gange bannet'}</span></div><div><strong>${P.p?`${P.w} af ${P.p}`:'Ingen'}</strong><span>${P.p?'sæt vundet med '+n:'hold endte med at spille '+n}</span></div></div>`:`<p class="under">Ingen hold valgte eller bannede ${n} i de ${D.pro.total} sæt.</p>`}</section>
   <section class="blok"><header><h2>Gadgets og star powers</h2></header><div id="evner"><p class="under">Henter evner …</p></div></section>
-  <section class="blok"><header><h2>Seneste ændringer</h2></header>${Z.length?`<div class="zliste">${Z.map(x=>`<article><h3>${dato(x.dato)} ${maerke(x.t)}</h3><ul>${x.l.map(vaerdi).join('')}</ul></article>`).join('')}</div>`:`<p class="under">${n} blev ikke ændret i de to balance changes i november 2026, og der er ikke kommet nye siden.</p>`}</section>
+  <section class="blok"><header><h2>Seneste ændringer</h2></header>${Z.length?`<div class="zliste">${Z.map(x=>`<article><h3>${dato(x.dato)} ${maerke(x.t)}</h3><ul>${x.l.map(vaerdi).join('')}</ul></article>`).join('')}</div>`:`<p class="under">${n} er ikke blevet ændret i en balance change siden ${dato(D.nyt.balance.at(-1).dato)}.</p>`}</section>
   <nav class="videre" aria-label="Flere brawlers"><a href="${til(foer)}">${foto(foer)}<span>Forrige<b>${esc(foer.name)}</b></span></a><a href="${til(naest)}"><span>Næste<b>${esc(naest.name)}</b></span>${foto(naest)}</a></nav>`,
   async efter(){
     // er billedet bredere end pladsen, bliver kanten tonet ud i stedet for skåret af
@@ -322,10 +329,10 @@ function nyt(f){
   if(fane==='balance'){
     const alle=D.aendr,tael=t=>alle.filter(x=>x.t===t).length;
     panel=`<div class="chips" role="group" aria-label="Vis"><button type="button" data-bf="" aria-pressed="${!bf}">Alle (${alle.length})</button>${['buff','nerf','mix'].map(t=>`<button type="button" data-bf="${t}" aria-pressed="${bf===t}">${{buff:'Buffs',nerf:'Nerfs',mix:'Begge dele'}[t]} (${tael(t)})</button>`).join('')}</div>
-    ${D.nyt.balance.map(p=>{const L=p.liste.filter(x=>!bf||x.t===bf);return L.length?`<section class="patch"><header><h2>${esc(p.titel)}</h2><p><time datetime="${p.dato}">${dato(p.dato)}</time>. ${esc(p.tekst)}</p></header><ul class="pliste">${L.map(x=>{const b=navn[x.b];return `<li>${foto(b)}<div><h3>${link(x.b)} ${maerke(x.t)}</h3><ul>${x.l.map(vaerdi).join('')}</ul></div></li>`}).join('')}</ul></section>`:''}).join('')}
-    <p class="kilde">Kilde: Supercells egne <a class="link" href="${D.nyt.balance[0].kilde}" rel="noopener">release notes for november 2026</a>. "Begge dele" er brawlers, der både blev bedre og dårligere.</p>`;
+    ${D.nyt.balance.map(p=>{const L=p.liste.filter(x=>!bf||x.t===bf);return L.length?`<section class="patch"><header><h2>${esc(p.titel)}</h2><p><time datetime="${p.dato}">${dato(p.dato)}</time>. ${esc(p.tekst)}${p.auto?` Oversat af vores robot, så noget kan stå på engelsk. <a class="link" href="${esc(p.kilde)}" rel="noopener">Se Supercells egen tekst</a>`:''}</p></header><ul class="pliste">${L.map(x=>{const b=navn[x.b];return `<li>${foto(b)}<div><h3>${link(x.b)} ${maerke(x.t)}</h3><ul>${x.l.map(vaerdi).join('')}</ul></div></li>`}).join('')}</ul></section>`:''}).join('')}
+    <p class="kilde">Kilde: Supercells egne <a class="link" href="${esc(D.nyt.balance[0].kilde)}" rel="noopener">release notes</a>. "Begge dele" er brawlers, der både blev bedre og dårligere.</p>`;
   }else if(fane==='nyheder'){
-    panel=`<ol class="nyheder">${D.nyt.nyheder.map(x=>`<li><time datetime="${x.dato}">${dato(x.dato)}</time><div><h3>${esc(x.titel)}</h3><p>${esc(x.tekst)}</p></div></li>`).join('')}</ol>`;
+    panel=`<ol class="nyheder">${D.nyt.nyheder.map(x=>`<li><time datetime="${x.dato}">${dato(x.dato)}</time><div>${x.kilde?`<h3><a href="${esc(x.kilde)}" rel="noopener" lang="en">${esc(x.titel)}</a></h3><p>${x.type==='esport'?'Om esport. ':''}Læs den hos Supercell, på engelsk.</p>`:`<h3>${esc(x.titel)}</h3><p>${esc(x.tekst)}</p>`}</div></li>`).join('')}</ol>`;
   }else{
     const p=kalenderPunkter();
     panel=p.length?`<ol class="nyheder">${p.map(k=>`<li><time datetime="${k.d}">${k.naar}</time><div><h3>${esc(k.titel)}</h3><p>${k.fra===k.til?dato(k.fra):`${dato(k.fra,false)} til ${k.sikker?'':'cirka '}${dato(k.til)}`}. ${esc(k.tekst)}</p></div></li>`).join('')}</ol><p class="kilde">Datoer med "cirka" er ikke meldt ud af Supercell, men set i spillet eller i andre kalendere.</p>`:`<p class="tom">Der er ingen datoer i kalenderen lige nu.</p>`;
