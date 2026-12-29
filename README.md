@@ -20,7 +20,7 @@ Ren HTML, CSS og JavaScript uden byggetrin. GitHub Pages viser filerne, som de e
 
 `.github/workflows/tal.yml` kører `vaerktoej/opdater.mjs` hver tredje time. Scriptet spørger Brawl Stars' officielle API og lægger svarene i `data/live/`:
 
-- **Klubben:** medlemmer, trofæer, placering i Danmark, og hvem der har pushet mest de sidste 7 dage.
+- **Klubben:** medlemmer, trofæer, placering i Danmark og løbet om Ugens abe (mandag til søndag, dansk tid).
 - **Baner:** de baner, der er åbne nu.
 - **Meta:** win rates, vi selv regner ud fra Ranked-kampe, hvor alle er Legendary eller højere. Siden skifter først til dem, når der er 1.500 kampe i hver gamemode. Indtil da bruger den tallene i `data/meta.json`.
 
