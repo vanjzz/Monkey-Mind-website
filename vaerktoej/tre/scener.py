@@ -244,5 +244,6 @@ def dag():
     st=Mat('sten',Roughness=.85);st.set('Base Color',st.mix(st.noise(1.6,9),(.16,.14,.12),(.42,.38,.33)));st.bump(st.noise(4,10),.9,.12);S=[sten(f's{i}',st,i) for i in range(3)];spred(S,T,24,lambda r:(r.choice([-1,1])*r.uniform(6.5,15),r.uniform(-3,8)),(.2,.9),None,.25);gr=straa('gr',b1,.9,30,1,.35);spred([gr],T,120,lambda r:(r.choice([-1,1])*r.uniform(7.5,16),r.uniform(-5,3)),(.6,1.3))
     verden((-.02,(.62,.82,.92)),(.05,(.50,.77,.95)),(.3,(.13,.42,.86)),(1,(.03,.17,.55)),styrke=.95,skyer=((1,1,1),.53,2.1));sol(52,-150,4.6,(1,.94,.82),.6);taage((.62,.80,.92),120,1500,.75);kam((0,-7.6,2.0),(0,40,3.6),27,eks=.25,look='AgX - Punchy')
 exec(open('scener2.py').read())
+exec(open('scener3.py').read())
 if __name__=='__main__':
     globals()[sys.argv[1]]();rend(sys.argv[2],int(sys.argv[3]) if len(sys.argv)>3 else 640,int(sys.argv[4]) if len(sys.argv)>4 else 20)

@@ -4,6 +4,8 @@
 const rod=document.documentElement,T2=Math.PI*2;
 const ny=()=>!rod.classList.contains('klassisk')&&!rod.classList.contains('tegnet');
 const tema=()=>rod.classList.contains('klassisk')?'klassisk':rod.dataset.tema||'jungle';
+// i ens eget tema vælger man selv snor og baggrund
+const snorNavn=()=>rod.dataset.snor||tema(),livNavn=()=>rod.dataset.verden||tema();
 const stille=()=>rod.classList.contains('rolig')||matchMedia('(prefers-reduced-motion:reduce)').matches;
 const neon=()=>!rod.classList.contains('uneon');
 // tilfældige tal, der er ens hver gang, så lianen ikke skifter form
@@ -129,7 +131,7 @@ const hentReb=n=>reb[n]??=(()=>{const i=new Image();i.onload=()=>{
   if(stille()&&kantC)billede(4200)};i.src=`img/snor/${n}.webp`;return i})();
 const LYSER=['lava','neonby','jul','halloween','rummet'];
 function snor(x,W,B,t){
-  const T=tema(),i=hentReb(T),g=neon()&&LYSER.includes(T)?hentReb(T+'-gloed'):null;if(!i.complete||!i.naturalWidth)return;
+  const T=snorNavn(),i=hentReb(T),g=neon()&&LYSER.includes(T)?hentReb(T+'-gloed'):null;if(!i.complete||!i.naturalWidth)return;
   const k=W<761?.29:.34,D=6,q=D/k,y=a=>B+bue(a)+Math.sin(t*.8+a/170)*.7;
   x.save();
   for(const b of g?.complete&&g.naturalWidth?[g,i]:[i])for(let a=0;a<W;a+=D){
@@ -154,7 +156,7 @@ function lavaNy(x,W,B,t){
 /* ---------- hvor linjen er, og hvad den hænger over ---------- */
 const LINJE={klassisk:3,lava:10,jungle:8,neonby:6,dybhav:7,sort:3,dag:5};
 export const linjeHoejde=()=>ny()?13:LINJE[tema()];
-const tegnKant=(...a)=>ny()?(tema()==='lava'?lavaNy:snor)(...a):KANT[tema()](...a);
+const tegnKant=(...a)=>ny()?(snorNavn()==='lava'?lavaNy:snor)(...a):KANT[tema()](...a);
 const abe={X:0,dyk:0},telefon=()=>matchMedia('(max-width:760px)').matches;
 export function saetAbe(X,dyk){abe.X=X;abe.dyk=dyk;if(stille()&&kantC)billede(4200)}
 const straek=W=>a=>{const q=a<abe.X?a/Math.max(1,abe.X):(W-a)/Math.max(1,W-abe.X);const p=Math.max(0,Math.min(1,q));
@@ -243,13 +245,22 @@ const LIV2={
   paaske(x,W,H,t){while(P.length<46)P.push({x:R(),y:R(),z:.5+R(),f:R()*T2});for(const p of P){p.y+=.0011*p.z;p.x+=.0007*p.z+Math.sin(t+p.f)*.0005;if(p.y>1.03||p.x>1.03){p.y=-.03;p.x=R()*1.1-.1}x.save();x.translate(p.x*W,p.y*H);x.rotate(t*.8*p.z+p.f);x.scale(1,.35+.6*Math.abs(Math.sin(t*1.3+p.f)));x.globalAlpha=.85;x.fillStyle=p.f>3?'#ffd3de':'#ffb3c8';x.beginPath();x.ellipse(0,0,5*p.z,3.2*p.z,0,0,T2);x.fill();x.restore()}},
   oerken(x,W,H,t){const b=prik('#ffcf9a',.1);while(P.length<70)P.push({x:R(),y:.45+R()*.55,z:.4+R(),f:R()*T2});for(const p of P){p.x+=.0011*p.z;if(p.x>1.05)p.x=-.05;fnug(x,b,p.x*W,(p.y+Math.sin(t*.7+p.f)*.01)*H,1.5+p.z*2.4,.5)}for(let i=0;i<5;i++)fnug(x,b,((t*(18+i*5)+i*420)%(W+800))-400,H*(.78+(i%3)*.07),260,.10)},
   rummet(...a){LIV.sort(...a)},
+  is_(x,W,H,t){while(P.length<90)P.push({x:R(),y:R(),z:.3+R(),f:R()*T2});const b=prik('#d8f6ff',.2);for(const p of P){p.y+=.0006*p.z;p.x+=Math.sin(t*.3+p.f)*.0003;if(p.y>1.03){p.y=-.03;p.x=R()}const q=Math.max(0,Math.sin(t*1.7+p.f))**6,X=p.x*W,Y=p.y*H;fnug(x,b,X,Y,2+p.z*2,.35);if(q>.05){const s=q*8*p.z;x.globalAlpha=q;x.fillStyle='#fff';x.beginPath();x.moveTo(X,Y-s);x.lineTo(X+s*.16,Y-s*.16);x.lineTo(X+s,Y);x.lineTo(X+s*.16,Y+s*.16);x.lineTo(X,Y+s);x.lineTo(X-s*.16,Y+s*.16);x.lineTo(X-s,Y);x.lineTo(X-s*.16,Y-s*.16);x.fill()}}},
+  tokyo(x,W,H,t){LIV2.paaske(x,W,H,t);const b=prik('#ffb0d0',.1);for(let i=0;i<5;i++)fnug(x,b,((t*(9+i*3)+i*430)%(W+800))-400,H*(.82+(i%3)*.05),280,.07)},
+  tempel(x,W,H,t){while(P.length<80)P.push({x:R(),y:R(),z:.3+R(),f:R()*T2});const b=prik('#ffd77a',.15);for(const p of P){p.y-=.0005*p.z;if(p.y<-.03){p.y=1.03;p.x=R()}fnug(x,b,(p.x+Math.sin(t*.3+p.f)*.02)*W,p.y*H,1.5+p.z*3.5,.25+.6*Math.max(0,Math.sin(t*1.3*p.z+p.f)))}},
+  storm(x,W,H,t){
+    while(P.length<Math.min(210,W/6))P.push({x:R()*1.4,y:R(),v:.03+R()*.03,l:16+R()*26});x.strokeStyle='#cfe0f2';x.lineWidth=1.2;x.globalAlpha=.36;x.beginPath();for(const p of P){p.y+=p.v;p.x-=p.v*.22;if(p.y>1.05){p.y=-.06;p.x=R()*1.4}const X=p.x*W,Y=p.y*H;x.moveTo(X,Y);x.lineTo(X+p.l*.22,Y-p.l)}x.stroke();
+    // et fjernt lyn, der lyser blødt op bag skyerne
+    const q=t%8.5;if(q<.9){const a=Math.sin(q/.9*Math.PI)*.34,X=W*(.15+.7*((t/8.5|0)*.618%1)),g=x.createRadialGradient(X,H*.2,0,X,H*.2,W*.5);g.addColorStop(0,'#dce8ff');g.addColorStop(1,'#9fc0ff00');x.globalAlpha=a;x.fillStyle=g;x.fillRect(0,0,W,H)}
+  },
+  rubin(){},safir(){},banan(...a){LIV2.jungle(...a)},
 };
 
 /* ---------- uret ---------- */
 let kantC,rebC,livC,dryp1=[],dryp2=[],sidst=0,forrige='',nr=0;
 function billede(nu){
   const t=nu/1000,T=tema();
-  const id=T+ny();if(forrige!==id){P=[];dryp1=[];dryp2=[];forrige=id;faldne.length=0}
+  const id=T+ny()+livNavn();if(forrige!==id){P=[];dryp1=[];dryp2=[];forrige=id;faldne.length=0}
   const W=innerWidth,mobil=telefon();
   if(nr%30===0)findFelter();
   if(mobil){ // telefonen har menuen i bunden: aben hænger i dens overkant, og toppen har sin egen kant
@@ -259,7 +270,7 @@ function billede(nu){
   }else{bue=straek(W);spaerret=over;dryp=dryp1;tyk=40;tegnKant(klar(kantC,W,kantC.parentNode.offsetHeight+84),W,linjeHoejde(),t)}
   if(T==='klassisk'){nr++;return}
   // på de lange sider er baggrunden dæmpet, og der tegner vi den kun hver anden gang
-  if(scrollY<innerHeight*1.2||nr%2===0){const w=livC.clientWidth,h=livC.clientHeight,s=Math.max(w/1600,h/900);(ny()?LIV2:LIV)[T](klar(livC,w,h,1.25),w,h,t,[s,(w-1600*s)/2,h-900*s])}
+  if(scrollY<innerHeight*1.2||nr%2===0){const w=livC.clientWidth,h=livC.clientHeight,s=Math.max(w/1600,h/900);(ny()?LIV2[livNavn()]||LIV2.sort:LIV[T]||LIV.klassisk)(klar(livC,w,h,1.25),w,h,t,[s,(w-1600*s)/2,h-900*s])}
   nr++;
 }
 function tik(nu){

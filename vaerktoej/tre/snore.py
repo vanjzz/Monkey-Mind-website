@@ -1,5 +1,6 @@
 # Linjerne øverst: hver er et stykke snor, der kan gentages uden synlig samling. 14 enheder bred, 1400 x 260 punkter.
 from scener import *
+import scener as _s
 L=14.
 def gentag(L0):
     bpy.context.view_layer.update()
@@ -194,4 +195,48 @@ def s_guld():
             sæt(dia,x,-.10,-.47,(0,0,.3),.13)
             for dx in(-L,0,L):
                 if abs(x+dx)<L*.7:roer([(x+dx,-.1,-.16),(x+dx,-.1,-.36)],.014,gu)
+def s_is_():
+    start();m=Mat('is',Base_Color=(.62,.88,1),Roughness=.06,IOR=1.31,Transmission_Weight=.45,Coat_Weight=1.);m.bump(m.noise(4,6),.5,.05);reb(m,.085,.10,13,2);F=[(.15,.7,1),(.55,.3,1),(.2,1,.85)];K=[]
+    for i,f in enumerate(F):
+        M=Mat(f'k{i}',Base_Color=tuple(.4+.6*q for q in f),Roughness=.03,Coat_Weight=1.,Transmission_Weight=.3);M.b.inputs['Emission Color'].default_value=(*f,1);M.b.inputs['Emission Strength'].default_value=.55;v=[]
+        for r,z in((.02,0),(1,-1.0),(.92,-2.4),(.02,-3.4)):v+=[(r*math.cos(2*math.pi*j/6),r*math.sin(2*math.pi*j/6),z) for j in range(6)]
+        K.append(gem_vaek(net('k',v,[(a*6+j,(a+1)*6+j,(a+1)*6+(j+1)%6,a*6+(j+1)%6) for a in range(3) for j in range(6)],M,False)))
+    for i in range(13):
+        x=L*(i+.5)/13-L/2
+        for q in range(3):sæt(K[(i+q)%3],x+(q-1)*.10,-.10,-.08,(0,(q-1)*-.34,R.random()*3),R.uniform(.09,.13)*(1.35 if q==1 else .9))
+def s_tokyo():
+    start();reb(stof_reb((.62,.03,.02)),.085,.085,18);la=Mat('lan',Roughness=.6);z=la.n('SeparateXYZ',{0:la.n('TexCoord').outputs['Object']}).outputs[2];la.set('Base Color',(.6,.02,.01));la.set('Emission Color',la.ramp(la.math('ABSOLUTE',z),(0,(1,.20,.03)),(.9,(.85,.02,.01))));la.b.inputs['Emission Strength'].default_value=.95;la.bump(la.math('SINE',la.math('MULTIPLY',z,26)),.7,.05);k=kugle(la,1,1.12);g=Mat('gu',Base_Color=(1,.62,.15),Metallic=1.,Roughness=.2);sk=Mat('sk',Base_Color=(.02,.015,.015),Roughness=.4);kv=roer([(-.4,0,0),(.4,0,0)],.028,sk);G=Mat('g',Base_Color=(1,.72,.2),Roughness=.6);B=blomst(Mat('b',Base_Color=(1,.60,.72),Roughness=.5,Subsurface_Weight=.2,Subsurface_Scale=.05),G,5,.6)
+    for i in range(9):
+        x=L*(i+.5)/9-L/2;h=.52+.12*(i%2);sæt(k,x,-.05,-h,(0,0,0),.25)
+        for dx in(-L,0,L):
+            if abs(x+dx)<L*.62:roer([(x+dx,-.05,-.05),(x+dx,-.05,-h+.28)],.014,sk);roer([(x+dx,-.05,-h+.25),(x+dx,-.05,-h+.31)],[.13,.13],sk);roer([(x+dx,-.05,-h-.25),(x+dx,-.05,-h-.31)],[.13,.13],sk);[roer([(x+dx+q*.02,-.05,-h-.31),(x+dx+q*.035,-.05,-h-.55)],.008,g) for q in(-2,-1,0,1,2)]
+    for i in range(30):sæt(B,L*(i+R.random()*.6)/30-L/2,-.20,R.uniform(-.13,.13),(math.pi/2+R.gauss(0,.3),R.random()*6,0),R.uniform(.09,.14))
+def stof_reb(f):
+    m=Mat('sr',Roughness=.8);m.set('Base Color',m.mix(m.noise(20,4),tuple(q*.55 for q in f),f));m.bump(m.n('TexWave',{'Vector':m.pos(),'Scale':12.},bands_direction='DIAGONAL').outputs[1],.6,.02);return m
+def s_tempel():
+    start();gu=Mat('gu',Base_Color=(1,.60,.14),Metallic=1.,Roughness=.15);n=30
+    for i in range(int(-n*.75),int(n*.75)):x=i*L/n;roer([(x+.29*math.cos(t),.17*math.sin(t)*(1 if i%2 else .25),.17*math.sin(t)*(.25 if i%2 else 1)) for t in np.linspace(0,2*math.pi,33)],.06,gu,7)
+    J=[Mat(f'j{i}',Base_Color=c,Roughness=.03,Coat_Weight=1.) for i,c in enumerate([(.85,.01,.03),(.01,.16,.9),(.0,.55,.16)])];bpy.ops.mesh.primitive_cylinder_add(radius=.24,depth=.05,vertices=48,rotation=(math.pi/2,0,0));o=bpy.context.object;o.data.materials.append(gu.m);bpy.ops.object.transform_apply(rotation=True);m=saml([o]+[roer([(.20*math.cos(t),-.03,.20*math.sin(t)) for t in np.linspace(0,2*math.pi,33)],.022,gu),roer([(a*.10,-.035,-b*.10) for a,b in KRONE],.018,gu)],'moent')
+    for i in range(10):
+        x=L*(i+.5)/10-L/2
+        if i%2:sæt(m,x,-.12,-.46,(0,0,0),1.)
+        else:sæt(kugle(J[(i//2)%3]),x,-.10,-.40,(0,0,0),.13);[roer([(x+dx+.155*math.cos(t),-.12,-.40+.155*math.sin(t)) for t in np.linspace(0,2*math.pi,33)],.028,gu) for dx in(-L,0,L) if abs(x+dx)<L*.6]
+def s_storm():
+    start();reb(hamp((.30,.29,.27)),.12,.115,17);t=Mat('t',Metallic=.9,Roughness=.35,Base_Color=(.35,.36,.38));k=Mat('k',Base_Color=(.75,.06,.03),Roughness=.35,Coat_Weight=.5);h=Mat('h',Base_Color=(.9,.9,.88),Roughness=.4);gl=lys('gl',(1,.60,.18),1.5)
+    for i in range(8):
+        x=L*(i+.5)/8-L/2
+        for dx in(-L,0,L):
+            if abs(x+dx)>L*.62:continue
+            X=x+dx
+            if i%2:
+                for a0,a1,m in[(q*math.pi/2,(q+1)*math.pi/2,(k,h)[q%2]) for q in range(4)]:roer([(X+.24*math.cos(a),-.16,-.42+.24*math.sin(a)) for a in np.linspace(a0,a1,14)],.075,m,7)
+                roer([(X,-.1,0),(X,-.16,-.15)],.02,t)
+            else:
+                roer([(X,-.1,-.10),(X,-.1,-.24)],.018,t);roer([(X,-.12,-.24),(X,-.12,-.30)],[.09,.15],t);roer([(X,-.12,-.32),(X,-.12,-.58)],[.10,.10],gl,7);[roer([(X+.13*math.cos(a),-.12+.13*math.sin(a),-.30),(X+.13*math.cos(a),-.12+.13*math.sin(a),-.60)],.012,t,2) for a in np.linspace(0,5.5,7)];roer([(X,-.12,-.60),(X,-.12,-.67)],[.16,.16],t);lampe((X,-.6,-.45),3,(1,.6,.2),.1)
+def s_banan():
+    start();b=bark((.13,.085,.045));reb(b,.09,.08,7,2);g=blad('g',(.03,.13,.02),(.10,.27,.04),0,.4,.35);bladsnor([loev(g,1,.34),loev(g,1,.44)],44,.5);y=Mat('y',Roughness=.4,Coat_Weight=.2);y.set('Base Color',y.mix(y.ramp(y.noise(6,6),(.60,(0,0,0)),(.72,(1,1,1))),(.98,.66,.03),(.42,.22,.03)));e=Mat('e',Base_Color=(.12,.08,.03),Roughness=.8)
+    def ban():
+        P=[(.55*math.sin(t)-.1,0,-.75+.62*math.cos(t)-.12) for t in np.linspace(.3,2.35,18)];return saml([roer(P,[.05,.07,.11,.14,.155,.165,.17,.172,.172,.17,.165,.155,.14,.12,.095,.07,.045,.03],y,5),roer([P[0],(.02,0,-.12),(0,0,.0)],[.05,.045,.05],e)],'ban')
+    B=ban()
+    for i in range(9):x=L*(i+.5+R.gauss(0,.1))/9-L/2;[sæt(B,x+(q-1)*.05,-.18-.03*q,.02,(0,(q-1)*.30,q*.9+R.random()),.62) for q in range(3)]
 if __name__=='__main__':globals()['s_'+sys.argv[1]]();slut(sys.argv[2])

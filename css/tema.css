@@ -14,7 +14,15 @@
 [data-tema=oerken]{--v1:url(../img/verden/oerken.webp);--v2:none;--slor:14%}
 [data-tema=rummet]{--v1:url(../img/verden/rummet.webp);--v2:none;--slor:6%}
 [data-tema=sort]{--v1:url(../img/verden/sort.webp);--v2:none;--slor:0%}
-[data-tema=guld]{--v1:none;--v2:none;--slor:0%}
+:is([data-tema=guld],[data-tema=rubin],[data-tema=safir]){--v1:none;--v2:none;--slor:0%}
+[data-tema=guld]{--g1:#f2c65e;--g2:#f7dc9a;--g3:#b8852c}
+[data-tema=rubin]{--g1:#ff4a5c;--g2:#ffa3a0;--g3:#a8172b}
+[data-tema=safir]{--g1:#4aa8ff;--g2:#a8d8ff;--g3:#1a5cc4}
+[data-tema=is_]{--v1:url(../img/verden/is_.webp);--v2:none;--slor:18%}
+[data-tema=tokyo]{--v1:url(../img/verden/tokyo.webp);--v2:none;--slor:8%}
+[data-tema=tempel]{--v1:url(../img/verden/tempel.webp);--v2:none;--slor:12%}
+[data-tema=storm]{--v1:url(../img/verden/storm.webp);--v2:none;--slor:10%}
+[data-tema=banan]{--v1:url(../img/verden/banan.webp);--v2:none;--slor:8%}
 .tegnet[data-tema=jungle]{--v1:url(../img/tema/jungle-1.webp);--v2:url(../img/tema/jungle-2.webp);--slor:10%}
 .tegnet[data-tema=lava]{--v1:url(../img/tema/lava-1.webp);--v2:url(../img/tema/lava-2.webp);--slor:3%}
 .tegnet[data-tema=neonby]{--v1:url(../img/tema/neonby-1.webp);--v2:url(../img/tema/neonby-2.webp);--slor:14%}
@@ -258,12 +266,12 @@ html:has(#aabning[open]:not(.ud)) :is(.top,main,.bund){visibility:hidden}
 @media (max-width:760px){.klassisk .top{background:none!important}.klassisk .lian{background:linear-gradient(color-mix(in srgb,var(--nat2) 92%,transparent),var(--nat2))!important}}
 
 /* --- version 14: de realistiske verdener ------------------------------------------------------- */
-:root{--hx:.6554;--hy:.044} /* der, hvor hånden er på billedet af aben */
+:root{--hx:.65;--hy:.0977} /* der, hvor hånden er på billedet af aben */
 html:not(.klassisk):not(.tegnet) .jungle .l1{transform:translateY(calc(var(--rul)*-22px)) scale(calc(1.02 + var(--rul)*.05));transform-origin:50% 70%}
 .abetegn{display:block;width:100%;height:100%}.abe>img{display:none}
 html:not(.klassisk):not(.tegnet) .abetegn{display:none}
 html:not(.klassisk):not(.tegnet) .abe>img{display:block;width:100%;height:100%}
-html:not(.klassisk):not(.tegnet) .abe{z-index:0;width:36px;height:57.6px;margin-left:calc(36px*var(--hx)*-1);margin-top:calc(57.6px*var(--hy)*-1);transform-origin:calc(var(--hx)*100%) calc(var(--hy)*100%);filter:drop-shadow(0 3px 5px #0008)}
+html:not(.klassisk):not(.tegnet) .abe{z-index:0;width:37.6px;height:61.7px;margin-left:calc(37.6px*var(--hx)*-1);margin-top:calc(61.7px*var(--hy)*-1);transform-origin:calc(var(--hx)*100%) calc(var(--hy)*100%);filter:drop-shadow(0 3px 5px #0008)}
 html:not(.klassisk):not(.tegnet) .top{height:118px}
 html:not(.klassisk):not(.tegnet) .lian a{padding-bottom:17px}
 html:not(.klassisk):not(.tegnet) .hjemlink,html:not(.klassisk):not(.tegnet) .valgknap{padding-top:26px}
@@ -312,7 +320,7 @@ section.statgitter{margin-top:22px}
   html:not(.klassisk):not(.tegnet) .hjemlink,html:not(.klassisk):not(.tegnet) .valgknap{padding-top:0}
   html:not(.klassisk):not(.tegnet) .lian{height:calc(92px + var(--bund))}
   html:not(.klassisk):not(.tegnet) .lian a{padding-bottom:13px}
-  html:not(.klassisk):not(.tegnet) .abe{width:31px;height:49.6px;margin-left:calc(31px*var(--hx)*-1);margin-top:calc(49.6px*var(--hy)*-1)}
+  html:not(.klassisk):not(.tegnet) .abe{width:32.4px;height:53.2px;margin-left:calc(32.4px*var(--hx)*-1);margin-top:calc(53.2px*var(--hy)*-1)}
   .kabel{top:-30px;height:120px}
   .bund div{padding-bottom:calc(132px + var(--bund))}
   .lob{--b:80px}.abe-l{height:65px}.loeb li{min-height:76px}.abe-l>img{width:22px;height:22px}
@@ -321,15 +329,15 @@ section.statgitter{margin-top:22px}
 }
 
 /* --- Sort og guld: helt sort baggrund. Det fancy ligger i lyset, kanterne og overskrifterne -------------- */
-[data-tema=guld] .top{background:linear-gradient(#000,#0b0a08)!important}
-html:not(.klassisk)[data-tema=guld] .jungle::after{display:none}
-[data-tema=guld]{--lys:#f2c65e!important}
-html:not(.klassisk)[data-tema=guld]:not(.uneon) body::before{opacity:1;mix-blend-mode:normal;background:radial-gradient(520px 420px at var(--mx,50%) var(--my,24%),#f2c65e24,transparent 72%),radial-gradient(900px 300px at 50% 0,#f2c65e14,transparent 75%)}
-[data-tema=guld]:not(.uneon) :is(h1,h2){color:transparent;background:linear-gradient(100deg,#c9973a 0,#f7dc9a 28%,#fffaf0 42%,#f2c65e 56%,#b8852c 100%) 0 0/220% 100%;-webkit-background-clip:text;background-clip:text;text-shadow:none;animation:guldglans 7s ease-in-out infinite alternate}
+:is([data-tema=guld],[data-tema=rubin],[data-tema=safir]) .top{background:linear-gradient(#000,#0b0a08)!important}
+html:not(.klassisk):is([data-tema=guld],[data-tema=rubin],[data-tema=safir]) .jungle::after{display:none}
+:is([data-tema=guld],[data-tema=rubin],[data-tema=safir]){--lys:var(--g1)!important}
+html:not(.klassisk):is([data-tema=guld],[data-tema=rubin],[data-tema=safir]):not(.uneon) body::before{opacity:1;mix-blend-mode:normal;background:radial-gradient(520px 420px at var(--mx,50%) var(--my,24%),color-mix(in srgb,var(--g1) 14%,transparent),transparent 72%),radial-gradient(900px 300px at 50% 0,color-mix(in srgb,var(--g1) 7%,transparent),transparent 75%)}
+:is([data-tema=guld],[data-tema=rubin],[data-tema=safir]):not(.uneon) :is(h1,h2){color:transparent;background:linear-gradient(100deg,var(--g3) 0,var(--g2) 28%,#fffafa 42%,var(--g1) 56%,var(--g3) 100%) 0 0/220% 100%;-webkit-background-clip:text;background-clip:text;text-shadow:none;animation:guldglans 7s ease-in-out infinite alternate}
 @keyframes guldglans{to{background-position:100% 0}}
-[data-tema=guld] :is(.hylde h3,.skafte){background-clip:border-box;color:#0d1210}
-[data-tema=guld] :is(.traek>div,.statgitter>div,.forslag,.mapnu,.naer a,.loeb li,.kampe li,.nubaner a,.facit,.hvemer button,.klubfelt,.scenekort,.kortbund){border:1px solid #f2c65e3d;border-top-color:#f7dc9a8a;background-color:#0b0b0c;box-shadow:inset 0 1px 0 #fff3,0 18px 40px -26px #f2c65e80}
-[data-tema=guld] :is(.traek>div,.statgitter>div,.naer a,.hvemer button,.facit){background:linear-gradient(165deg,#1b1812,#0a0a0b 55%)}
-[data-tema=guld] :is(.traek>div,.forslag,.naer a,.nubaner a,.hvemer button){transition:border-color .2s,box-shadow .2s,transform .2s}
-[data-tema=guld] :is(.traek>div,.forslag,.naer a,.nubaner a,.hvemer button):hover{border-color:#f7dc9a;box-shadow:inset 0 1px 0 #fff6,0 0 26px #f2c65e40}
-[data-tema=guld].uneon :is(h1,h2){color:#f2c65e}
+:is([data-tema=guld],[data-tema=rubin],[data-tema=safir]) :is(.hylde h3,.skafte){background-clip:border-box;color:#0d1210}
+:is([data-tema=guld],[data-tema=rubin],[data-tema=safir]) :is(.traek>div,.statgitter>div,.forslag,.mapnu,.naer a,.loeb li,.kampe li,.nubaner a,.facit,.hvemer button,.klubfelt,.scenekort,.kortbund){border:1px solid color-mix(in srgb,var(--g1) 23%,transparent);border-top-color:color-mix(in srgb,var(--g2) 54%,transparent);background-color:#0b0b0c;box-shadow:inset 0 1px 0 #fff3,0 18px 40px -26px color-mix(in srgb,var(--g1) 50%,transparent)}
+:is([data-tema=guld],[data-tema=rubin],[data-tema=safir]) :is(.traek>div,.statgitter>div,.naer a,.hvemer button,.facit){background:linear-gradient(165deg,color-mix(in srgb,var(--g1) 9%,#0b0b0c),#0a0a0b 55%)}
+:is([data-tema=guld],[data-tema=rubin],[data-tema=safir]) :is(.traek>div,.forslag,.naer a,.nubaner a,.hvemer button){transition:border-color .2s,box-shadow .2s,transform .2s}
+:is([data-tema=guld],[data-tema=rubin],[data-tema=safir]) :is(.traek>div,.forslag,.naer a,.nubaner a,.hvemer button):hover{border-color:var(--g2);box-shadow:inset 0 1px 0 #fff6,0 0 26px color-mix(in srgb,var(--g1) 25%,transparent)}
+:is([data-tema=guld],[data-tema=rubin],[data-tema=safir]).uneon :is(h1,h2){color:var(--g1)}

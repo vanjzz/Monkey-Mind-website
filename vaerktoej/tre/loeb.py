@@ -14,8 +14,12 @@ def loeb(t):
     return dict(pl=.62,H=hovedM((1.72,-.22,.92+ho*1.3),(.02,.0,math.radians(48))),hs=.80,r0=.52,r1=.55,krop=[sk+V(-.1,0,0),hi+V(.1,0,0)],arme=ar,ben=be,
       hale=buet([hi+V(-.4,0,.15),hi+V(-1.0,0,.45+hv),hi+V(-1.35,0,1.05+hv),hi+V(-1.15,0,1.6+hv*2),hi+V(-.8,0,1.5+hv*2),hi+V(-.95,0,1.25+hv*2)],6),
       ret=[V(.75,0,-.65)]*2+[V(.8,0,-.6)]*2,ned=[V(-.6,0,-.8)]*4)
+TEMA=dict(lava=('ild',None),sne=('yeti',None),jul=('brun','nisse'),halloween=('zombie','heks'),paaske=('kanin','oerer'),oerken=('sand','turban'),rummet=('rum','hjelm'),neonby=('cyber',None),dybhav=('hav','snorkel'),dag=('guld','straa'),sort=('nat',None),guld=('statue',None),is_=('krystal',None),tokyo=('raev','baand'),tempel=('sort','turban'),storm=('storm',None),banan=('banan',None))
 if __name__=='__main__':
-    farve,n0,n1,w,samples=sys.argv[1],int(sys.argv[2]),int(sys.argv[3]),int(sys.argv[4]),int(sys.argv[5])
-    for i in range(n0,n1):
-        nulstil();abe(loeb(i/8),farve,tæt=.26 if w<400 else .6,krone=farve=='brun',d=.06 if w<400 else .04)
-        lys([((-3,-6,5),(0,0,0),800,(1,.95,.88),3),((5,-4,2),(0,0,0),260,(.7,.85,1),2),((0,5,4),(0,0,0),900,(1,.85,.6),3)]);kamera((.15,-14,.35),(.15,0,.2),5.75,w,w*13//16,samples);rend(f'/tmp/loeb/{farve}-{i}.png')
+    import os
+    navn,foerer,w,sa=sys.argv[1],sys.argv[2]=='1',int(sys.argv[3]),int(sys.argv[4]);art,hat=TEMA[navn];F=range(8) if len(sys.argv)<6 else [int(sys.argv[5])]
+    for i in F:
+        ud=f'/tmp/loeb/{navn}{"-k" if foerer else ""}-{i}.png'
+        if os.path.exists(ud) and len(sys.argv)<6:continue
+        nulstil();abe(loeb(i/8),art,tæt=.24,krone=foerer and hat!='hjelm',hat=None if foerer and hat!='hjelm' else hat,d=.06)
+        lys([((-3,-6,5),(0,0,0),800,(1,.95,.88),3),((5,-4,2),(0,0,0),260,(.7,.85,1),2),((0,5,4),(0,0,0),900,(1,.85,.6),3)]);kamera((.15,-14,.62),(.15,0,.47),6.3,w,w*13//16,sa);rend(ud)

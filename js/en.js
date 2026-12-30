@@ -1,5 +1,5 @@
 // De engelske tekster til det, der ligger i datafilerne. Teksterne på selve siderne står i app.js som tt(dansk, engelsk).
-export const EN_MENU={
+export const EN_MENU={mere:'More',
 "": "Home",
 "nyt": "News",
 "ugens-abe": "Weekly race",

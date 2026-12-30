@@ -1,10 +1,11 @@
 import sys,os,numpy as np
 from PIL import Image,ImageFilter,ImageEnhance
 from scipy.ndimage import gaussian_filter
-U=os.environ.get('UD','/tmp/ud');O='../../img';[os.makedirs(f'{O}/{d}',exist_ok=True) for d in('verden','snor','abe')]
+U=os.environ.get('UD','/tmp/ud');O='/home/claude/monkey-mind-website/img';[os.makedirs(f'{O}/{d}',exist_ok=True) for d in('verden','snor','abe')]
 def verden():
-    GR=dict(lava=(1.05,1.06,1.05),jungle=(1.12,1.25,1.28),neonby=(.92,1.12,1.05),dybhav=(1.,1.12,1.05),dag=(1.10,1.28,1.06),sne=(1.05,1.18,1.05),jul=(1.05,1.10,1.02),halloween=(1.,1.10,1.05),paaske=(1.08,1.12,1.03),oerken=(1.05,1.12,1.05),rummet=(1.,1.10,1.06))
+    GR=dict(lava=(1.05,1.06,1.05),jungle=(1.12,1.25,1.28),neonby=(.92,1.12,1.05),dybhav=(1.,1.12,1.05),dag=(1.10,1.28,1.06),sne=(1.05,1.18,1.05),jul=(1.05,1.10,1.02),halloween=(1.,1.10,1.05),paaske=(1.08,1.12,1.03),oerken=(1.05,1.12,1.05),rummet=(1.,1.10,1.06),is_=(1.04,1.14,1.05),tokyo=(1.05,1.12,1.05),tempel=(1.05,1.12,1.05),storm=(1.08,1.10,1.05),lava_ud=(1.05,1.06,1.05))
     for n,(l,m,k) in GR.items():
+        if os.environ.get('KUN') and n not in os.environ['KUN'].split():continue
         f=f'{U}/{n}.png'
         if not os.path.exists(f):continue
         a=Image.open(f).convert('RGB')
@@ -29,13 +30,41 @@ def lava():
     st=[(0,(255,236,150)),(.10,(255,170,40)),(.24,(255,84,8)),(.42,(176,28,4)),(.62,(74,14,8)),(1,(34,14,12))];C=np.stack([np.interp(t,[a for a,_ in st],[c[i] for _,c in st]) for i in range(3)],-1)*(1+.16*n[...,None]*(t[...,None]))
     Image.fromarray(np.clip(C,0,255).astype('uint8')).save(f'{O}/snor/lava-skorpe.webp',quality=80)
 def snore():
-    for n in [x for x in os.environ.get('KUN','').split()] or 'lava guld jungle dag paaske neonby jul rummet halloween sne oerken dybhav sort'.split():
+    for n in [x for x in os.environ.get('KUN','').split()] or 'lava guld jungle dag paaske neonby jul rummet halloween sne oerken dybhav sort is_ tokyo tempel storm banan'.split():
         if not os.path.exists(f'{U}/snor-{n}.png'):continue
         a=Image.open(f'{U}/snor-{n}.png').convert('RGBA');a=ImageEnhance.Color(ImageEnhance.Brightness(a).enhance({'sort':1.45,'jul':1.3,'jungle':1.15,'halloween':1.2,'guld':1.25}.get(n,1.08))).enhance(1.45 if n=='lava' else 1.12);a.save(f'{O}/snor/{n}.webp',quality=84,method=6)
-        if n in('neonby','jul','halloween','rummet','lava'):
+        if n in('neonby','jul','halloween','rummet','lava','tokyo'):
             x=np.asarray(a).astype(float)/255;c=x[...,:3]*x[...,3:];mx,mn=c.max(-1),c.min(-1);m=np.clip((mx-(.80 if n!='jul' else .84))*6,0,1)
             c=np.clip((c-mn[...,None]*.75)*1.9,0,1)*m[...,None];g=sum(np.stack([gaussian_filter(c[...,i],s,mode=('constant','wrap')) for i in range(3)],-1)*k for s,k in((4,1.1),(13,2.6)));A=np.clip(g.max(-1),0,1);F=g/np.maximum(g.max(-1,keepdims=True),1e-4)
             Image.fromarray((np.clip(np.concatenate([F,A[...,None]*.85],-1),0,1)*255).astype('uint8'),'RGBA').save(f'{O}/snor/{n}-gloed.webp',quality=70,method=6)
+def farve(a,h,m=1.,l=1.):
+    # skub farvetonen uden at røre skygger og højlys
+    a=a.convert('RGBA');A=a.getchannel('A');H,S,V=a.convert('RGB').convert('HSV').split();H=H.point(lambda x:h);S=S.point(lambda x:min(255,int(x*m)));V=V.point(lambda x:min(255,int(x*l)));r=Image.merge('HSV',(H,S,V)).convert('RGB');r.putalpha(A);return r
+def lag():
+    os.makedirs(f'{O}/toej',exist_ok=True);H='krone solbriller nisse heks oerer straa turban hjelm snorkel baand pirat'.split()
+    import glob
+    for f in glob.glob(f'{U}/lag-*.png'):
+        n=os.path.basename(f)[4:-4];a=Image.open(f).convert('RGBA').crop((90,24,570,812))
+        if n not in H:a=ImageEnhance.Color(ImageEnhance.Brightness(a).enhance(1.10)).enhance(1.0 if n in('brun','sort','graa','guld','roed','yeti','sand') else 1.4)
+        a.save(f'{O}/toej/{n}.webp',quality=84,method=6)
+        b=a.crop(a.getbbox()) if n in H else a.crop((90,30,390,480)) ;b.thumbnail((192,200),Image.LANCZOS);b.save(f'{O}/toej/{n}-lille.webp',quality=80,method=6)
+    L=[Image.open(f'{O}/toej/{n}.webp').convert('RGBA') for n in('brun','solbriller','krone')];c=L[0]
+    for x in L[1:]:c=Image.alpha_composite(c,x)
+    c.save(f'{O}/abe-stor.webp',quality=88,method=6);ImageEnhance.Brightness(c.resize((150,246),Image.LANCZOS)).enhance(1.15).save(f'{O}/abe.webp',quality=90,method=6)
+def flok():
+    T='lava sne jul halloween paaske oerken rummet neonby dybhav dag sort guld is_ tokyo tempel storm banan'.split()
+    for t in T:
+        for k in('','-k'):
+            F=[f'/tmp/loeb/{t}{k}-{i}.png' for i in range(8)]
+            if not all(map(os.path.exists,F)):continue
+            S=Image.new('RGBA',(208*8,169))
+            for i,f in enumerate(F):a=Image.open(f).convert('RGBA').resize((208,169),Image.LANCZOS);S.paste(ImageEnhance.Color(ImageEnhance.Brightness(a).enhance(1.14)).enhance(1.35),(i*208,0))
+            S.save(f'{O}/abe/{t+"_" if t in("sort","guld") else t}{k}.webp',quality=80,method=6)
+def aedel():
+    for n,h in(('rubin',250),('safir',148)):
+        a=Image.open(f'{O}/snor/guld.webp');farve(a,h,1.25,1.05).save(f'{O}/snor/{n}.webp',quality=84,method=6)
+        farve(Image.open(f'{O}/verden/guld-lille.webp'),h,1.3).convert('RGB').save(f'{O}/verden/{n}-lille.webp',quality=82,method=6)
+    a=Image.open(f'{O}/verden/jungle.webp').convert('RGB');x=np.asarray(a).astype(float)/255;L=x@np.array([.3,.6,.1]);C=np.stack([np.interp(L,[0,.25,.6,1],v) for v in((.02,.42,.98,1),(.03,.40,.86,1),(.01,.04,.18,.75))],-1);x=x*.38+C*.62;b=Image.fromarray((np.clip(x,0,1)*255).astype('uint8'));b.save(f'{O}/verden/banan.webp',quality=82,method=6);w,h=b.size;b.crop((w//6,0,w-w//6,h)).resize((420,354),Image.LANCZOS).save(f'{O}/verden/banan-lille.webp',quality=80,method=6)
 def aber():
     for f in 'brun sort guld graa roed'.split():
         S=Image.new('RGBA',(208*8,168))

@@ -28,10 +28,16 @@
 <link rel="preload" href="fonts/rubik.woff2" as="font" type="font/woff2" crossorigin>
 <script>
 /* Tema og sprog sættes, før siden bliver tegnet, så den ikke blinker */
-try{var r=document.documentElement,g=function(k){return localStorage.getItem('mm_'+k)};r.dataset.tema=g('tema')||'jungle';if(g('sprog')==='en')r.lang='en';if(g('ro')==='1')r.classList.add('rolig');if(g('klassisk')==='1')r.classList.add('klassisk');if(g('tegnet')==='1')r.classList.add('tegnet');if(g('neon')==='0')r.classList.add('uneon');if(g('aabning')!=='0'&&!sessionStorage.getItem('mm_set')&&/^(#\/?)?$/.test(location.hash)){r.classList.add('aabner');setTimeout(function(){if(!document.querySelector('#aabning[open]'))r.classList.remove('aabner')},5000)}}catch(e){}
+try{var r=document.documentElement,g=function(k){return localStorage.getItem('mm_'+k)};
+// årstidens tema: halloween, jul og påske finder siden selv
+window.mmSaeson=function(){var d=new Date(),y=d.getFullYear(),n=(d.getMonth()+1)*100+d.getDate();if(n>=1201||n<=106)return 'jul';if(n>=1015&&n<=1101)return 'halloween';var a=y%19,b=y/100|0,c=y%100,h=(19*a+b-(b/4|0)-((b-((b+8)/25|0)+1)/3|0)+15)%30,l=(32+2*(b%4)+2*(c/4|0)-h-c%4)%7,m=(a+11*h+22*l)/451|0,q=h+l-7*m+114,p=new Date(y,(q/31|0)-1,q%31+1),x=(d-p)/864e5;return x>-10&&x<2?'paaske':''};
+window.mmTema=function(t){var s=r.style,e;r.dataset.tema=t;delete r.dataset.snor;delete r.dataset.verden;['--ef','--v1','--slor'].forEach(function(k){s.removeProperty(k)});if(t!=='eget')return;try{e=JSON.parse(g('eget'))}catch(x){}e=e||{f:'#ff5fa2',v:'jungle',s:'jungle',l:40};r.dataset.snor=e.s;r.dataset.verden=e.v||'sort';s.setProperty('--ef',e.f);s.setProperty('--v1',e.v?'url('+new URL('img/verden/'+e.v+'.webp',location.href.split('#')[0])+')':'none');s.setProperty('--slor',e.l+'%')};
+var sv=g('saeson'),t0=g('tema');window.mmTema((sv==='1'||sv===null&&!t0)&&mmSaeson()||t0||'jungle');
+if(g('sprog')==='en')r.lang='en';if(g('ro')==='1')r.classList.add('rolig');if(g('klassisk')==='1')r.classList.add('klassisk');if(g('tegnet')==='1')r.classList.add('tegnet');if(g('neon')==='0')r.classList.add('uneon');if(g('aabning')!=='0'&&!sessionStorage.getItem('mm_set')&&/^(#\/?)?$/.test(location.hash)){r.classList.add('aabner');setTimeout(function(){if(!document.querySelector('#aabning[open]'))r.classList.remove('aabner')},5000)}}catch(e){}
 </script>
-<link rel="stylesheet" href="css/style.css?v=15">
-<link rel="stylesheet" href="css/tema.css?v=15">
+<link rel="stylesheet" href="css/style.css?v=16">
+<link rel="stylesheet" href="css/tema.css?v=16">
+<link rel="stylesheet" href="css/ekstra.css?v=16">
 </head>
 <body>
 <a class="spring" href="#indhold" onclick="document.getElementById('indhold').focus();return false">Spring til indhold</a>
@@ -52,6 +58,10 @@ try{var r=document.documentElement,g=function(k){return localStorage.getItem('mm
 <dialog id="indstil" aria-labelledby="indt"></dialog>
 <dialog id="soeg"></dialog>
 <dialog id="aabning"></dialog>
+<dialog id="guide"></dialog>
+<canvas id="fx" aria-hidden="true" hidden></canvas>
+<div class="svaev"><button type="button" id="fxknap"></button><button type="button" id="hjaelp"></button></div>
+<p id="besked" role="status"></p>
 <footer class="bund"><div>
   <div class="paa-da">
   <p>Lavet af klubben Monkey Mind (#2QVYJ8QRC) til alle, der vil pushe klogere.</p>
@@ -64,6 +74,6 @@ try{var r=document.documentElement,g=function(k){return localStorage.getItem('mm
   <p class="bundsprog"><button type="button" lang="da" data-sprog="da">Dansk</button> <button type="button" lang="en" data-sprog="en">English</button></p>
   <p lang="en">This material is unofficial and is not endorsed by Supercell. For more information see Supercell's Fan Content Policy: <a href="https://www.supercell.com/fan-content-policy" rel="noopener">www.supercell.com/fan-content-policy</a>.</p>
 </div></footer>
-<script type="module" src="js/app.js?v=15"></script>
+<script type="module" src="js/app.js?v=16"></script>
 </body>
 </html>

@@ -1,6 +1,6 @@
 # Monkey Mind
 
-Hjemmeside for Brawl Stars-klubben Monkey Mind (#2QVYJ8QRC): meta for hver gamemode, alle brawlers, push-beregner, balance changes og klubben. På dansk og engelsk og med seks temaer.
+Hjemmeside for Brawl Stars-klubben Monkey Mind (#2QVYJ8QRC): meta for hver gamemode, alle brawlers, push-beregner, balance changes og klubben. På dansk og engelsk og med mange temaer.
 
 Siden ligger på https://vanjzz.github.io/Monkey-Mind-website/
 
@@ -63,3 +63,12 @@ Skrifttyperne Tilt Neon og Rubik er under SIL Open Font License, se `fonts/`.
 ## De realistiske verdener
 
 Landskaber, snore og aber er lavet i 3D med Blender (`pip install bpy numpy scipy scikit-image pillow`). Kilderne ligger i `vaerktoej/tre/`: `alt.sh` laver billederne, og `ud.py` gør dem klar til `img/verden/`, `img/snor/` og `img/abe/`.
+
+## Version 16
+
+- `js/ekstra.js` har siderne under Mere: plan, Ranked-hjælper, mål, dueller, gåde, hjul, garderobe og resten.
+- `js/effekt.js` har temaernes store effekter, for eksempel udbruddet i Lava. `js/lyd.js` laver lydene i browseren.
+- `js/guide.js` er rundvisningen. En ny side får sin egen forklaring i `SIDE`.
+- `img/toej/` er aben i lag (krop, briller, hat), og `img/abe/` er de løbende aber, en slags til hvert tema. `-k` er den forreste med krone.
+- `vaerktoej/tre/alt2.sh` tegner de nye billeder, og `KUN="navn" ud.py verden snore lag flok aedel` gør dem klar.
+- `data/live/historik.json`, `aktiv.json` og `maphist.json` vokser med tiden. Kurver, dueller, Tilt-tjek og Map-kalender bruger dem.
