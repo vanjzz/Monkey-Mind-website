@@ -1,14 +1,14 @@
-import {SKILT,BLAD,ABE,LOEBER,MEDALJE,MENU,MODES} from './tegn.js?v=12';
-import {startTema,temaSkift,saetAbe,linjeHoejde} from './tema.js?v=12';
-import {rens,gyldigt,pak,forslag,naerPrestige,opgrader} from './profil.js?v=12';
-import {TABEL,TRIN,trin,gevinst,kampe,nulpunkt,loft} from './push.js?v=12';
+import {SKILT,BLAD,ABE,LOEBER,MEDALJE,MENU,MODES} from './tegn.js?v=13';
+import {startTema,temaSkift,saetAbe,linjeHoejde} from './tema.js?v=13';
+import {rens,gyldigt,pak,forslag,naerPrestige,opgrader} from './profil.js?v=13';
+import {TABEL,TRIN,trin,gevinst,kampe,nulpunkt,loft} from './push.js?v=13';
 
 /* ---------- valg, der huskes ---------- */
 const gem=(k,v)=>{try{localStorage.setItem('mm_'+k,v)}catch{}};
 const hent=k=>{try{return localStorage.getItem('mm_'+k)}catch{return null}};
 // Hver tekst står på begge sprog: tt(dansk, engelsk). Skifter man sprog, hentes siden igen.
 const EN=hent('sprog')==='en',tt=(da,en)=>EN?en:da;
-const E=EN?await import('./en.js?v=12'):null;
+const E=EN?await import('./en.js?v=13'):null;
 
 /* ---------- små hjælpere ---------- */
 const $=(s,r=document)=>r.querySelector(s);
@@ -787,6 +787,18 @@ panelet.addEventListener('change',e=>{
   else if(name==='aabning')gem('aabning',checked?'1':'0')
 });
 try{const y=sessionStorage.getItem('mm_pos');if(y!==null){sessionStorage.removeItem('mm_pos');pos[location.hash]=+y}}catch{}
+
+// Browseren kan gemme en gammel udgave i op til 10 minutter. Er der kommet en ny, henter siden den selv.
+const UDGAVE='13';let tjekket=0;
+async function nyUdgave(){
+  if(Date.now()-tjekket<6e4)return;tjekket=Date.now();
+  try{
+    const v=(await(await fetch(location.pathname,{cache:'reload'})).text()).match(/app\.js\?v=(\w+)/)?.[1];
+    if(!v||v===UDGAVE||sessionStorage.getItem('mm_udgave')===v)return;
+    sessionStorage.setItem('mm_udgave',v);igen();
+  }catch{}
+}
+nyUdgave();document.addEventListener('visibilitychange',()=>{if(!document.hidden)nyUdgave()});
 
 async function start(){
   try{await data()}catch{
