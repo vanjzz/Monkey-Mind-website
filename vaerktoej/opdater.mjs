@@ -102,8 +102,16 @@ export function lavSpiller(p,log,gammel,nu=new Date()){
     const hold=c.teams?.length||0,r=c.result?{victory:1,draw:0,defeat:-1}[c.result]??0:c.rank?(c.rank<=(hold?Math.ceil(hold/2):4)?1:-1):0;
     return [iso(x.battleTime),x.event?.mode||c.mode||'',x.event?.id||0,br,r,c.rank||0,/anked$/.test(c.type||'')&&c.type!=='ranked'?null:c.trophyChange??null];
   }).filter(Boolean);
+  // Vi lægger hver ny kamp til, så tallene vokser dag for dag: [kampe, gode resultater, trofæer]
+  const S=structuredClone(gammel?.s||{fra:nu.toISOString(),sidst:'',a:[0,0,0],stjerne:0,sek:0,raekke:0,bedst:0,m:{},b:{}});
+  for(const x of [...(log?.items||[])].reverse()){
+    const tid=iso(x.battleTime);if(!tid||tid<=S.sidst)continue;const y=k.find(z=>z[0]===tid);S.sidst=tid;if(!y)continue;
+    for(const r of[S.a,S.m[y[1]]??=[0,0,0],S.b[y[3]]??=[0,0,0]]){r[0]++;if(y[4]>0)r[1]++;r[2]+=y[6]||0}
+    if(x.battle?.starPlayer?.tag===p.tag)S.stjerne++;S.sek+=x.battle?.duration||0;
+    S.raekke=y[4]>0?S.raekke+1:0;S.bedst=Math.max(S.bedst,S.raekke);
+  }
   const h=[...(gammel?.h||[]).filter(x=>x[0]!==dag),[dag,p.trophies]].slice(-120);
-  return {opdateret:nu.toISOString(),g,n:p.name,i:p.icon?.id,t:p.trophies,top:p.highestTrophies,lv:p.expLevel,v3:p['3vs3Victories'],vs:p.soloVictories,vd:p.duoVictories,b,k,h};
+  return {opdateret:nu.toISOString(),g,n:p.name,i:p.icon?.id,t:p.trophies,top:p.highestTrophies,lv:p.expLevel,v3:p['3vs3Victories'],vs:p.soloVictories,vd:p.duoVictories,b,k,h,s:S};
 }
 
 /* ---------- baner lige nu ---------- */
