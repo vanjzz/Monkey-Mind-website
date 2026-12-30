@@ -54,3 +54,8 @@ Kilder og datoer står i `vaerktoej/kilder/NOTES.md`.
 Billeder af brawlers, baner og evner hentes fra Brawlifys CDN og tilhører Supercell. This material is unofficial and is not endorsed by Supercell. For more information see Supercell's Fan Content Policy: www.supercell.com/fan-content-policy.
 
 Skrifttyperne Tilt Neon og Rubik er under SIL Open Font License, se `fonts/`.
+
+## Temaer og profil
+
+- `js/tema.js` tegner topbaren og det, der bevæger sig. Landskaberne ligger i `img/tema/` og er tegnet af `vaerktoej/temaer/tegn.py`.
+- `js/profil.js` regner ud, hvad en spiller bør pushe. Tallene kommer fra `data/live/spillere/`.

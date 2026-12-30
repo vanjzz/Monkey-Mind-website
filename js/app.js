@@ -1,12 +1,14 @@
-import {SKILT,BLAD,ABE,LOEBER,MEDALJE,MENU,MODES} from './tegn.js?v=10';
-import {TABEL,TRIN,trin,gevinst,kampe,nulpunkt,loft} from './push.js?v=10';
+import {SKILT,ABE,LOEBER,MEDALJE,MENU,MODES} from './tegn.js?v=11';
+import {startTema,temaSkift,tegnReb} from './tema.js?v=11';
+import {rens,gyldigt,pak,forslag,naerPrestige,opgrader} from './profil.js?v=11';
+import {TABEL,TRIN,trin,gevinst,kampe,nulpunkt,loft} from './push.js?v=11';
 
 /* ---------- valg, der huskes ---------- */
 const gem=(k,v)=>{try{localStorage.setItem('mm_'+k,v)}catch{}};
 const hent=k=>{try{return localStorage.getItem('mm_'+k)}catch{return null}};
 // Hver tekst står på begge sprog: tt(dansk, engelsk). Skifter man sprog, hentes siden igen.
 const EN=hent('sprog')==='en',tt=(da,en)=>EN?en:da;
-const E=EN?await import('./en.js?v=10'):null;
+const E=EN?await import('./en.js?v=11'):null;
 
 /* ---------- små hjælpere ---------- */
 const $=(s,r=document)=>r.querySelector(s);
@@ -85,8 +87,32 @@ async function data(){
     D.da=await hentJson('beskrivelser-da').catch(()=>null);
     for(const b of brawlers)Object.assign(b,D.da?.[b.id]?.b);
   }
+  await hentMig();
   D.aendr=nyt.balance.flatMap(p=>p.liste.map(x=>({...x,dato:p.dato})));
 }
+/* ---------- min profil ---------- */
+let MIG=null;
+const medlem=g=>D.klub.medlemmer.find(m=>m.g===g);
+const nrAf=()=>Object.fromEntries(D.brawlers.map(b=>[b.id,b]));
+const hentSpiller=async g=>{const p=await live('spillere/'+g);return p?.b?pak(p,nrAf()):null};
+const gemtProfil=()=>{try{return JSON.parse(hent('profil'))}catch{return null}};
+// Medlemmer af klubben får deres rigtige tal. Alle andre skriver selv trofæerne på de brawlers, de spiller.
+async function hentMig(){
+  const G=gemtProfil();MIG=null;if(!G?.g)return;
+  if(medlem(G.g))MIG=await hentSpiller(G.g);
+  const nr=nrAf();
+  MIG??={g:G.g,n:G.n||medlem(G.g)?.n||tt('Min profil','My profile'),i:medlem(G.g)?.i,selv:true,b:Object.entries(G.egne||{}).filter(([i])=>nr[i]).map(([i,t])=>({b:nr[i],t})).sort((a,b)=>b.t-a.t),k:[]};
+}
+const min=b=>MIG?.b.find(x=>x.b===b);
+const ikonbillede=(i,n)=>`<span class="spbillede"><span aria-hidden="true">${esc([...n.replace(/^#/,'')][0]||'?')}</span>${i?`<img src="${CDN}profile-icons/regular/${i}.png" alt="" width="120" height="120" onerror="this.remove()">`:''}</span>`;
+const aabneMaps=()=>D.rot.filter((x,i,A)=>aaben(x.id)===x&&A.findIndex(y=>y.id===x.id)===i).map(x=>{const k=D.kort[x.id],m=modeAf(k.m),egne=k.l.length>=5;return{id:k.id,k,m,sd:k.sd,slut:x.slut,liste:egne?k.l:D.meta.modes[m.id]||[],midt:!k.sd?50:egne?(k.a?50:k.s):D.sdSnit}});
+const forslagKort=f=>`<a class="forslag" style="--m:${f.m.farve}" href="#/map/${f.id}">${foto(f.x.b)}<span class="ftekst"><b>${esc(f.x.b.name)}</b><span class="numode">${f.m.ikon}${esc(f.k.n)}</span><small>${f.sd?tt(`${pct(f.w)} gode placeringer`,`${pct(f.w)} good finishes`):tt(`Vinder ${pct(f.w)}`,`Wins ${pct(f.w)}`)}</small><small>${tal(f.x.t)} ${tt('trofæer','trophies')}. ${lukker(f.slut)}</small></span></a>`;
+const tilDig=n=>{
+  if(!MIG?.b.length)return '';
+  const F=forslag(MIG,aabneMaps(),n);
+  return F.length?`<div class="forslagsgitter">${F.map(forslagKort).join('')}</div>`:`<p class="under">${tt('Ingen af de åbne maps passer til dine brawlers lige nu.','None of the open maps suit your brawlers right now.')}</p>`;
+};
+
 const mode=id=>MODES.find(m=>m.id===id);
 const trinFor=(w,x)=>{const d=/Showdown/.test(x.m)&&!x.a?[w-x.s,6.6,3.1,.1,-3.4]:[w,52.4,50.4,48.6,46.4],i=d.slice(1).findIndex(g=>d[0]>=g);return i<0?'D':'SABC'[i]};
 // de gamemodes, der ikke har deres egen side
@@ -184,10 +210,11 @@ function hjem(){
     <div>
       <h1 id="hh">${tt(`Hvad pusher du i dag?`,`What are you pushing today?`)}</h1>
       <p class="under">${tt(`Vælg en gamemode, og se, hvem der er stærkest på mappet lige nu og på det næste.`,`Choose a game mode and see who is strongest on the current map and on the next one.`)}</p>
-      <div class="efter"><a class="knap fuld" href="#/ugens-abe">${tt('Se Ugens abe','See Monkey of the Week')}</a><a class="knap" href="#/brawlers">${tt('Find din brawler','Find your brawler')}</a></div>
+      <div class="efter"><a class="knap fuld" href="#/profil">${MIG?tt('Min profil','My profile'):tt('Lav din profil','Make your profile')}</a><a class="knap" href="#/ugens-abe">${tt('Se Ugens abe','See Monkey of the Week')}</a></div>
     </div>
     <div class="skiltplads">${SKILT}</div>
   </section>
+  ${MIG?.b.length?`<section class="tildig"><header><h2>${tt(`Det passer til dig lige nu`,`Right for you right now`)}</h2><a class="link" href="#/profil">${tt('Se flere på din profil','See more on your profile')}</a></header>${tilDig(3)}</section>`:''}
   ${kontakter(valgtMode)}
   <div id="mapnu" aria-live="polite">${mapPar(valgtMode)}</div>
   ${loebTeaser()}
@@ -295,6 +322,10 @@ function brawlers(){
 
 /* ---------- én brawler ---------- */
 let evner=null,skade=null;
+const bedsteMaps=b=>{
+  const L=Object.values(D.kort).map(k=>({k,y:k.l.length>=5&&k.l.find(y=>y.n===b.name&&y.g>=25)})).filter(x=>x.y).map(x=>({...x,d:x.y.w-(x.k.sd&&!x.k.a?x.k.s:50),nu:aaben(x.k.id)})).sort((a,c)=>c.d-a.d),aabne=L.filter(x=>x.nu&&x.d>0).slice(0,1),V=[...aabne,...L.filter(x=>!aabne.includes(x))].slice(0,4);
+  return V.length>1?`<section class="blok"><header><h2>${tt(`Bedste maps til ${esc(b.name)}`,`Best maps for ${esc(b.name)}`)}</h2></header><div class="nubaner">${V.map(x=>mapBrik(x.k,`<strong>${pct(x.y.w)}</strong>${x.nu?tt(', åbent lige nu',', open right now'):''}`)).join('')}</div></section>`:'';
+};
 function brawler(s){
   const b=slug[s];
   if(!b)return fejl(tt('Den brawler findes ikke','That brawler doesn’t exist'),tt(`Vi kender ikke nogen, der hedder "${esc(s)}". Søg efter den på listen i stedet.`,`We don’t know anyone called "${esc(s)}". Search for it on the list instead.`),'#/brawlers',tt('Se alle brawlers','See all brawlers'));
@@ -312,7 +343,7 @@ function brawler(s){
   <a class="tilbage" href="#/brawlers"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5L8 12L15 19"/></svg>${tt(`Alle brawlers`,`All brawlers`)}</a>
   <section class="scenekort r${b.rar}">
     ${portraet(b)}
-    <div class="stekst"><h1>${n}</h1><div class="maerker"><span class="rf">${SJAELDEN[b.rar]}</span><span>${esc(b.cls)}</span>${bedst?`<span>${tt(`Bedst i ${bedst.navn}`,`Best in ${bedst.navn}`)}</span>`:''}</div>${b.x?`<p class="kort-tekst">${esc(b.x)}</p>`:''}
+    <div class="stekst"><h1>${n}</h1><div class="maerker"><span class="rf">${SJAELDEN[b.rar]}</span><span>${esc(b.cls)}</span>${bedst?`<span>${tt(`Bedst i ${bedst.navn}`,`Best in ${bedst.navn}`)}</span>`:''}</div>${b.x?`<p class="kort-tekst">${esc(b.x)}</p>`:''}${min(b)?`<p class="din">${tt('Din','Yours')}: ${min(b).pw?`Power ${min(b).pw}, `:''}${tal(min(b).t)} ${tt('trofæer','trophies')}. <button type="button" class="link" data-regn="${min(b).t}">${tt('Regn dit push ud','Work out your push')}</button></p>`:''}
       <div class="power" role="group" aria-label="${tt(`Vælg power`,`Choose power`)}"><p>Power <output id="pw">11</output></p><div>${Array.from({length:11},(_,i)=>`<button type="button" data-pw="${i+1}" aria-pressed="${i===10}" aria-label="Power ${i+1}">${i+1}</button>`).join('')}</div></div></div>
   </section>
   <section class="kortbund r${b.rar}" aria-label="${tt(`Skade og evner`,`Damage and abilities`)}">
@@ -323,6 +354,7 @@ function brawler(s){
   </section>
   <section class="blok"><div class="toside"><div><h2>${tt(`Sådan bruger du ${n}`,`How to use ${n}`)}</h2><p class="tip">${esc(b.tip)}</p></div>
     <div><h2>${esc(b.cls)}</h2><p class="under">${K[0]}</p><dl class="mod"><div><dt class="op">${tt(`Ofte god mod`,`Often good against`)}</dt><dd>${K[1]}</dd></div><div><dt class="ned">${tt(`Pas på`,`Watch out for`)}</dt><dd>${K[2]}</dd></div></dl><p class="kilde">${tt(`Gælder for klassen som helhed. Der er altid undtagelser.`,`This goes for the class as a whole. There are always exceptions.`)}</p></div></div></section>
+  ${bedsteMaps(b)}
   <section class="blok"><header><h2>${tt(`Så god er ${n} i hver gamemode`,`How good ${n} is in each game mode`)}</h2><p>${tt(`Stregen i midten er 50 % sejre. Til højre for den vinder ${n} mere end halvdelen. I Showdown er midten gennemsnittet, ${tal(D.sdSnit)} % i top 4.`,`The line in the middle is 50% wins. To the right of it, ${n} wins more than half. In Showdown the middle is the average, ${tal(D.sdSnit)}% in the top 4.`)}</p></header><ul class="maaler">${maaler}</ul><p class="kilde">${datoLinje()} ${D.meta.egne?kildeRanked():tt('Ranked fra Brawl Lab, Solo Showdown fra BrawlMetrics.','Ranked from Brawl Lab, Solo Showdown from BrawlMetrics.')}</p></section>
   <section class="blok"><header>${tt(`<h2>Til World Finals 2026`,`<h2>At World Finals 2026`)}</h2></header>${P?`<div class="traek tal3"><div><strong>${P.p}</strong><span>${P.p===1?tt('gang valgt','time picked'):tt('gange valgt','times picked')}</span></div><div><strong>${P.b}</strong><span>${P.b===1?tt('gang bannet','time banned'):tt('gange bannet','times banned')}</span></div><div><strong>${P.p?`${tt(`${P.w} af ${P.p}`,`${P.w} of ${P.p}`)}`:tt('Ingen','No')}</strong><span>${P.p?tt('sæt vundet med ','sets won with ')+n:tt('hold endte med at spille ','team ended up playing ')+n}</span></div></div>`:`<p class="under">${tt(`Ingen hold valgte eller bannede ${n} i de ${D.pro.total} sæt.`,`No team picked or banned ${n} in the ${D.pro.total} sets.`)}</p>`}</section>
   <section class="blok"><header>${tt(`<h2>Seneste ændringer`,`<h2>Latest changes`)}</h2></header>${Z.length?`<div class="zliste">${Z.map(x=>`<article><h3>${dato(x.dato)} ${maerke(x.t)}</h3><ul>${x.l.map(vaerdi).join('')}</ul></article>`).join('')}</div>`:`<p class="under">${tt(`${n} er ikke blevet ændret i en balance change siden ${dato(D.nyt.balance.at(-1).dato)}.`,`${n} hasn’t been changed in a balance change since ${dato(D.nyt.balance.at(-1).dato)}.`)}</p>`}</section>
@@ -362,6 +394,7 @@ function push(){
   <p class="under">${tt(`Stil de to skydere på din brawler. Så regner vi ud, hvor mange kampe der er til næste Prestige, og hvad du bør spille.`,`Set the two sliders for your brawler. We work out how many matches are left to the next Prestige, and what you should play.`)}</p>
   <section class="plan">
     <form id="plan">
+      ${MIG?.b.length?`<label class="valg minb"><span>${tt('Vælg en af dine brawlers','Choose one of your brawlers')}</span><select id="sb"><option value="">${tt('Ingen valgt','None chosen')}</option>${MIG.b.map(x=>`<option value="${x.t}">${esc(x.b.name)}, ${tal(x.t)}</option>`).join('')}</select></label>`:''}
       <label class="skyder"><span>${tt(`Trofæer på brawleren `,`Trophies on the brawler `)}<output id="ot" for="st"></output></span><input id="st" type="range" min="0" max="3400" step="20" value="${T.t}"></label>
       <label class="skyder"><span>${tt(`Så tit vinder du `,`How often you win `)}<output id="op" for="sp"></output></span><input id="sp" type="range" min="35" max="80" step="1" value="${T.p}"><small>${tt(`Kender du den ikke, så sæt den på 50 %.`,`If you don’t know it, set it to 50%.`)}</small></label>
       <label class="taend-knap"><input id="ss" type="checkbox" ${T.s?'checked':''}><span>${tt(`Jeg bliver på samme brawler, så min win streak tæller med`,`I stay on the same brawler, so my win streak counts`)}</span></label>
@@ -406,6 +439,7 @@ function push(){
         <p><strong>${tt(`Spil ${hvad[0]}.`,`Play ${hvad[0]}.`)}</strong> ${hvad[1]}</p>`;
       $$('.tabel tbody tr').forEach(r=>r.classList.toggle('her',t>=+r.dataset.fra&&t<=+r.dataset.til));
     };
+    $('#sb')?.addEventListener('change',e=>{if(e.target.value){st.value=e.target.value;vis()}});
     $('#plan').addEventListener('input',vis);$('#plan').addEventListener('submit',e=>e.preventDefault());vis();
   }};
 }
@@ -444,7 +478,7 @@ const ugensLoeb=()=>{
 const midnatDK=t=>[2,1].map(h=>t-h*36e5).find(x=>new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Copenhagen',hour:'2-digit',hourCycle:'h23'}).format(x)==='00')??t;
 const plus=n=>(n>0?'+':n<0?'−':'')+tal(Math.abs(n));
 const medaljer=g=>{const n=(D.klub.vindere||[]).filter(v=>v.g===g).length;return n?`<span class="medalje" role="img" aria-label="${tt('Har været Ugens abe','Has been Monkey of the Week')} ${n===1?tt('én gang','once'):n+tt(' gange',' times')}" title="${tt(`Ugens abe`,`Monkey of the Week`)}">${MEDALJE}${n>1?`×${n}`:''}</span>`:''};
-const spiller=(m,med=true)=>`<a href="https://brawlify.com/player/${m.g}" rel="noopener">${esc(m.n)}</a>${med?medaljer(m.g):''}`;
+const spiller=(m,med=true)=>`<a href="#/profil/${m.g}">${esc(m.n)}</a>${med?medaljer(m.g):''}`;
 const bane=(R,m,i)=>{
   const p=i<5&&m.d>0?i+1:0,x=R.top?Math.max(0,m.d)/R.top:0;
   return `<li${p?` class="p${p}"`:''}><span class="nr">${i+1}</span><span class="lob"><span class="abe-l${m.i?' pic':''}" style="--x:${x.toFixed(4)};--n:${i}">${LOEBER(p===1)}${m.i?`<img src="${CDN}profile-icons/regular/${m.i}.png" alt="" width="40" height="40" decoding="async" onerror="this.parentNode.classList.remove('pic');this.remove()">`:''}<span class="navn${x>.5?' bag':''}"><span>${spiller(m)}</span><small>${tt(`${tal(m.t)} i alt`,`${tal(m.t)} in total`)}</small></span></span></span><span class="tal ${m.d<0?'ned':''}">${plus(m.d)}</span></li>`;
@@ -489,7 +523,7 @@ function klub(){
   <section class="blok"><header><h2>${tt(`Fylder vi Mega Pig?`,`Do we fill the Mega Pig?`)}</h2><p>${tt(`Den er fuld ved 80 sejre, og hvert medlem har 6 billetter. Prøv, hvad der sker, når flere spiller med.`,`It is full at 80 wins, and each member has 6 tickets. Try what happens when more people play.`)}</p></header>
     <div class="plan"><form id="gris"><label class="skyder"><span>${tt(`Medlemmer, der spiller `,`Members who play `)}<output id="om" for="gm"></output></span><input id="gm" type="range" min="1" max="30" value="${L.length}"></label><label class="skyder"><span>${tt(`Så tit vinder de `,`How often they win `)}<output id="ov" for="gv"></output></span><input id="gv" type="range" min="35" max="80" value="55"></label></form><div class="facit" id="gfacit" aria-live="polite"></div></div>
   </section>
-  <section class="blok"><header>${tt(`<h2>Medlemmer</h2><p>Opdateret ${siden(k.opdateret)}. Tryk på et navn for at se spilleren på Brawlify.`,`<h2>Members</h2><p>Updated ${siden(k.opdateret)}. Tap a name to see the player on Brawlify.`)}</p></header>
+  <section class="blok"><header>${tt(`<h2>Medlemmer</h2><p>Opdateret ${siden(k.opdateret)}. Tryk på et navn for at se spillerens profil.`,`<h2>Members</h2><p>Updated ${siden(k.opdateret)}. Tap a name to see the player’s profile.`)}</p></header>
     <ol class="medlemmer">${L.map((m,i)=>`<li><span class="nr">${i+1}</span><span>${spiller(m)}${ROLLE[m.r]?`<small>${ROLLE[m.r]}</small>`:''}</span><span class="spor" aria-hidden="true"><i style="width:${m.t/max*100}%"></i></span><span class="tal">${tal(m.t)}</span></li>`).join('')}</ol>
   </section>`,
   efter(){
@@ -503,19 +537,75 @@ function klub(){
   }};
 }
 
+/* ---------- profil ---------- */
+const kurve=h=>{
+  if(h.length<2)return '';
+  const v=h.map(x=>x[1]),lo=Math.min(...v),hi=Math.max(...v),sp=Math.max(1,hi-lo),t0=Date.parse(h[0][0]),t1=Date.parse(h.at(-1)[0]),X=x=>20+(Date.parse(x)-t0)/(t1-t0)*760,Y=y=>170-(y-lo)/sp*130,p=h.map(x=>`${X(x[0]).toFixed(1)} ${Y(x[1]).toFixed(1)}`).join('L');
+  return `<svg class="kurve" viewBox="0 0 800 200" role="img" aria-label="${tt(`Trofæer fra ${tal(v[0])} til ${tal(v.at(-1))}`,`Trophies from ${tal(v[0])} to ${tal(v.at(-1))}`)}"><path class="areal" d="M20 190L${p}L780 190Z"/><path class="linje" d="M${p}"/>${h.map(x=>`<circle cx="${X(x[0]).toFixed(1)}" cy="${Y(x[1]).toFixed(1)}" r="5"><title>${dato(x[0])}: ${tal(x[1])}</title></circle>`).join('')}</svg><p class="kurvetekst"><span>${dato(h[0][0],false)}<b>${tal(v[0])}</b></span><span>${dato(h.at(-1)[0],false)}<b>${tal(v.at(-1))}</b></span></p>`;
+};
+const gemProfil=o=>{gem('profil',JSON.stringify(o));visProfilknap()};
+function profilstart(fejltekst=''){
+  return {titel:tt('Lav din profil','Make your profile'),lys:'#ffc93c',side:'profil',html:`
+  <section class="profilstart"><h1>${tt('Lav din profil','Make your profile')}</h1>
+  <p class="under">${tt('Skriv dit Brawl Stars-tag. Så viser siden, hvad du selv bør pushe lige nu.','Type your Brawl Stars tag. The site then shows what you should push right now.')}</p>
+  <form id="tagform" novalidate><label for="tag">${tt('Dit tag','Your tag')}</label><div class="tagfelt"><span aria-hidden="true">#</span><input id="tag" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="16" placeholder="2QVYJ8QRC" aria-describedby="tagsvar" enterkeyhint="go"><button class="knap fuld">${tt('Vis min profil','Show my profile')}</button></div><p id="tagsvar" role="alert">${fejltekst}</p></form>
+  <p class="kilde">${tt('Du finder det i spillet under dit navn, når du trykker på dit profilbillede. Det bliver kun gemt på din egen enhed.','You find it in the game under your name when you tap your profile picture. It is only saved on your own device.')}</p></section>
+  <section class="blok"><header><h2>${tt('Er du med i klubben?','Are you in the club?')}</h2><p>${tt('Så tryk bare på dit navn.','Then just tap your name.')}</p></header><div class="hvemer">${D.klub.medlemmer.map(m=>`<button type="button" data-hvem="${m.g}">${ikonbillede(m.i,m.n)}<span>${esc(m.n)}</span></button>`).join('')}</div></section>`,
+  efter(){
+    const vaelg=async(g,n)=>{const G=gemtProfil();gemProfil({...(G?.g===g?G:{}),g,...(n?{n}:{})});await hentMig();visProfilknap();if(location.hash==='#/profil')rute();else location.hash='#/profil'};
+    $('.hvemer').addEventListener('click',e=>{const k=e.target.closest('[data-hvem]');if(k)vaelg(k.dataset.hvem,medlem(k.dataset.hvem).n)});
+    $('#tagform').addEventListener('submit',e=>{e.preventDefault();const g=rens($('#tag').value);
+      if(!gyldigt(g)){$('#tagsvar').textContent=g?tt('Det ligner ikke et tag. Et tag har kun tegnene 0289PYLQGRJCUV.','That doesn’t look like a tag. A tag only has the characters 0289PYLQGRJCUV.'):tt('Skriv dit tag først.','Type your tag first.');$('#tag').focus();return}
+      vaelg(g,medlem(g)?.n)});
+  }};
+}
+// Den, der ikke er i klubben, skriver selv sine trofæer
+const selvform=()=>`<section class="blok"><header><h2>${tt('Dine brawlers','Your brawlers')}</h2><p>${tt('Siden kan kun hente tal af sig selv for klubbens medlemmer. Skriv derfor trofæerne på de brawlers, du spiller, så virker resten også for dig.','The site can only fetch numbers by itself for club members. So type the trophies for the brawlers you play, and the rest works for you too.')}</p></header>
+  <form id="selv"><label class="valg"><span class="usynlig">Brawler</span><select id="selvb">${[...D.brawlers].sort((a,b)=>a.name.localeCompare(b.name,'da')).map(b=>`<option value="${b.id}">${esc(b.name)}</option>`).join('')}</select></label><label class="antalfelt"><span class="usynlig">${tt('Trofæer','Trophies')}</span><input id="selvt" type="number" inputmode="numeric" min="0" max="9999" placeholder="${tt('Trofæer','Trophies')}" required></label><button class="knap">${tt('Tilføj','Add')}</button></form>
+  ${MIG.b.length?`<div class="gitter mine">${MIG.b.map(x=>`<div class="minbrik">${brik(x.b,tal(x.t))}<button type="button" data-fjern="${x.b.id}" aria-label="${tt('Fjern','Remove')} ${esc(x.b.name)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6L18 18M18 6L6 18"/></svg></button></div>`).join('')}</div>`:''}</section>`;
+const kampLinje=k=>{const m=modeAf(k.m),K=D.kort[k.kort];return `<li class="${k.r>0?'v':k.r<0?'t':'u'}">${foto(k.b)}<span><b>${k.plads?tt(`Nr. ${k.plads}`,`${k.plads}${['th','st','nd','rd'][k.plads<4?k.plads:0]}`):k.r>0?tt('Vundet','Won'):k.r<0?tt('Tabt','Lost'):tt('Uafgjort','Draw')}</b><small>${esc(m.navn)}${K?`, ${esc(K.n)}`:''}</small></span><strong>${k.d==null?'':plus(k.d)}</strong></li>`};
+const profilside=(p,mig)=>{
+  const m=medlem(p.g),R=ugensLoeb(),pl=R.L.findIndex(x=>x.g===p.g),uge=R.L[pl],P11=p.b.filter(x=>x.pw===11).length;
+  const F=p.b.length?forslag(p,aabneMaps(),6):[],N=naerPrestige(p),O=opgrader(p),K=p.k||[],vund=K.filter(k=>k.r>0).length,sum=K.reduce((a,k)=>a+(k.d||0),0);
+  return `<section class="profiltop">${ikonbillede(p.i,p.n)}<div><h1>${esc(p.n)}</h1><p class="under">#${p.g}${m?`, ${tt('medlem af Monkey Mind','member of Monkey Mind')}`:''}${p.lv?`, ${tt('level','level')} ${p.lv}`:''}</p>
+    <div class="efter">${mig?`<button type="button" class="knap" data-skift>${tt('Skift profil','Change profile')}</button>`:gemtProfil()?.g===p.g?'':`<button type="button" class="knap" data-mig="${p.g}">${tt('Det er mig','This is me')}</button>`}<a class="link" href="https://brawlify.com/player/${p.g}" rel="noopener">${tt('Se på Brawlify','See on Brawlify')}</a></div></div></section>
+  ${p.selv?'':`<section class="blok"><div class="traek"><div><strong>${tal(p.t)}</strong><span>${tt(`trofæer, og rekorden er ${tal(p.top)}`,`trophies, and the record is ${tal(p.top)}`)}</span></div>${uge?`<div><strong>${plus(uge.d)}</strong><span>${tt(`i denne uge, nummer ${pl+1} i Ugens abe`,`this week, number ${pl+1} in the weekly race`)}</span></div>`:''}<div><strong>${tal(p.v3)}</strong><span>${tt('sejre i 3v3','wins in 3v3')}</span></div><div><strong>${tal(p.vs+p.vd)}</strong><span>${tt('sejre i Showdown','wins in Showdown')}</span></div><div><strong>${P11} ${tt('af','of')} ${p.b.length}</strong><span>${tt('brawlers er på Power 11','brawlers are at Power 11')}</span></div></div></section>`}
+  ${p.selv&&mig?selvform():''}
+  ${F.length?`<section class="blok"><header><h2>${mig?tt('Det skal du pushe nu','Push this now'):tt(`Det passer til ${esc(p.n)} lige nu`,`Right for ${esc(p.n)} right now`)}</h2></header><div class="forslagsgitter">${F.map(forslagKort).join('')}</div><p class="kilde">${tt('Valgt ud fra de åbne maps, hvor tit brawleren vinder der, dens power og dens trofæer.','Chosen from the open maps, how often the brawler wins there, its power and its trophies.')}</p></section>`:''}
+  ${N.length?`<section class="blok"><header><h2>${tt('Tættest på næste Prestige','Closest to the next Prestige')}</h2></header><ul class="naer">${N.map(x=>`<li><a href="${til(x.b)}">${foto(x.b)}<span><b>${esc(x.b.name)}</b><small>${tt(`Mangler ${tal(x.mangler)} til Prestige ${x.maal/1000}`,`${tal(x.mangler)} to go to Prestige ${x.maal/1000}`)}${x.kampe<999?tt(`, cirka ${Math.ceil(x.kampe)} ${Math.ceil(x.kampe)===1?'kamp':'kampe'}`,`, about ${Math.ceil(x.kampe)} ${Math.ceil(x.kampe)===1?'match':'matches'}`):''}</small><i style="--f:${(x.t%1000)/10}%"></i></span></a></li>`).join('')}</ul><p class="kilde">${tt('Kampene er regnet ud fra 58 % sejre på samme brawler. Prøv dine egne tal i <a class="link" href="#/push">push-beregneren</a>.','Matches are worked out from 58% wins on the same brawler. Try your own numbers in <a class="link" href="#/push">the push calculator</a>.')}</p></section>`:''}
+  ${O.length?`<section class="blok"><header><h2>${tt('Værd at opgradere','Worth upgrading')}</h2><p>${tt('Stærke i Ranked, men endnu ikke på Power 11.','Strong in Ranked, but not at Power 11 yet.')}</p></header><div class="gitter">${O.map(x=>brik(x.b,`Power ${x.pw}`)).join('')}</div></section>`:''}
+  ${K.length?`<section class="blok"><header><h2>${tt(`De seneste ${K.length} kampe`,`The last ${K.length} matches`)}</h2><p>${tt(`${vund} af dem gik godt.`,`${vund} of them went well.`)}${K.some(k=>k.d!=null)?tt(` Trofækampene gav ${plus(sum)}.`,` The trophy matches gave ${plus(sum)}.`):tt(' Det var alt sammen Ranked.',' They were all Ranked.')}</p></header><ul class="kampe">${K.map(kampLinje).join('')}</ul></section>`:''}
+  ${p.h?.length?`<section class="blok"><header><h2>${tt('Trofæer dag for dag','Trophies day by day')}</h2></header>${kurve(p.h)||`<p class="under">${tt('Kurven begynder i morgen, når der er to dage at sammenligne.','The curve starts tomorrow, when there are two days to compare.')}</p>`}</section>`:''}
+  ${p.selv||!p.b.length?'':`<section class="blok"><header><h2>${tt(`Alle ${p.b.length} brawlers`,`All ${p.b.length} brawlers`)}</h2></header><div class="gitter">${p.b.slice(0,18).map(x=>brik(x.b,tal(x.t))).join('')}</div>${p.b.length>18?`<details class="rest"><summary>${tt(`Vis de sidste ${p.b.length-18}`,`Show the other ${p.b.length-18}`)}</summary><div class="gitter">${p.b.slice(18).map(x=>brik(x.b,tal(x.t))).join('')}</div></details>`:''}<p class="kilde">${tt(`Opdateret ${siden(p.opdateret)}. Der kommer nye tal cirka hver tredje time.`,`Updated ${siden(p.opdateret)}. New numbers arrive about every three hours.`)}</p></section>`}`;
+};
+function profil(g){
+  if(!g&&!MIG)return profilstart();
+  const mig=!g||g===MIG?.g&&!medlem(g);
+  if(!mig&&!medlem(g))return fejl(tt('Den spiller kender vi ikke','We don’t know that player'),tt('Siden har kun tal for klubbens medlemmer.','The site only has numbers for club members.'),'#/klub',tt('Se klubben','See the club'));
+  const egen=mig||g===MIG?.g,p=egen?MIG:null,navn=p?.n||medlem(g).n;
+  return {titel:egen?tt('Min profil','My profile'):navn,lys:'#ffc93c',side:'profil',html:p?profilside(p,true):`<section class="profiltop">${ikonbillede(medlem(g).i,navn)}<div><h1>${esc(navn)}</h1><p class="under">${tt('Henter tallene …','Loading the numbers …')}</p></div></section>`,
+  async efter(){
+    if(!p){const x=await hentSpiller(g);if(!$('.profiltop')||!location.hash.endsWith('/'+g))return;indhold.innerHTML=x?profilside(x,false):`<section class="fejl"><h1>${esc(navn)}</h1><p class="under">${tt('Spillerens tal er ikke hentet endnu. Prøv igen om et par timer.','This player’s numbers haven’t been fetched yet. Try again in a couple of hours.')}</p><a class="knap" href="#/klub">${tt('Se klubben','See the club')}</a></section>`}
+    $('[data-skift]')?.addEventListener('click',()=>{const S=profilstart();indhold.innerHTML=S.html;S.efter();$('#tag').focus()});
+    $('[data-mig]')?.addEventListener('click',async e=>{gemProfil({g:e.target.dataset.mig,n:navn});await hentMig();visProfilknap();location.hash='#/profil'});
+    const egne=async f=>{const G=gemtProfil();G.egne??={};f(G.egne);gemProfil(G);await hentMig();rute(true)};
+    $('#selv')?.addEventListener('submit',async e=>{e.preventDefault();const t=Math.round(+$('#selvt').value),i=$('#selvb').value;if($('#selvt').value===''||!(t>=0&&t<=9999))return $('#selvt').focus();await egne(E=>E[i]=t);$('#selvb').focus()});
+    $('.mine')?.addEventListener('click',e=>{const k=e.target.closest('[data-fjern]');if(k)egne(E=>delete E[k.dataset.fjern])});
+  }};
+}
+
 const fejl=(h,p,til='#/',t=tt('Gå til forsiden','Go to the home page'))=>({titel:h,lys:'#ffc93c',html:`<section class="fejl"><h1>${h}</h1><p class="under">${p}</p><a class="knap" href="${til}">${t}</a></section>`});
 
 /* ---------- menuen med aben ---------- */
 // Klubbens guld følger temaet, mens hver gamemode beholder sin egen farve
 const lys=f=>document.documentElement.style.setProperty('--lys',f==='#ffc93c'?'var(--aksent)':f);
 const menu=$('#menu');
-menu.innerHTML=`<svg class="kabel" aria-hidden="true" preserveAspectRatio="none"><path/></svg>${ABE}${MENU.map(([h,n,i])=>`<a href="#/${h}" data-side="${h}">${i}<span>${EN?E.EN_MENU[h]||n:n}</span></a>`).join('')}`;
+menu.innerHTML=`<canvas class="kabel" aria-hidden="true"></canvas><i class="plet" aria-hidden="true"></i>${ABE}${MENU.map(([h,n,i])=>`<a href="#/${h}" data-side="${h}">${i}<span>${EN?E.EN_MENU[h]||n:n}</span></a>`).join('')}`;
 const abe=$('.abe',menu),kabel=$('.kabel',menu),A={x:null,fra:0,til:0,t0:0,fart:0,v:0,w:0,sidst:0,id:0};
 function haeng(x,v){
   const W=innerWidth,X=menu.getBoundingClientRect().left+x,dyk=8;
   kabel.style.left=x-X+'px';kabel.style.width=W+'px';
-  kabel.setAttribute('viewBox',`0 0 ${W} 26`);
-  kabel.firstChild.setAttribute('d',`M0 1.5Q${X*.6} ${dyk*.55} ${X} ${dyk}Q${X+(W-X)*.4} ${dyk*.55} ${W} 1.5`);
+  tegnReb(kabel,X,W,dyk);
   abe.style.transform=`translate(${x}px,${dyk-3}px) rotate(${v}rad)`;
 }
 // Aben er et pendul: når han rykker til en ny fane, svinger kroppen efter hånden.
@@ -532,8 +622,9 @@ function sving(nu){
   else{A.v=A.w=A.fart=0;A.id=0;haeng(A.til,0)}
 }
 function flytAbe(side,straks){
-  const a=$(`[data-side="${side}"]`,menu);if(!a)return;
+  const a=$(`[data-side="${side}"]`,menu);menu.toggleAttribute('data-uden',!a);if(!a)return;
   const x=a.offsetLeft+a.offsetWidth/2;
+  menu.style.setProperty('--plet',x+'px');
   if(A.x===null||straks||roligt.matches){cancelAnimationFrame(A.id);A.id=0;A.x=A.til=x;A.v=A.w=A.fart=0;haeng(x,0);return}
   if(Math.abs(x-A.til)<1)return;
   A.fra=A.x;A.til=x;A.t0=A.sidst=performance.now();
@@ -543,7 +634,7 @@ function flytAbe(side,straks){
 /* ---------- rute ---------- */
 const indhold=$('#indhold');let nuv=null,sidste=null,aktuel='',klik=false;
 const pos={};   // hvor langt nede man var på hver side, så tilbage-knappen lander samme sted
-const SIDER={'':hjem,meta,brawlers,push,nyt,klub,'ugens-abe':ugensAbe,map:kortside};
+const SIDER={'':hjem,meta,brawlers,push,nyt,klub,'ugens-abe':ugensAbe,map:kortside,profil};
 function rute(behold){
   const dele=location.hash.replace(/^#\/?/,'').split('/').map(x=>{try{return decodeURIComponent(x)}catch{return x}}),[s='',a,b]=dele;
   const S=s==='brawlers'&&a?brawler(a):SIDER[s]?SIDER[s](a,b):fejl(tt('Siden findes ikke','Page not found'),tt('Linket er måske gammelt eller skrevet forkert.','The link may be old or misspelled.'));
@@ -557,6 +648,7 @@ function rute(behold){
   const side=s==='map'?'meta':s in SIDER?s:'';
   $$('[data-side]',menu).forEach(x=>x.dataset.side===side?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current'));
   flytAbe(side);
+  $('#mig').toggleAttribute('data-valgt',s==='profil');
   S.efter?.();
   if(fokus)$(fokus,indhold)?.focus({preventScroll:true});
   if(!samme){if(rute.klar)indhold.focus({preventScroll:true});scrollTo(0,klik?0:pos[aktuel]||0)}
@@ -566,6 +658,7 @@ indhold.addEventListener('click',e=>{
   const m=e.target.closest('[data-mode]'),f=e.target.closest('[data-fane]');
   if(m)nuv.mode?.(m.dataset.mode);else if(f)nuv.fane?.(f.dataset.fane);
 });
+indhold.addEventListener('click',e=>{const r=e.target.closest('[data-regn]');if(r){gem('t',T.t=+r.dataset.regn);location.hash='#/push'}});
 indhold.addEventListener('change',e=>{const v=e.target.closest('[data-naeste]');if(v){const id=v.dataset.naeste;gem('naeste_'+id,v.value);$('#mapnu').innerHTML=mapPar(id);$('[data-naeste]')?.focus()}});
 if('scrollRestoration' in history)history.scrollRestoration='manual';
 addEventListener('scroll',()=>{if(location.hash===aktuel)pos[aktuel]=scrollY},{passive:true});
@@ -576,7 +669,8 @@ indhold.addEventListener('keydown',e=>{
   const L=$$('[role=tab]',f.parentNode),n=L[(L.indexOf(f)+(e.key==='ArrowRight'?1:-1)+L.length)%L.length];n.focus();n.click();e.preventDefault();
 });
 
-$('#jungle').innerHTML=BLAD.repeat(4)+Array.from({length:18},()=>`<i style="--x:${(Math.random()*100).toFixed(1)}%;--y:${(Math.random()*96).toFixed(1)}%;--s:${(2+Math.random()*3).toFixed(1)}px;--t:${(6+Math.random()*9).toFixed(1)}s;--d:${(-Math.random()*15).toFixed(1)}s"></i>`).join('');
+$('#jungle').innerHTML='<i class="l1"></i><canvas></canvas><i class="l2"></i><b></b>';
+startTema($('#kant'),$('#jungle canvas'));
 const apiKilde=()=>{if(D.rot.length||D.meta.egne)$$('.apikilde').forEach(x=>x.textContent=tt('Brawl Stars’ officielle API, ','Brawl Stars’ official API, '))};
 addEventListener('resize',()=>{const a=$('[aria-current]',menu);if(a)flytAbe(a.dataset.side,true)});
 document.fonts?.ready.then(()=>{const a=$('[aria-current]',menu);if(a)flytAbe(a.dataset.side,true)});
@@ -588,30 +682,91 @@ const flueben='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5L10 1
 // Hent siden igen på det samme sted, så alle tekster skifter
 const igen=()=>{try{sessionStorage.setItem('mm_pos',scrollY)}catch{}location.reload()};
 const temaNu=()=>rod.dataset.tema||'jungle';
-const saetTema=id=>{rod.dataset.tema=id;gem('tema',id);$('meta[name=theme-color]').content=getComputedStyle(rod).getPropertyValue('--nat').trim()};
+const saetTema=id=>{rod.dataset.tema=id;gem('tema',id);$('meta[name=theme-color]').content=getComputedStyle(rod).getPropertyValue('--nat').trim();temaSkift()};
 const valgRaekke=(navn,liste,nu)=>`<div class="valgrk" role="radiogroup">${liste.map(([v,t,l])=>`<label><input type="radio" name="${navn}" value="${v}"${v===nu?' checked':''}><span${l?` lang="${l}"`:''}>${t}</span></label>`).join('')}</div>`;
 const SPROG=[['da','Dansk','da'],['en','English','en']],sprogNu=EN?'en':'da';
 rod.lang=sprogNu;
 $('.spring').textContent=tt('Spring til indhold','Skip to content');
 $('.hjemlink').setAttribute('aria-label',tt('Monkey Mind, til forsiden','Monkey Mind, home page'));
-const globus=$('#globus'),gear=$('#gear'),sprogbox=$('#sprog'),panelet=$('#indstil');
-globus.lastElementChild.textContent=sprogNu.toUpperCase();
-globus.setAttribute('aria-label',tt('Sprog: Dansk. Skift sprog','Language: English. Change language'));
+const gear=$('#gear'),panelet=$('#indstil'),lup=$('#lup'),soegbox=$('#soeg'),mig=$('#mig'),aabn=$('#aabning');
 gear.setAttribute('aria-label',tt('Indstillinger','Settings'));
+lup.setAttribute('aria-label',tt('Søg','Search'));
 const skiftSprog=v=>{if(v!==sprogNu){gem('sprog',v);igen()}};
-sprogbox.innerHTML=SPROG.map(([v,t])=>`<button type="button" lang="${v}" data-sprog="${v}" aria-pressed="${v===sprogNu}">${t}${v===sprogNu?flueben:''}</button>`).join('');
-sprogbox.addEventListener('click',e=>{const k=e.target.closest('[data-sprog]');if(k){sprogbox.hidden=true;globus.setAttribute('aria-expanded',false);skiftSprog(k.dataset.sprog)}});
-const visSprog=paa=>{sprogbox.hidden=!paa;globus.setAttribute('aria-expanded',paa)};
-globus.addEventListener('click',()=>visSprog(sprogbox.hidden));
-document.addEventListener('click',e=>{if(!sprogbox.hidden&&!e.target.closest('#sprog,#globus'))visSprog(false)});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!sprogbox.hidden){visSprog(false);globus.focus()}});
+function visProfilknap(){
+  const G=gemtProfil(),m=G&&D.klub&&medlem(G.g);
+  mig.classList.toggle('har',!!G);mig.setAttribute('aria-label',G?tt('Min profil','My profile'):tt('Lav din profil','Make your profile'));
+  mig.innerHTML=m?.i?ikonbillede(m.i,m.n):'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4a4 4 0 1 0 0 8a4 4 0 1 0 0-8ZM4 20C4.5 16 8 14.5 12 14.500S19.5 16 20 20"/></svg>';
+}
+document.addEventListener('click',e=>{const k=e.target.closest('[data-sprog]');if(k)skiftSprog(k.dataset.sprog)});
+
+/* ---------- søg i det hele ---------- */
+const fundet=q=>{
+  const S=soegbar(q),B=D.brawlers,ram=n=>{const x=soegbar(n);return x.startsWith(S)?2:x.includes(S)?1:0};
+  if(!S)return (MIG?.b.length?MIG.b.slice(0,6).map(x=>x.b):[...B].filter(b=>b.snit).sort((a,b)=>b.snit-a.snit).slice(0,6)).map(b=>({h:til(b),i:foto(b),t:b.name,u:b.cls}));
+  const L=[
+    ...B.map(b=>({p:ram(b.name)*4,h:til(b),i:foto(b),t:b.name,u:b.cls})),
+    ...MODES.map(m=>({p:ram(m.navn)*4,h:'#/meta/'+m.slug,i:`<span class="sik" style="--m:${m.farve}">${m.ikon}</span>`,t:m.navn,u:'Gamemode'})),
+    ...MENU.map(([h,n,i])=>({p:ram(EN?E.EN_MENU[h]||n:n)*3,h:'#/'+h,i:`<span class="sik">${i}</span>`,t:EN?E.EN_MENU[h]||n:n,u:tt('Side','Page')})),
+    ...Object.values(D.kort).map(k=>{const m=modeAf(k.m);return{p:ram(k.n)*3,h:'#/map/'+k.id,i:`<span class="sik" style="--m:${m.farve}">${m.ikon}</span>`,t:k.n,u:m.navn+(aaben(k.id)?tt(', åbent nu',', open now'):'')}}),
+    ...D.klub.medlemmer.map(m=>({p:ram(m.n)*2,h:'#/profil/'+m.g,i:ikonbillede(m.i,m.n),t:m.n,u:tt('Medlem','Member')})),
+  ];
+  return L.filter(x=>x.p).sort((a,b)=>b.p-a.p||a.t.localeCompare(b.t,'da')).slice(0,9);
+};
+const aabnSoeg=()=>{
+  if(!D.kort||soegbox.open)return;
+  soegbox.innerHTML=`<form method="dialog" role="search"><label class="soeg"><span class="usynlig">${tt('Søg','Search')}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13a6.5 6.5 0 1 0 0-13ZM15.5 15.500L20.5 20.500"/></svg><input type="search" placeholder="${tt('Brawler, map eller medlem','Brawler, map or member')}" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go"></label><button class="luk" aria-label="${tt('Luk','Close')}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6L18 18M18 6L6 18"/></svg></button></form><div class="fundne" aria-live="polite"></div>`;
+  const felt=$('input',soegbox),vis=()=>{const L=fundet(felt.value);$('.fundne',soegbox).innerHTML=L.length?L.map(x=>`<a href="${x.h}">${x.i}<span><b>${esc(x.t)}</b><small>${esc(x.u)}</small></span></a>`).join(''):`<p class="under">${tt('Vi fandt ikke noget. Prøv færre bogstaver.','We found nothing. Try fewer letters.')}</p>`};
+  felt.addEventListener('input',vis);$('form',soegbox).addEventListener('submit',e=>{if(e.submitter?.classList.contains('luk')&&document.activeElement!==felt)return;e.preventDefault();$('.fundne a',soegbox)?.click()});
+  vis();soegbox.showModal();felt.focus();
+};
+lup.addEventListener('click',aabnSoeg);
+soegbox.addEventListener('click',e=>{if(e.target===soegbox||e.target.closest('a,.luk'))soegbox.close()});
+document.addEventListener('keydown',e=>{if((e.key==='/'||e.key==='k'&&(e.ctrlKey||e.metaKey))&&!e.target.closest('input,select,textarea,dialog')){e.preventDefault();aabnSoeg()}});
+
+/* ---------- åbningsscenen ---------- */
+// Det, der er nyt siden sidst, og det, der er mærkeligt lige nu
+function nytSiden(){
+  const sidst=hent('sidst')||new Date(Date.now()-21*DAG).toISOString().slice(0,10),L=[];
+  const p=D.nyt.balance[0];if(p.dato>=sidst)L.push({h:'#/nyt',i:foto(navn[p.liste[0].b]),o:tt('Ny balance change','New balance change'),t:tt(`${p.liste.length} brawlers blev ændret ${dato(p.dato,false)}`,`${p.liste.length} brawlers changed on ${dato(p.dato,false)}`)});
+  const n=D.nyt.nyheder.find(x=>x.dato>=sidst&&x.dato!==p.dato);if(n)L.push({h:'#/nyt/nyheder',o:tt('Nyhed','News'),t:n.titel,s:MENU.find(x=>x[0]==='nyt')[2]});
+  const k=kalenderPunkter().find(x=>x.n<=4);if(k)L.push({h:'#/nyt/kalender',o:k.naar,t:k.titel,s:MENU.find(x=>x[0]==='nyt')[2]});
+  // en brawler, der normalt er middel, men er vild på et map, der er åbent
+  const sær=aabneMaps().filter(x=>!x.sd&&x.k.l.length>=5).flatMap(x=>x.k.l.filter(y=>y.g>=60&&navn[y.n].snit&&navn[y.n].snit<50.5).map(y=>({x,y,b:navn[y.n],d:y.w-navn[y.n].snit}))).sort((a,b)=>b.d-a.d)[0];
+  if(sær&&sær.d>=3)L.push({h:'#/map/'+sær.x.id,i:foto(sær.b),o:tt('Mærkeligt lige nu','Strange right now'),t:tt(`${sær.b.name} vinder normalt ${pct(sær.b.snit)}, men ${pct(sær.y.w)} på ${sær.x.k.n}`,`${sær.b.name} normally wins ${pct(sær.b.snit)}, but ${pct(sær.y.w)} on ${sær.x.k.n}`)});
+  const U=ugensLoeb();if(U.top)L.push({h:'#/ugens-abe',i:ikonbillede(U.L[0].i,U.L[0].n),o:tt('Fører Ugens abe','Leading the weekly race'),t:tt(`${U.L[0].n} med ${plus(U.top)} trofæer`,`${U.L[0].n} with ${plus(U.top)} trophies`)});
+  return L.slice(0,3);
+}
+let ventLuk=0;
+const lukScene=()=>{
+  if(!aabn.open||ventLuk)return;rod.classList.remove('aabner');aabn.classList.add('ud');gem('sidst',new Date().toISOString().slice(0,10));
+  ventLuk=setTimeout(()=>{ventLuk=0;aabn.close();aabn.classList.remove('ud')},roligt.matches?0:480);
+};
+function visScene(){
+  aabn.innerHTML=`<div class="aaindre">${SKILT.replace(/slor/g,'slor2')}<div class="aanyt" aria-live="polite"></div><button type="button" class="knap fuld" id="gaaind" autofocus>${tt('Gå ind','Enter')}</button><div class="aasprog">${SPROG.map(([v,t])=>`<button type="button" lang="${v}" data-sprog="${v}" aria-pressed="${v===sprogNu}">${t}</button>`).join('')}</div></div>`;
+  $('.skilt',aabn).classList.add('taend');aabn.setAttribute('aria-label',tt('Velkommen til Monkey Mind','Welcome to Monkey Mind'));
+  aabn.showModal();if(D.kort)fyldScene();
+}
+function fyldScene(){
+  if(!aabn.open)return;const L=nytSiden();
+  $('.aanyt',aabn).innerHTML=L.map((x,i)=>`<a href="${x.h}" style="--n:${i}">${x.i||`<span class="sik">${x.s}</span>`}<span><small>${esc(x.o)}</small><b>${esc(x.t)}</b></span></a>`).join('');
+}
+aabn.addEventListener('click',e=>{if(e.target.closest('a,#gaaind')||!e.target.closest('.aaindre'))lukScene()});
+aabn.addEventListener('cancel',e=>{e.preventDefault();lukScene()});
+if(rod.classList.contains('aabner')){try{sessionStorage.setItem('mm_set','1');sessionStorage.setItem('mm_taendt','1')}catch{}visScene()}
+visProfilknap();
+
 gear.addEventListener('click',()=>{
   panelet.innerHTML=`<form method="dialog"><header><h2 id="indt">${tt('Indstillinger','Settings')}</h2><button class="luk" aria-label="${tt('Luk','Close')}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6L18 18M18 6L6 18"/></svg></button></header>
-  <fieldset><legend>${tt('Tema','Theme')}</legend><div class="temaer">${TEMAER.map(([id,n])=>`<label class="temakort" data-tema="${id}"><input type="radio" name="tema" value="${id}"${id===temaNu()?' checked':''}><span class="mini" aria-hidden="true"><i></i><i></i><i></i></span><span>${n}</span></label>`).join('')}</div></fieldset>
+  <fieldset><legend>${tt('Vælg din verden','Choose your world')}</legend><div class="temaer">${TEMAER.map(([id,n])=>`<label class="temakort" data-tema="${id}" style="background-image:url(img/tema/${id}-lille.webp)"><input type="radio" name="tema" value="${id}"${id===temaNu()?' checked':''}><span>${n}</span></label>`).join('')}</div></fieldset>
+  <fieldset class="kontakt"><legend>${tt('Lys og bevægelse','Light and motion')}</legend>
+  <label class="taend-knap"><input type="checkbox" name="neon"${rod.classList.contains('uneon')?'':' checked'}><span>${tt('Neonlys','Neon light')}<small>${tt('Slå det fra, hvis teksten gløder for meget','Turn it off if the text glows too much')}</small></span></label>
+  <label class="taend-knap"><input type="checkbox" name="ro"${roligt.matches?'':' checked'}${mindre.matches?' disabled':''}><span>${tt('Levende baggrund','Living background')}<small>${mindre.matches?tt('Slået fra i din telefon eller computer','Turned off on your phone or computer'):tt('Lava, regn, bobler og andre animationer','Lava, rain, bubbles and other animations')}</small></span></label>
+  <label class="taend-knap"><input type="checkbox" name="aabning"${hent('aabning')==='0'?'':' checked'}><span>${tt('Åbningsscene','Opening scene')}<small>${tt('Vis det nye, når du kommer ind på siden','Show what is new when you enter the site')}</small></span></label></fieldset>
   <fieldset><legend>${tt('Sprog','Language')}</legend>${valgRaekke('sprog',SPROG,sprogNu)}</fieldset>
   ${EN?'':`<fieldset><legend>Beskrivelser af brawlers</legend>${valgRaekke('beskriv',[['en','Engelsk, som i spillet'],['da','Dansk']],hent('beskriv')==='da'?'da':'en')}</fieldset>`}
-  <label class="taend-knap"><input type="checkbox" name="ro"${roligt.matches?'':' checked'}${mindre.matches?' disabled':''}><span>${tt('Vis animationer','Show animations')}${mindre.matches?`<small>${tt('Slået fra i din telefon eller computer','Turned off on your phone or computer')}</small>`:''}</span></label>
+  <div class="efter"><button type="button" class="knap" id="igenscene">${tt('Se åbningsscenen','See the opening scene')}</button></div>
   <p class="kilde">${tt('Dine valg bliver husket på denne enhed.','Your choices are remembered on this device.')}</p></form>`;
+  $('#igenscene').addEventListener('click',()=>{panelet.close();visScene()});
   panelet.showModal();
 });
 panelet.addEventListener('click',e=>{if(e.target===panelet)panelet.close()});
@@ -620,7 +775,9 @@ panelet.addEventListener('change',e=>{
   if(name==='tema')saetTema(value);
   else if(name==='sprog')skiftSprog(value);
   else if(name==='beskriv'){gem('beskriv',value);igen()}
-  else if(name==='ro'){gem('ro',checked?'0':'1');rod.classList.toggle('rolig',!checked)}
+  else if(name==='ro'){gem('ro',checked?'0':'1');rod.classList.toggle('rolig',!checked);temaSkift()}
+  else if(name==='neon'){gem('neon',checked?'1':'0');rod.classList.toggle('uneon',!checked);temaSkift()}
+  else if(name==='aabning')gem('aabning',checked?'1':'0')
 });
 try{const y=sessionStorage.getItem('mm_pos');if(y!==null){sessionStorage.removeItem('mm_pos');pos[location.hash]=+y}}catch{}
 
@@ -629,6 +786,6 @@ async function start(){
     indhold.innerHTML=`<section class="fejl"><h1>${tt(`Siden kunne ikke hente sine tal`,`The site couldn’t load its numbers`)}</h1><p class="under">${tt(`Tjek din forbindelse, og prøv igen.`,`Check your connection and try again.`)}</p><button type="button" class="knap" ${tt(`id="igen">Prøv igen<`,`id="igen">Try again<`)}/button></section>`;
     $('#igen').addEventListener('click',start);return;
   }
-  apiKilde();addEventListener('hashchange',()=>rute());rute();
+  apiKilde();visProfilknap();addEventListener('hashchange',()=>{rute();lukScene()});rute();fyldScene();
 }
 start();
