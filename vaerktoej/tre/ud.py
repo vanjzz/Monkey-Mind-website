@@ -29,9 +29,10 @@ def lava():
     st=[(0,(255,236,150)),(.10,(255,170,40)),(.24,(255,84,8)),(.42,(176,28,4)),(.62,(74,14,8)),(1,(34,14,12))];C=np.stack([np.interp(t,[a for a,_ in st],[c[i] for _,c in st]) for i in range(3)],-1)*(1+.16*n[...,None]*(t[...,None]))
     Image.fromarray(np.clip(C,0,255).astype('uint8')).save(f'{O}/snor/lava-skorpe.webp',quality=80)
 def snore():
-    for n in 'jungle dag paaske neonby jul rummet halloween sne oerken dybhav sort'.split():
-        a=Image.open(f'{U}/snor-{n}.png').convert('RGBA');a=ImageEnhance.Color(ImageEnhance.Brightness(a).enhance({'sort':1.45,'jul':1.3,'jungle':1.15,'halloween':1.2}.get(n,1.08))).enhance(1.12);a.save(f'{O}/snor/{n}.webp',quality=84,method=6)
-        if n in('neonby','jul','halloween','rummet'):
+    for n in [x for x in os.environ.get('KUN','').split()] or 'lava guld jungle dag paaske neonby jul rummet halloween sne oerken dybhav sort'.split():
+        if not os.path.exists(f'{U}/snor-{n}.png'):continue
+        a=Image.open(f'{U}/snor-{n}.png').convert('RGBA');a=ImageEnhance.Color(ImageEnhance.Brightness(a).enhance({'sort':1.45,'jul':1.3,'jungle':1.15,'halloween':1.2,'guld':1.25}.get(n,1.08))).enhance(1.45 if n=='lava' else 1.12);a.save(f'{O}/snor/{n}.webp',quality=84,method=6)
+        if n in('neonby','jul','halloween','rummet','lava'):
             x=np.asarray(a).astype(float)/255;c=x[...,:3]*x[...,3:];mx,mn=c.max(-1),c.min(-1);m=np.clip((mx-(.80 if n!='jul' else .84))*6,0,1)
             c=np.clip((c-mn[...,None]*.75)*1.9,0,1)*m[...,None];g=sum(np.stack([gaussian_filter(c[...,i],s,mode=('constant','wrap')) for i in range(3)],-1)*k for s,k in((4,1.1),(13,2.6)));A=np.clip(g.max(-1),0,1);F=g/np.maximum(g.max(-1,keepdims=True),1e-4)
             Image.fromarray((np.clip(np.concatenate([F,A[...,None]*.85],-1),0,1)*255).astype('uint8'),'RGBA').save(f'{O}/snor/{n}-gloed.webp',quality=70,method=6)

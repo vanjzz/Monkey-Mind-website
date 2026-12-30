@@ -1,14 +1,14 @@
-import {SKILT,BLAD,ABE,MEDALJE,MENU,MODES} from './tegn.js?v=14';
-import {startTema,temaSkift,saetAbe,linjeHoejde} from './tema.js?v=14';
-import {rens,gyldigt,pak,forslag,naerPrestige,opgrader} from './profil.js?v=14';
-import {TABEL,TRIN,trin,gevinst,kampe,nulpunkt,loft} from './push.js?v=14';
+import {SKILT,BLAD,ABE,MEDALJE,MENU,MODES} from './tegn.js?v=15';
+import {startTema,temaSkift,saetAbe,linjeHoejde} from './tema.js?v=15';
+import {rens,gyldigt,pak,forslag,naerPrestige,opgrader} from './profil.js?v=15';
+import {TABEL,TRIN,trin,gevinst,kampe,nulpunkt,loft} from './push.js?v=15';
 
 /* ---------- valg, der huskes ---------- */
 const gem=(k,v)=>{try{localStorage.setItem('mm_'+k,v)}catch{}};
 const hent=k=>{try{return localStorage.getItem('mm_'+k)}catch{return null}};
 // Hver tekst står på begge sprog: tt(dansk, engelsk). Skifter man sprog, hentes siden igen.
 const EN=hent('sprog')==='en',tt=(da,en)=>EN?en:da;
-const E=EN?await import('./en.js?v=14'):null;
+const E=EN?await import('./en.js?v=15'):null;
 
 /* ---------- små hjælpere ---------- */
 const $=(s,r=document)=>r.querySelector(s);
@@ -707,6 +707,8 @@ const lavBaggrund=()=>{
   if(klassisk())J.innerHTML=BLAD.repeat(4)+Array.from({length:18},()=>`<i style="--x:${(Math.random()*100).toFixed(1)}%;--y:${(Math.random()*96).toFixed(1)}%;--s:${(2+Math.random()*3).toFixed(1)}px;--t:${(6+Math.random()*9).toFixed(1)}s;--d:${(-Math.random()*15).toFixed(1)}s"></i>`).join('');
   else{J.innerHTML='<i class="l1"></i><i class="l2"></i><b></b>';J.firstChild.after(livet)}
 };
+// i Sort og guld følger et svagt lys med musen
+addEventListener('pointermove',e=>{if(document.documentElement.dataset.tema==='guld'&&!roligt.matches){const s=document.documentElement.style;s.setProperty('--mx',e.clientX+'px');s.setProperty('--my',e.clientY+'px')}},{passive:true});
 lavBaggrund();startTema($('#kant'),livet,kabel);
 const apiKilde=()=>{if(D.rot.length||D.meta.egne)$$('.apikilde').forEach(x=>x.textContent=tt('Brawl Stars’ officielle API, ','Brawl Stars’ official API, '))};
 addEventListener('resize',()=>{const a=$('[aria-current]',menu);if(a)flytAbe(a.dataset.side,true)});
@@ -714,7 +716,7 @@ document.fonts?.ready.then(()=>{const a=$('[aria-current]',menu);if(a)flytAbe(a.
 
 /* ---------- sprog og indstillinger ---------- */
 const rod=document.documentElement;
-const TEMAER=[['jungle',tt('Jungle','Jungle')],['lava','Lava'],['sne',tt('Sne','Snow')],['jul',tt('Jul','Christmas')],['halloween','Halloween'],['paaske',tt('Påske','Easter')],['oerken',tt('Ørken','Desert')],['rummet',tt('Rummet','Space')],['neonby',tt('Neonby','Neon city')],['dybhav',tt('Dybhav','Deep sea')],['dag',tt('Strand','Beach')],['sort',tt('Helt sort','Pure black')]];
+const TEMAER=[['jungle',tt('Jungle','Jungle')],['lava','Lava'],['sne',tt('Sne','Snow')],['jul',tt('Jul','Christmas')],['halloween','Halloween'],['paaske',tt('Påske','Easter')],['oerken',tt('Ørken','Desert')],['rummet',tt('Rummet','Space')],['neonby',tt('Neonby','Neon city')],['dybhav',tt('Dybhav','Deep sea')],['dag',tt('Strand','Beach')],['sort',tt('Stjernenat','Starry night')],['guld',tt('Sort og guld','Black and gold')]];
 const GAMLE=[['jungle','Jungle'],['neonby',tt('Neonby','Neon city')],['dybhav',tt('Dybhav','Deep sea')],['lava','Lava'],['sort',tt('Helt sort','Pure black')],['dag',tt('Dagslys','Daylight')]];
 const flueben='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5L10 17.500L19 7"/></svg>';
 // Hent siden igen på det samme sted, så alle tekster skifter
@@ -823,7 +825,7 @@ panelet.addEventListener('change',e=>{
 try{const y=sessionStorage.getItem('mm_pos');if(y!==null){sessionStorage.removeItem('mm_pos');pos[location.hash]=+y}}catch{}
 
 // Browseren kan gemme en gammel udgave i op til 10 minutter. Er der kommet en ny, henter siden den selv.
-const UDGAVE='14';let tjekket=0;
+const UDGAVE='15';let tjekket=0;
 async function nyUdgave(){
   if(Date.now()-tjekket<6e4)return;tjekket=Date.now();
   try{

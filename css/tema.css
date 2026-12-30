@@ -14,6 +14,7 @@
 [data-tema=oerken]{--v1:url(../img/verden/oerken.webp);--v2:none;--slor:14%}
 [data-tema=rummet]{--v1:url(../img/verden/rummet.webp);--v2:none;--slor:6%}
 [data-tema=sort]{--v1:url(../img/verden/sort.webp);--v2:none;--slor:0%}
+[data-tema=guld]{--v1:none;--v2:none;--slor:0%}
 .tegnet[data-tema=jungle]{--v1:url(../img/tema/jungle-1.webp);--v2:url(../img/tema/jungle-2.webp);--slor:10%}
 .tegnet[data-tema=lava]{--v1:url(../img/tema/lava-1.webp);--v2:url(../img/tema/lava-2.webp);--slor:3%}
 .tegnet[data-tema=neonby]{--v1:url(../img/tema/neonby-1.webp);--v2:url(../img/tema/neonby-2.webp);--slor:14%}
@@ -318,3 +319,17 @@ section.statgitter{margin-top:22px}
   .statgitter{grid-template-columns:minmax(0,1fr)}.statgitter>div{padding:16px}
   .skiltplads{max-width:310px;margin-bottom:70px}#aabning .storabe{--sy:46%;width:26%;left:calc(98% - 26%*var(--hx))}
 }
+
+/* --- Sort og guld: helt sort baggrund. Det fancy ligger i lyset, kanterne og overskrifterne -------------- */
+[data-tema=guld] .top{background:linear-gradient(#000,#0b0a08)!important}
+html:not(.klassisk)[data-tema=guld] .jungle::after{display:none}
+[data-tema=guld]{--lys:#f2c65e!important}
+html:not(.klassisk)[data-tema=guld]:not(.uneon) body::before{opacity:1;mix-blend-mode:normal;background:radial-gradient(520px 420px at var(--mx,50%) var(--my,24%),#f2c65e24,transparent 72%),radial-gradient(900px 300px at 50% 0,#f2c65e14,transparent 75%)}
+[data-tema=guld]:not(.uneon) :is(h1,h2){color:transparent;background:linear-gradient(100deg,#c9973a 0,#f7dc9a 28%,#fffaf0 42%,#f2c65e 56%,#b8852c 100%) 0 0/220% 100%;-webkit-background-clip:text;background-clip:text;text-shadow:none;animation:guldglans 7s ease-in-out infinite alternate}
+@keyframes guldglans{to{background-position:100% 0}}
+[data-tema=guld] :is(.hylde h3,.skafte){background-clip:border-box;color:#0d1210}
+[data-tema=guld] :is(.traek>div,.statgitter>div,.forslag,.mapnu,.naer a,.loeb li,.kampe li,.nubaner a,.facit,.hvemer button,.klubfelt,.scenekort,.kortbund){border:1px solid #f2c65e3d;border-top-color:#f7dc9a8a;background-color:#0b0b0c;box-shadow:inset 0 1px 0 #fff3,0 18px 40px -26px #f2c65e80}
+[data-tema=guld] :is(.traek>div,.statgitter>div,.naer a,.hvemer button,.facit){background:linear-gradient(165deg,#1b1812,#0a0a0b 55%)}
+[data-tema=guld] :is(.traek>div,.forslag,.naer a,.nubaner a,.hvemer button){transition:border-color .2s,box-shadow .2s,transform .2s}
+[data-tema=guld] :is(.traek>div,.forslag,.naer a,.nubaner a,.hvemer button):hover{border-color:#f7dc9a;box-shadow:inset 0 1px 0 #fff6,0 0 26px #f2c65e40}
+[data-tema=guld].uneon :is(h1,h2){color:#f2c65e}

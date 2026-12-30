@@ -161,4 +161,37 @@ def s_sort():
         x=i*L/n;P=[(x+.165*math.cos(t)*(1.15),.105*math.sin(t)*(1 if i%2 else 0),.105*math.sin(t)*(0 if i%2 else 1)) for t in np.linspace(0,2*math.pi,25)];roer(P,.036,gu,6)
     d=Mat('d',Base_Color=(1,1,1),Roughness=.0,IOR=2.4,Transmission_Weight=1.);kr=saml([roer([(a*.16,0,-b*.16) for a,b in KRONE],.026,gu,5)],'kr')
     for i in range(4):x=L*(i+.5)/4-L/2;sæt(kr,x,-.05,-.40);[roer([(x+dx,-.02,-.08),(x+dx,-.05,-.24)],.014,gu) for dx in(-L,0,L) if abs(x+dx)<L*.6]
+def s_lava():
+    # et reb af størknet lava: sort skorpe med glødende revner og dråber, der hænger
+    start();bpy.context.scene.world.node_tree.nodes['Background'].inputs[1].default_value=.35
+    m=Mat('lava',Roughness=.7);p=m.pos();v=m.n('TexVoronoi',{'Vector':m.n('VectorMath',{0:p,1:m.n('CombineXYZ',{0:m.math('MULTIPLY',m.noise(3.,5),.22),1:0.,2:m.math('MULTIPLY',m.noise(4.,5),.22)}).outputs[0]}).outputs[0],'Scale':4.2},feature='DISTANCE_TO_EDGE').outputs['Distance']
+    z=m.n('SeparateXYZ',{0:p}).outputs[2];q=m.math('ADD',v,m.math('MULTIPLY',z,.55))
+    m.set('Base Color',(.022,.016,.014));m.set('Emission Color',m.ramp(q,(0,(1,.42,.04)),(.05,(1,.16,.006)),(.13,(.45,.02,0)),(.24,(0,0,0))));m.b.inputs['Emission Strength'].default_value=1.35;m.bump(m.math('ADD',v,m.math('MULTIPLY',m.noise(9,7),.35)),.9,.07)
+    n=1100;S=28;V_=[];F=[]
+    for i in range(n+1):
+        x=-L*.75+L*1.5*i/n;u=2*math.pi*x/L;r=.17+.018*math.sin(9*u)+.014*math.sin(23*u+1)+.010*math.sin(41*u+2)
+        for k in range(S):a=2*math.pi*k/S;rr=r*(1+.09*math.sin(3*a+13*u)+.06*math.sin(5*a-29*u));V_.append((x,rr*math.cos(a),rr*math.sin(a)))
+    F=[(i*S+k,i*S+(k+1)%S,(i+1)*S+(k+1)%S,(i+1)*S+k) for i in range(n) for k in range(S)];net('reb',V_,F,m)
+    d=Mat('draabe',Roughness=.25,Coat_Weight=.6);zz=d.n('SeparateXYZ',{0:d.pos()}).outputs[2];d.set('Base Color',(.3,.03,.0));d.set('Emission Color',d.ramp(d.math('ADD',d.math('MULTIPLY',zz,-1.3),d.math('MULTIPLY',d.noise(7,4),.25)),(.18,(.5,.02,0)),(.45,(1,.13,.005)),(1,(1,.40,.04))));d.b.inputs['Emission Strength'].default_value=1.1
+    for i in range(17):
+        x=L*(i+R.random()*.7)/17-L/2;h=R.uniform(.16,.45)*(1+(R.random()<.35)*.8);w=R.uniform(.045,.075);P=[]
+        for k in range(16):t=k/15;P.append(((x,-.03,.02-(h+.1)*t),w*(1.7*(1-t)**3+.55+.75*math.exp(-((t-.86)/.13)**2))*(1 if k<15 else .15)))
+        for dx in(-L,0,L):
+            if abs(x+dx)<L*.7:roer([(a+dx,b,c) for (a,b,c),_ in P],[r for _,r in P],d,8)
+    for x in np.linspace(-L*.7,L*.7,40):lampe((x,-.5,-.45),.9,(1,.3,.05),.1)
+def s_guld():
+    # sort lak, guldringe og små sten
+    start();bpy.context.scene.world.node_tree.nodes['Background'].inputs[1].default_value=.8
+    k=Mat('lak',Base_Color=(.012,.012,.014),Roughness=.16,Coat_Weight=1.,Coat_Roughness=.03);gu=Mat('gu',Base_Color=(1,.60,.17),Metallic=1.,Roughness=.12);reb(k,.075,.082,24,2);reb(gu,.112,.016,24,2)
+    st=Mat('sten',Base_Color=(1,.93,.78),Roughness=.02,Coat_Weight=1.,Metallic=.6);st.b.inputs['Emission Color'].default_value=(1,.93,.80,1);st.b.inputs['Emission Strength'].default_value=.42
+    bpy.ops.mesh.primitive_cone_add(vertices=8,radius1=1,radius2=0,depth=1.25,rotation=(math.pi,0,0));a=bpy.context.object;bpy.ops.mesh.primitive_cone_add(vertices=8,radius1=1,radius2=.55,depth=.42,location=(0,0,.83));b=bpy.context.object
+    for o in(a,b):o.data.materials.append(st.m)
+    dia=saml([a,b],'dia');bpy.ops.mesh.primitive_torus_add(major_radius=.19,minor_radius=.035,rotation=(0,math.pi/2,0),major_segments=64,minor_segments=20);bpy.ops.object.shade_smooth();o=bpy.context.object;o.data.materials.append(gu.m);bpy.ops.object.transform_apply(rotation=True);ring=gem_vaek(o)
+    for i in range(10):
+        x=L*(i+.5)/10-L/2
+        for q in(-.075,0,.075):sæt(ring,x+q,0,0,(0,0,0),1 if q==0 else .9)
+        if i%2==0:
+            sæt(dia,x,-.10,-.47,(0,0,.3),.13)
+            for dx in(-L,0,L):
+                if abs(x+dx)<L*.7:roer([(x+dx,-.1,-.16),(x+dx,-.1,-.36)],.014,gu)
 if __name__=='__main__':globals()['s_'+sys.argv[1]]();slut(sys.argv[2])

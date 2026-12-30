@@ -127,7 +127,7 @@ const hentReb=n=>reb[n]??=(()=>{const i=new Image();i.onload=()=>{
   // starten kommer med igen bagest, så der ikke er en revne, hvor billedet gentages
   if(i.naturalWidth===1400){const c=document.createElement('canvas');c.width=1440;c.height=260;const x=c.getContext('2d');x.drawImage(i,0,0);x.drawImage(i,1400,0);i.dobbelt=c}
   if(stille()&&kantC)billede(4200)};i.src=`img/snor/${n}.webp`;return i})();
-const LYSER=['neonby','jul','halloween','rummet'];
+const LYSER=['lava','neonby','jul','halloween','rummet'];
 function snor(x,W,B,t){
   const T=tema(),i=hentReb(T),g=neon()&&LYSER.includes(T)?hentReb(T+'-gloed'):null;if(!i.complete||!i.naturalWidth)return;
   const k=W<761?.29:.34,D=6,q=D/k,y=a=>B+bue(a)+Math.sin(t*.8+a/170)*.7;
@@ -141,15 +141,15 @@ function snor(x,W,B,t){
   for(const[X,Y]of ikoner){const cy=Y-x.canvas.getBoundingClientRect().top,g=x.createRadialGradient(X,cy,9,X,cy,27);g.addColorStop(0,'#000c');g.addColorStop(1,'#0000');x.fillStyle=g;x.fillRect(X-27,Math.max(B+12,cy-27),54,54)}
   x.restore();
 }
-// Lavaen har sin egen skorpe, der flyder langsomt gennem dråberne
-let skorpe=null;
+// Fra lavarebet slipper der dråber, som falder og køler af
+const faldne=[];
 function lavaNy(x,W,B,t){
-  lava(x,W,B,t);const i=hentReb('lava-skorpe');if(!i.complete||!i.naturalWidth)return;
-  skorpe??=x.createPattern(i,'repeat');const m=new DOMMatrix().translate(t*7,t*3.4).scale(.42);skorpe.setTransform?.(m);
-  x.save();x.shadowBlur=0;x.globalCompositeOperation='source-atop';x.globalAlpha=.66;x.fillStyle=skorpe;x.fillRect(0,0,W,B+90);
-  // lys kant forneden og mørk foroven giver dybde
-  const g=x.createLinearGradient(0,B-14,0,B+34);g.addColorStop(0,'#1a030066');g.addColorStop(.35,'#ff3a0022');g.addColorStop(1,'#ffd27a88');x.globalAlpha=1;x.fillStyle=g;x.fillRect(0,0,W,B+90);x.restore();
+  snor(x,W,B,t);if(stille())return;
+  if(faldne.length<Math.max(3,W/230)&&Math.random()<.09){const X=Math.random()*W;if(!spaerret(X))faldne.push({X,y:B+bue(X)+14,v:12,r:2+Math.random()*2.4})}
+  for(let i=faldne.length;i--;){const d=faldne[i];d.v+=15;d.y+=d.v/30;const q=1-(d.y-B-14)/120;if(q<=0){faldne.splice(i,1);continue}glød(x,'#ff5a0a',12);x.globalAlpha=Math.min(1,q*2);x.fillStyle=q>.5?'#ffb03a':'#ff6a14';x.beginPath();x.ellipse(d.X,d.y,d.r*.8,d.r*1.5,0,0,T2);x.fill()}
+  x.globalAlpha=1;x.shadowBlur=0;
 }
+
 
 /* ---------- hvor linjen er, og hvad den hænger over ---------- */
 const LINJE={klassisk:3,lava:10,jungle:8,neonby:6,dybhav:7,sort:3,dag:5};
@@ -221,6 +221,7 @@ const sneFald=n=>(x,W,H,t)=>{
   for(const p of P){p.y+=(.0016+p.z*.0028);p.x+=Math.sin(t*.5+p.f)*.0004+.0002;if(p.y>1.04){p.y=-.04;p.x=R()}fnug(x,b,((p.x+1)%1)*W,p.y*H,1.6+p.z*5.5,.35+.55*Math.min(1,p.z))}
 };
 const LIV2={
+  guld(){},
   lava(x,W,H,t,m){
     const[s,ox,oy]=m,k=[800*s+ox,232*s+oy];
     if(neon()){const q=.5+.5*Math.sin(t*1.7)*Math.sin(t*.63),g=x.createRadialGradient(...k,0,...k,300*s);g.addColorStop(0,`rgba(255,120,30,${.10+.20*q})`);g.addColorStop(1,'rgba(255,60,0,0)');x.fillStyle=g;x.fillRect(0,0,W,H)}
@@ -248,7 +249,7 @@ const LIV2={
 let kantC,rebC,livC,dryp1=[],dryp2=[],sidst=0,forrige='',nr=0;
 function billede(nu){
   const t=nu/1000,T=tema();
-  const id=T+ny();if(forrige!==id){P=[];dryp1=[];dryp2=[];forrige=id;skorpe=null}
+  const id=T+ny();if(forrige!==id){P=[];dryp1=[];dryp2=[];forrige=id;faldne.length=0}
   const W=innerWidth,mobil=telefon();
   if(nr%30===0)findFelter();
   if(mobil){ // telefonen har menuen i bunden: aben hænger i dens overkant, og toppen har sin egen kant
