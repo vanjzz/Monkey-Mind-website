@@ -6,6 +6,9 @@
 //   meta.json      vores egne win rates fra Ranked-kampe i Legendary og op
 //   maps.json      de bedste brawlers og combos på hvert map, både fra Ranked og trofækampe
 //   spillere/      én fil pr. medlem: trofæer, brawlers, de seneste kampe og trofæer dag for dag (til Min profil)
+//   historik.json  klubbens trofæer over tid: dag for dag, og hver tredje time de sidste ni dage (til dueller og kurver)
+//   aktiv.json     hvornår medlemmerne sidst spillede, og hvor meget
+//   maphist.json   hvilke maps der har været åbne hvornår
 //   status.json    om nøglen virker
 //
 // Kampene selv gemmes i .tilstand/ (GitHubs cache), ikke i repoet.
@@ -82,9 +85,31 @@ export function lavKlub(k,rang,gammel,nu=new Date(),grund=null){
     if(v)vindere=[v,...vindere]; // medaljen for Ugens abe
     uge={start,fra:nu.toISOString(),t:tag(medlemmer)};
   }
+  // Månedens abe virker på samme måde, bare med den første dag i måneden
+  const mstart=dagDK(nu).slice(0,7);let maaned=gammel?.maaned,mvindere=gammel?.mvindere||[];
+  if(maaned?.start!==mstart){
+    const v=maaned&&medlemmer.map(m=>({start:maaned.start,n:m.n,g:m.g,d:m.t-(maaned.t[m.g]??m.t)})).filter(m=>m.d>0).sort((a,b)=>b.d-a.d)[0];
+    if(v&&maaned.hel)mvindere=[v,...mvindere]; // kun hele måneder giver en krone
+    maaned={start:mstart,hel:!!maaned,fra:nu.toISOString(),t:tag(medlemmer)};
+  }
+  maaned={...maaned,t:{...tag(medlemmer),...maaned.t}};
   uge={...uge,t:{...tag(medlemmer),...uge.t}}; // nye medlemmer starter fra det, de kom med
   const i=rang?.items?.findIndex(x=>x.tag===k.tag)??-1;
-  return {opdateret:nu.toISOString(),navn:k.name,tag:k.tag.replace('#',''),trofaeer:k.trophies,krav:k.requiredTrophies,type:k.type,plads:i>=0?rang.items[i].rank:null,medlemmer,uge,vindere};
+  return {opdateret:nu.toISOString(),navn:k.name,tag:k.tag.replace('#',''),trofaeer:k.trophies,krav:k.requiredTrophies,type:k.type,plads:i>=0?rang.items[i].rank:null,medlemmer,uge,vindere,maaned,mvindere};
+}
+
+/* ---------- historik ---------- */
+export function lavHistorik(k,g,nu=new Date()){
+  const dag=dagDK(nu),t=Object.fromEntries(k.medlemmer.map(m=>[m.g,m.t])),n={...(g?.n||{}),...Object.fromEntries(k.medlemmer.map(m=>[m.g,m.n]))};
+  const dage={...(g?.dage||{})};dage[dag]={s:k.trofaeer,p:k.plads,t};
+  for(const d of Object.keys(dage).sort().slice(0,-180))delete dage[d];
+  const tim=[...(g?.tim||[]),[nu.toISOString(),t]].filter(x=>nu-Date.parse(x[0])<9*864e5);
+  return {opdateret:nu.toISOString(),n,dage,tim};
+}
+export function lavMaphist(rot,g){
+  const M=g?.maps||{};
+  for(const b of rot.baner){const x=M[b.id]??={n:b.kort,m:b.mode,s:[]};if(!x.s.some(y=>y[0]===b.start))x.s=[...x.s,[b.start,b.slut]].slice(-40)}
+  return {fra:g?.fra||rot.opdateret,maps:M};
 }
 
 /* ---------- hvert medlem, til Min profil ---------- */
@@ -107,9 +132,12 @@ export function lavSpiller(p,log,gammel,nu=new Date()){
   for(const x of [...(log?.items||[])].reverse()){
     const tid=iso(x.battleTime);if(!tid||tid<=S.sidst)continue;const y=k.find(z=>z[0]===tid);S.sidst=tid;if(!y)continue;
     for(const r of[S.a,S.m[y[1]]??=[0,0,0],S.b[y[3]]??=[0,0,0]]){r[0]++;if(y[4]>0)r[1]++;r[2]+=y[6]||0}
+    const dd=dagDK(new Date(tid)),tt=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Copenhagen',hour:'2-digit',hourCycle:'h23'}).format(new Date(tid));
+    for(const r of[(S.dg??={})[dd]??=[0,0,0],(S.t??={})[+tt]??=[0,0,0]]){r[0]++;if(y[4]>0)r[1]++;r[2]+=y[6]||0}
     if(x.battle?.starPlayer?.tag===p.tag)S.stjerne++;S.sek+=x.battle?.duration||0;
     S.raekke=y[4]>0?S.raekke+1:0;S.bedst=Math.max(S.bedst,S.raekke);
   }
+  // pr. dag og pr. time på døgnet, begge efter dansk tid
   S.fra=[S.fra,k.at(-1)?.[0]].filter(Boolean).sort()[0]; // den første dag, vi har en kamp fra
   const h=[...(gammel?.h||[]).filter(x=>x[0]!==dag),[dag,p.trophies]].slice(-120);
   return {opdateret:nu.toISOString(),g,n:p.name,i:p.icon?.id,t:p.trophies,top:p.highestTrophies,lv:p.expLevel,v3:p['3vs3Victories'],vs:p.soloVictories,vd:p.duoVictories,b,k,h,s:S};
@@ -321,16 +349,17 @@ async function main(){
   if(!NOEGLE){await status({noegle:false});await sig('Der er ingen nøgle endnu. Læg den ind som BRAWL_API_KEY under Settings, Secrets and variables, Actions.');return}
   const proev=async(navn,f)=>{try{await f();log.push(navn+' er hentet')}catch(e){if(e instanceof NoegleFejl)throw e;log.push(`${navn} blev ikke hentet: ${e.message}`)}};
   try{
-    await proev('Klubben',async()=>{const f=path.join(LIVE,'klub.json'),g=await laes(f),k=await api('/clubs/'+kode(KLUB)),r=await api(`/rankings/${LAND}/clubs?limit=200`).catch(()=>null);await skriv(f,lavKlub(k,r,g,new Date(),await laes(path.join(HER,'../data/klub.json'))))});
-    await proev('Banerne',async()=>{const r=lavRotation(await api('/events/rotation'));if(!r.baner.length)throw Error('ingen baner i svaret');await skriv(path.join(LIVE,'rotation.json'),r)});
+    await proev('Klubben',async()=>{const f=path.join(LIVE,'klub.json'),g=await laes(f),k=await api('/clubs/'+kode(KLUB)),r=await api(`/rankings/${LAND}/clubs?limit=200`).catch(()=>null);const K=lavKlub(k,r,g,new Date(),await laes(path.join(HER,'../data/klub.json')));await skriv(f,K);const h=path.join(LIVE,'historik.json');await skriv(h,lavHistorik(K,await laes(h)))});
+    await proev('Banerne',async()=>{const r=lavRotation(await api('/events/rotation'));if(!r.baner.length)throw Error('ingen baner i svaret');await skriv(path.join(LIVE,'rotation.json'),r);const h=path.join(LIVE,'maphist.json');await skriv(h,lavMaphist(r,await laes(h)))});
     await proev('Medlemmernes profiler',async()=>{
       const mappe=path.join(LIVE,'spillere'),M=(await laes(path.join(LIVE,'klub.json')))?.medlemmer||[];let ok=0;
-      for(const m of M)try{
+      const akt={};for(const m of M)try{
         const f=path.join(mappe,m.g+'.json'),p=await api('/players/'+kode(m.g)),l=await api(`/players/${kode(m.g)}/battlelog`).catch(()=>null);
-        if(p){await skriv(f,lavSpiller(p,l,await laes(f)));ok++}
+        if(p){const x=lavSpiller(p,l,await laes(f));await skriv(f,x);ok++;const uge=Date.now()-7*864e5;akt[m.g]=[x.k[0]?.[0]||null,Object.entries(x.s.dg||{}).filter(([d])=>Date.parse(d)>uge).reduce((a,[,r])=>a+r[0],0),x.s.bedst,x.s.stjerne,x.s.a[0],x.s.a[1]]}
       }catch(e){if(e instanceof NoegleFejl)throw e;log.push(`${m.n}: ${e.message}`)}
       // den, der har forladt klubben, får ikke længere sin fil gemt her
       const med=new Set(M.map(m=>m.g+'.json'));if(ok)for(const x of await fs.readdir(mappe).catch(()=>[]))if(!med.has(x))await fs.unlink(path.join(mappe,x));
+      if(ok)await skriv(path.join(LIVE,'aktiv.json'),akt);
       log.push(`Profiler: ${ok} af ${M.length}`);
     });
     await proev('Kampene',async()=>{
