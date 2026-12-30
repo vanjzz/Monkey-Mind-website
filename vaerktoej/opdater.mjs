@@ -5,6 +5,7 @@
 //   rotation.json  de baner, der er åbne nu og bagefter
 //   meta.json      vores egne win rates fra Ranked-kampe i Legendary og op
 //   maps.json      de bedste brawlers og combos på hvert map, både fra Ranked og trofækampe
+//   spillere/      én fil pr. medlem: trofæer, brawlers, de seneste kampe og trofæer dag for dag (til Min profil)
 //   status.json    om nøglen virker
 //
 // Kampene selv gemmes i .tilstand/ (GitHubs cache), ikke i repoet.
@@ -84,6 +85,25 @@ export function lavKlub(k,rang,gammel,nu=new Date(),grund=null){
   uge={...uge,t:{...tag(medlemmer),...uge.t}}; // nye medlemmer starter fra det, de kom med
   const i=rang?.items?.findIndex(x=>x.tag===k.tag)??-1;
   return {opdateret:nu.toISOString(),navn:k.name,tag:k.tag.replace('#',''),trofaeer:k.trophies,krav:k.requiredTrophies,type:k.type,plads:i>=0?rang.items[i].rank:null,medlemmer,uge,vindere};
+}
+
+/* ---------- hvert medlem, til Min profil ---------- */
+// Dagens dato i Danmark
+const dagDK=nu=>new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Copenhagen',year:'numeric',month:'2-digit',day:'2-digit'}).format(nu);
+export function lavSpiller(p,log,gammel,nu=new Date()){
+  if(!p?.tag||!Array.isArray(p.brawlers))throw Error('spilleren kom tom tilbage');
+  const g=p.tag.replace('#',''),dag=dagDK(nu),L=x=>x?.length||0;
+  // [brawler, power, trofæer, højeste, gadgets, star powers, gears, hypercharge]
+  const b=p.brawlers.map(x=>[x.id,x.power,x.trophies,x.highestTrophies,L(x.gadgets),L(x.starPowers),L(x.gears),L(x.hyperCharges)]).sort((a,c)=>c[2]-a[2]);
+  // [tid, gamemode, map, brawler, resultat (1 vundet, 0 uafgjort, -1 tabt), placering, trofæer op eller ned]
+  const k=(log?.items||[]).map(x=>{
+    const c=x.battle,mig=[...(c?.teams||[]).flat(),...(c?.players||[])].find(s=>s?.tag===p.tag);
+    const br=mig?.brawler?.id||mig?.brawlers?.[0]?.id;if(!c||!br)return null;
+    const hold=c.teams?.length||0,r=c.result?{victory:1,draw:0,defeat:-1}[c.result]??0:c.rank?(c.rank<=(hold?Math.ceil(hold/2):4)?1:-1):0;
+    return [iso(x.battleTime),x.event?.mode||c.mode||'',x.event?.id||0,br,r,c.rank||0,/anked$/.test(c.type||'')&&c.type!=='ranked'?null:c.trophyChange??null];
+  }).filter(Boolean);
+  const h=[...(gammel?.h||[]).filter(x=>x[0]!==dag),[dag,p.trophies]].slice(-120);
+  return {opdateret:nu.toISOString(),g,n:p.name,i:p.icon?.id,t:p.trophies,top:p.highestTrophies,lv:p.expLevel,v3:p['3vs3Victories'],vs:p.soloVictories,vd:p.duoVictories,b,k,h};
 }
 
 /* ---------- baner lige nu ---------- */
@@ -294,6 +314,16 @@ async function main(){
   try{
     await proev('Klubben',async()=>{const f=path.join(LIVE,'klub.json'),g=await laes(f),k=await api('/clubs/'+kode(KLUB)),r=await api(`/rankings/${LAND}/clubs?limit=200`).catch(()=>null);await skriv(f,lavKlub(k,r,g,new Date(),await laes(path.join(HER,'../data/klub.json'))))});
     await proev('Banerne',async()=>{const r=lavRotation(await api('/events/rotation'));if(!r.baner.length)throw Error('ingen baner i svaret');await skriv(path.join(LIVE,'rotation.json'),r)});
+    await proev('Medlemmernes profiler',async()=>{
+      const mappe=path.join(LIVE,'spillere'),M=(await laes(path.join(LIVE,'klub.json')))?.medlemmer||[];let ok=0;
+      for(const m of M)try{
+        const f=path.join(mappe,m.g+'.json'),p=await api('/players/'+kode(m.g)),l=await api(`/players/${kode(m.g)}/battlelog`).catch(()=>null);
+        if(p){await skriv(f,lavSpiller(p,l,await laes(f)));ok++}
+      }catch(e){if(e instanceof NoegleFejl)throw e;log.push(`${m.n}: ${e.message}`)}
+      // den, der har forladt klubben, får ikke længere sin fil gemt her
+      const med=new Set(M.map(m=>m.g+'.json'));if(ok)for(const x of await fs.readdir(mappe).catch(()=>[]))if(!med.has(x))await fs.unlink(path.join(mappe,x));
+      log.push(`Profiler: ${ok} af ${M.length}`);
+    });
     await proev('Kampene',async()=>{
       const f=path.join(LIVE,'meta.json'),g=await laes(f),[m,M]=await kampe(log);
       const nK=Object.values(M?.maps||{});if(nK.length)log.push(`Maps med tal: ${nK.length}, og ${nK.filter(x=>x.d.length).length} af dem har combos`);
