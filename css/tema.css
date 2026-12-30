@@ -8,27 +8,27 @@
 [data-tema=sort]{--v1:url(../img/tema/sort-1.webp);--v2:none;--slor:0%}
 [data-tema=dag]{--v1:url(../img/tema/dag-1.webp);--v2:url(../img/tema/dag-2.webp);--slor:6%}
 :root{--rul:0}
-.jungle{height:100vh;height:100lvh;background:var(--nat2)}
-.jungle>*{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;margin:0;border-radius:0!important;box-shadow:none!important;opacity:1!important;animation:none!important;display:block!important}
-.jungle .l1,.jungle .l2{background:var(--v1) 50% 100%/cover no-repeat}
-.jungle .l2{background-image:var(--v2);transform:translateY(calc(var(--rul)*46px)) scale(calc(1 + var(--rul)*.05));transform-origin:50% 100%}
+html:not(.klassisk) .jungle{height:100vh;height:100lvh;background:var(--nat2)}
+html:not(.klassisk) .jungle>*{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;margin:0;border-radius:0!important;box-shadow:none!important;opacity:1!important;animation:none!important;display:block!important}
+html:not(.klassisk) .jungle .l1,html:not(.klassisk) .jungle .l2{background:var(--v1) 50% 100%/cover no-repeat}
+html:not(.klassisk) .jungle .l2{background-image:var(--v2);transform:translateY(calc(var(--rul)*46px)) scale(calc(1 + var(--rul)*.05));transform-origin:50% 100%}
 /* sløret gør teksten læselig: let på forsiden, tættere når man ruller ned eller er på en anden side */
-.jungle b{background:linear-gradient(90deg,color-mix(in srgb,var(--nat2) 72%,transparent),transparent 58%),linear-gradient(color-mix(in srgb,var(--nat2) var(--slor),transparent),color-mix(in srgb,var(--nat2) calc(var(--slor) + 18%),transparent))}
-.jungle::after{content:"";position:absolute;inset:0;background:var(--nat2);opacity:calc(var(--rul)*.62)}
-body:not([data-side=""]) .jungle::after{opacity:calc(.52 + var(--rul)*.2)}
-[data-tema=sort] .jungle::after{opacity:0!important}
-[data-tema=dag] body:not([data-side=""]) .jungle::after{opacity:calc(.46 + var(--rul)*.26)}
-.aabner .jungle b,.aabner .jungle::after{opacity:.12!important}
-body::before{opacity:.5;z-index:-1;mix-blend-mode:screen;background:
+html:not(.klassisk) .jungle b{background:linear-gradient(90deg,color-mix(in srgb,var(--nat2) 72%,transparent),transparent 58%),linear-gradient(color-mix(in srgb,var(--nat2) var(--slor),transparent),color-mix(in srgb,var(--nat2) calc(var(--slor) + 18%),transparent))}
+html:not(.klassisk) .jungle::after{content:"";position:absolute;inset:0;background:var(--nat2);opacity:calc(var(--rul)*.62)}
+html:not(.klassisk) body:not([data-side=""]) .jungle::after{opacity:calc(.52 + var(--rul)*.2)}
+html:not(.klassisk)[data-tema=sort] .jungle::after{opacity:0!important}
+html:not(.klassisk)[data-tema=dag] body:not([data-side=""]) .jungle::after{opacity:calc(.46 + var(--rul)*.26)}
+.aabner:not(.klassisk) .jungle b,.aabner:not(.klassisk) .jungle::after{opacity:.12!important}
+html:not(.klassisk) body::before{opacity:.5;z-index:-1;mix-blend-mode:screen;background:
   radial-gradient(1100px 760px at 86% -8%,color-mix(in oklab,var(--lys) 34%,transparent),transparent 68%),
   radial-gradient(900px 760px at -10% 60%,color-mix(in oklab,var(--lys) 20%,transparent),transparent 70%)}
-.jungle{z-index:-2}
-[data-tema=dag] body::before,[data-tema=sort] body::before,.uneon body::before{display:none}
+html:not(.klassisk) .jungle{z-index:-2}
+html:not(.klassisk)[data-tema=dag] body::before,html:not(.klassisk)[data-tema=sort] body::before,.uneon body::before{display:none}
 .scene .under{color:var(--tekst);text-shadow:0 1px 10px var(--nat2)}
 
 /* --- topbaren ------------------------------------------------------------- */
-.top{height:92px;--bar:color-mix(in srgb,var(--nat2) 84%,transparent);background:var(--bar)}
-[data-tema=lava] .top{background:linear-gradient(#0d0203f2,#260706f2 60%,#4a0f06f5)}
+.top{height:98px;border-bottom:2px solid color-mix(in srgb,var(--lys) 38%,transparent);--bar:color-mix(in srgb,var(--nat2) 84%,transparent);background:var(--bar)}
+[data-tema=lava] .top{background:linear-gradient(#5a1206f5,#260706f2 45%,#0d0203f2)}
 [data-tema=jungle] .top{background:linear-gradient(#02100ff2,#06251ff0)}
 [data-tema=neonby] .top{background:linear-gradient(#0a0320f5,#1a0840f0)}
 [data-tema=dybhav] .top{background:linear-gradient(#031338f2,#0a4a8ae6)}
@@ -45,8 +45,8 @@ body::before{opacity:.5;z-index:-1;mix-blend-mode:screen;background:
 .lian a:hover svg{transform:translateY(-3px) scale(1.08)}
 .lian a>span{position:relative;z-index:1;white-space:nowrap}
 .lian a[aria-current]{text-shadow:0 0 12px var(--lys)}
-.kabel{top:-20px;height:60px;filter:none}
-.abe{width:43px;height:49.7px;margin-left:-22px;z-index:2}
+.kabel{display:none;top:-20px;height:96px;filter:none}
+.abe{width:41px;height:47.4px;margin-left:-21px;z-index:2}
 
 /* Lyspletten under det punkt, man er på: et neonrør med lys omkring sig og en stråle opad */
 .plet{position:absolute;left:0;bottom:9px;width:62px;height:4px;margin-left:-31px;border-radius:4px;transform:translateX(var(--plet,0));transition:transform .62s cubic-bezier(.65,0,.35,1),opacity .2s;pointer-events:none;
@@ -62,7 +62,7 @@ body::before{opacity:.5;z-index:-1;mix-blend-mode:screen;background:
 #mig .spbillede{width:42px;border-radius:50%;font-size:18px}
 #mig.har{border-color:var(--guld)}
 
-main{padding-top:52px}
+main{padding-top:36px}
 
 /* --- neon slået fra ---------------------------------------------------------- */
 .uneon *,.uneon *::before,.uneon *::after{text-shadow:none!important}
@@ -207,11 +207,13 @@ html:has(#aabning[open]:not(.ud)) :is(.top,main,.bund){visibility:hidden}
   main{padding-top:20px}
   .top{height:calc(72px + env(safe-area-inset-top,0px));margin-bottom:22px}
   .hjemlink{font-size:21px}
-  .lian{height:calc(80px + var(--bund));gap:0;background:linear-gradient(color-mix(in srgb,var(--nat2) 88%,transparent),var(--nat2))}
-  [data-tema=lava] .lian{background:linear-gradient(#3a0c06f2,#120303)}
+  .top{border-bottom:0}.kabel{display:block}
+  .lian{height:calc(84px + var(--bund));gap:0;background:linear-gradient(color-mix(in srgb,var(--nat2) 88%,transparent),var(--nat2))}
+  [data-tema=lava] .lian{background:linear-gradient(#5a1206f5,#1a0504 50%,#120303)}
+  [data-tema=lava] .top{background:linear-gradient(#0d0203f2,#260706f2 60%,#4a0f06f5)}
   .lian a{width:auto;font-size:11.2px;padding-bottom:15px}
   .lian a svg{width:24px;height:24px;margin-bottom:5px}
-  .abe{width:38px;height:44px;margin-left:-19.5px}
+  .abe{width:36px;height:41.6px;margin-left:-18.5px}
   .plet{bottom:calc(6px + var(--bund));width:40px;margin-left:-20px}
   .plet::before{height:58px;left:-9px;right:-9px}
   .valgknap{gap:7px}.valgknap>button,.valgknap>a{width:44px;min-width:44px;height:44px}
@@ -231,3 +233,12 @@ html:has(#aabning[open]:not(.ud)) :is(.top,main,.bund){visibility:hidden}
 }
 @media print{#kant,.jungle{display:none}}
 .uneon input[type=range]::-webkit-slider-thumb{box-shadow:none!important}
+
+/* --- de gamle udgaver: palmeblade og et enkelt lysende kabel ---------------------------------- */
+.klassisk .top{background:color-mix(in srgb,var(--nat2) 78%,transparent)!important;border-bottom:0}
+.klassisk .scene .under{color:var(--svag);text-shadow:none}
+.ogamle{margin-top:20px}
+.ogamle .temaer .temakort{display:block;height:auto;padding:12px 14px 11px;background:radial-gradient(120% 110% at 100% 0,color-mix(in oklab,var(--aksent) 42%,transparent),transparent 62%),linear-gradient(var(--nat),var(--nat2))}
+.ogamle .temakort>span:last-child{display:block;padding:0;background:none;color:var(--tekst);text-shadow:none;font:500 16px/1.3 Rubik,sans-serif}
+.ogamle .temakort>.mini{display:grid;padding:0;background:none}
+@media (max-width:760px){.klassisk .top{background:none!important}.klassisk .lian{background:linear-gradient(color-mix(in srgb,var(--nat2) 92%,transparent),var(--nat2))!important}}

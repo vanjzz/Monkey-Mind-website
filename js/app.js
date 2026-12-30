@@ -1,14 +1,14 @@
-import {SKILT,ABE,LOEBER,MEDALJE,MENU,MODES} from './tegn.js?v=11';
-import {startTema,temaSkift,tegnReb} from './tema.js?v=11';
-import {rens,gyldigt,pak,forslag,naerPrestige,opgrader} from './profil.js?v=11';
-import {TABEL,TRIN,trin,gevinst,kampe,nulpunkt,loft} from './push.js?v=11';
+import {SKILT,BLAD,ABE,LOEBER,MEDALJE,MENU,MODES} from './tegn.js?v=12';
+import {startTema,temaSkift,saetAbe,linjeHoejde} from './tema.js?v=12';
+import {rens,gyldigt,pak,forslag,naerPrestige,opgrader} from './profil.js?v=12';
+import {TABEL,TRIN,trin,gevinst,kampe,nulpunkt,loft} from './push.js?v=12';
 
 /* ---------- valg, der huskes ---------- */
 const gem=(k,v)=>{try{localStorage.setItem('mm_'+k,v)}catch{}};
 const hent=k=>{try{return localStorage.getItem('mm_'+k)}catch{return null}};
 // Hver tekst står på begge sprog: tt(dansk, engelsk). Skifter man sprog, hentes siden igen.
 const EN=hent('sprog')==='en',tt=(da,en)=>EN?en:da;
-const E=EN?await import('./en.js?v=11'):null;
+const E=EN?await import('./en.js?v=12'):null;
 
 /* ---------- små hjælpere ---------- */
 const $=(s,r=document)=>r.querySelector(s);
@@ -603,10 +603,10 @@ const menu=$('#menu');
 menu.innerHTML=`<canvas class="kabel" aria-hidden="true"></canvas><i class="plet" aria-hidden="true"></i>${ABE}${MENU.map(([h,n,i])=>`<a href="#/${h}" data-side="${h}">${i}<span>${EN?E.EN_MENU[h]||n:n}</span></a>`).join('')}`;
 const abe=$('.abe',menu),kabel=$('.kabel',menu),A={x:null,fra:0,til:0,t0:0,fart:0,v:0,w:0,sidst:0,id:0};
 function haeng(x,v){
-  const W=innerWidth,X=menu.getBoundingClientRect().left+x,dyk=8;
+  const W=innerWidth,X=menu.getBoundingClientRect().left+x,dyk=4;
   kabel.style.left=x-X+'px';kabel.style.width=W+'px';
-  tegnReb(kabel,X,W,dyk);
-  abe.style.transform=`translate(${x}px,${dyk-3}px) rotate(${v}rad)`;
+  saetAbe(X,dyk);
+  abe.style.transform=`translate(${x}px,${linjeHoejde()+dyk-5}px) rotate(${v}rad)`;
 }
 // Aben er et pendul: når han rykker til en ny fane, svinger kroppen efter hånden.
 function sving(nu){
@@ -669,8 +669,14 @@ indhold.addEventListener('keydown',e=>{
   const L=$$('[role=tab]',f.parentNode),n=L[(L.indexOf(f)+(e.key==='ArrowRight'?1:-1)+L.length)%L.length];n.focus();n.click();e.preventDefault();
 });
 
-$('#jungle').innerHTML='<i class="l1"></i><canvas></canvas><i class="l2"></i><b></b>';
-startTema($('#kant'),$('#jungle canvas'));
+const klassisk=()=>document.documentElement.classList.contains('klassisk'),livet=document.createElement('canvas');
+// De gamle udgaver har palmeblade og ildfluer, de nye har landskaber
+const lavBaggrund=()=>{
+  const J=$('#jungle');
+  if(klassisk())J.innerHTML=BLAD.repeat(4)+Array.from({length:18},()=>`<i style="--x:${(Math.random()*100).toFixed(1)}%;--y:${(Math.random()*96).toFixed(1)}%;--s:${(2+Math.random()*3).toFixed(1)}px;--t:${(6+Math.random()*9).toFixed(1)}s;--d:${(-Math.random()*15).toFixed(1)}s"></i>`).join('');
+  else{J.innerHTML='<i class="l1"></i><i class="l2"></i><b></b>';J.firstChild.after(livet)}
+};
+lavBaggrund();startTema($('#kant'),livet,kabel);
 const apiKilde=()=>{if(D.rot.length||D.meta.egne)$$('.apikilde').forEach(x=>x.textContent=tt('Brawl Stars’ officielle API, ','Brawl Stars’ official API, '))};
 addEventListener('resize',()=>{const a=$('[aria-current]',menu);if(a)flytAbe(a.dataset.side,true)});
 document.fonts?.ready.then(()=>{const a=$('[aria-current]',menu);if(a)flytAbe(a.dataset.side,true)});
@@ -682,7 +688,7 @@ const flueben='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5L10 1
 // Hent siden igen på det samme sted, så alle tekster skifter
 const igen=()=>{try{sessionStorage.setItem('mm_pos',scrollY)}catch{}location.reload()};
 const temaNu=()=>rod.dataset.tema||'jungle';
-const saetTema=id=>{rod.dataset.tema=id;gem('tema',id);$('meta[name=theme-color]').content=getComputedStyle(rod).getPropertyValue('--nat').trim();temaSkift()};
+const saetTema=(id,gammel=false)=>{rod.dataset.tema=id;gem('tema',id);if(gammel!==klassisk()){rod.classList.toggle('klassisk',gammel);gem('klassisk',gammel?'1':'0');lavBaggrund()}$('meta[name=theme-color]').content=getComputedStyle(rod).getPropertyValue('--nat').trim();temaSkift();haeng(A.x??0,0)};
 const valgRaekke=(navn,liste,nu)=>`<div class="valgrk" role="radiogroup">${liste.map(([v,t,l])=>`<label><input type="radio" name="${navn}" value="${v}"${v===nu?' checked':''}><span${l?` lang="${l}"`:''}>${t}</span></label>`).join('')}</div>`;
 const SPROG=[['da','Dansk','da'],['en','English','en']],sprogNu=EN?'en':'da';
 rod.lang=sprogNu;
@@ -757,7 +763,8 @@ visProfilknap();
 
 gear.addEventListener('click',()=>{
   panelet.innerHTML=`<form method="dialog"><header><h2 id="indt">${tt('Indstillinger','Settings')}</h2><button class="luk" aria-label="${tt('Luk','Close')}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6L18 18M18 6L6 18"/></svg></button></header>
-  <fieldset><legend>${tt('Vælg din verden','Choose your world')}</legend><div class="temaer">${TEMAER.map(([id,n])=>`<label class="temakort" data-tema="${id}" style="background-image:url(img/tema/${id}-lille.webp)"><input type="radio" name="tema" value="${id}"${id===temaNu()?' checked':''}><span>${n}</span></label>`).join('')}</div></fieldset>
+  <fieldset><legend>${tt('Vælg din verden','Choose your world')}</legend><div class="temaer">${TEMAER.map(([id,n])=>`<label class="temakort" data-tema="${id}" style="background-image:url(img/tema/${id}-lille.webp)"><input type="radio" name="tema" value="${id}"${id===temaNu()&&!klassisk()?' checked':''}><span>${n}</span></label>`).join('')}</div>
+  <details class="rest ogamle"${klassisk()?' open':''}><summary>${tt('De gamle udseender','The old looks')}</summary><div class="temaer">${TEMAER.map(([id,n])=>`<label class="temakort" data-tema="${id}"><input type="radio" name="tema" value="${id}" data-gammel${id===temaNu()&&klassisk()?' checked':''}><span class="mini" aria-hidden="true"><i></i><i></i><i></i></span><span>${n}</span></label>`).join('')}</div></details></fieldset>
   <fieldset class="kontakt"><legend>${tt('Lys og bevægelse','Light and motion')}</legend>
   <label class="taend-knap"><input type="checkbox" name="neon"${rod.classList.contains('uneon')?'':' checked'}><span>${tt('Neonlys','Neon light')}<small>${tt('Slå det fra, hvis teksten gløder for meget','Turn it off if the text glows too much')}</small></span></label>
   <label class="taend-knap"><input type="checkbox" name="ro"${roligt.matches?'':' checked'}${mindre.matches?' disabled':''}><span>${tt('Levende baggrund','Living background')}<small>${mindre.matches?tt('Slået fra i din telefon eller computer','Turned off on your phone or computer'):tt('Lava, regn, bobler og andre animationer','Lava, rain, bubbles and other animations')}</small></span></label>
@@ -772,7 +779,7 @@ gear.addEventListener('click',()=>{
 panelet.addEventListener('click',e=>{if(e.target===panelet)panelet.close()});
 panelet.addEventListener('change',e=>{
   const{name,value,checked}=e.target;
-  if(name==='tema')saetTema(value);
+  if(name==='tema')saetTema(value,'gammel' in e.target.dataset);
   else if(name==='sprog')skiftSprog(value);
   else if(name==='beskriv'){gem('beskriv',value);igen()}
   else if(name==='ro'){gem('ro',checked?'0':'1');rod.classList.toggle('rolig',!checked);temaSkift()}
