@@ -31,7 +31,7 @@
 try{var r=document.documentElement,g=function(k){return localStorage.getItem('mm_'+k)};r.dataset.tema=g('tema')||'jungle';if(g('sprog')==='en')r.lang='en';if(g('ro')==='1')r.classList.add('rolig');if(g('neon')==='0')r.classList.add('uneon');if(g('aabning')!=='0'&&!sessionStorage.getItem('mm_set')&&/^(#\/?)?$/.test(location.hash)){r.classList.add('aabner');setTimeout(function(){if(!document.querySelector('#aabning[open]'))r.classList.remove('aabner')},5000)}}catch(e){}
 </script>
 <link rel="stylesheet" href="css/style.css?v=11">
-<link rel="stylesheet" href="css/tema.css?v=11">
+<link rel="stylesheet" href="css/tema.css?v=11a">
 </head>
 <body>
 <a class="spring" href="#indhold" onclick="document.getElementById('indhold').focus();return false">Spring til indhold</a>

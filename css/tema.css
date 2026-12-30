@@ -43,7 +43,7 @@ body::before{opacity:.5;z-index:-1;mix-blend-mode:screen;background:
 .lian a{padding-bottom:15px;border-radius:0;width:86px}
 .lian a svg{margin-bottom:8px;width:28px;height:28px;transition:transform .2s cubic-bezier(.3,1.6,.5,1),stroke .2s,opacity .18s}
 .lian a:hover svg{transform:translateY(-3px) scale(1.08)}
-.lian a>span{position:relative;z-index:1}
+.lian a>span{position:relative;z-index:1;white-space:nowrap}
 .lian a[aria-current]{text-shadow:0 0 12px var(--lys)}
 .kabel{top:-20px;height:60px;filter:none}
 .abe{width:43px;height:49.7px;margin-left:-22px;z-index:2}
