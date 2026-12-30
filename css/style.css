@@ -36,6 +36,12 @@
 [data-tema=dybhav]{color-scheme:dark;--nat:#04193f;--nat2:#020a20;--loev:#0a2c63;--loev2:#184688;--ror:#2f69bd;--blad:#08366f;--hvid:#fff;--tekst:#edf5ff;--svag:#a9c5ee;--aksent:#2fe0ff;--guld:#ffc93c;--cyan:#7df0ff;--op:#5cf2c4;--ned:#ff7f8a}
 [data-tema=lava]{color-scheme:dark;--nat:#2a0a09;--nat2:#120303;--loev:#48130e;--loev2:#702319;--ror:#a03e2c;--blad:#5a160c;--hvid:#fff;--tekst:#fff3ec;--svag:#ecbcab;--aksent:#ff8f3d;--guld:#ffc93c;--cyan:#ffd98a;--op:#a4ec6a;--ned:#ff8f8f}
 [data-tema=sort]{color-scheme:dark;--nat:#000;--nat2:#000;--loev:#141414;--loev2:#2a2a2a;--ror:#505050;--blad:#181818;--hvid:#fff;--tekst:#f4f4f4;--svag:#b2b2b2;--aksent:#ffc93c;--guld:#ffc93c;--cyan:#2fe0ff;--op:#5cf29a;--ned:#ff7a80}
+[data-tema=sne]{color-scheme:dark;--nat:#12233d;--nat2:#081425;--loev:#1c3558;--loev2:#335480;--ror:#5b83b8;--blad:#1f3d63;--hvid:#fff;--tekst:#f2f7ff;--svag:#c0d3ea;--aksent:#9fdcff;--guld:#ffc93c;--cyan:#9fe8ff;--op:#7af0bd;--ned:#ff9aa2}
+[data-tema=jul]{color-scheme:dark;--nat:#0c1c30;--nat2:#050d1b;--loev:#3a0f1a;--loev2:#6a2231;--ror:#9c4152;--blad:#123c26;--hvid:#fff;--tekst:#fff6ee;--svag:#e6c6c0;--aksent:#ffcf5a;--guld:#ffcf5a;--cyan:#9fe8ff;--op:#6fe89a;--ned:#ff9a94}
+[data-tema=halloween]{color-scheme:dark;--nat:#1a0d2a;--nat2:#0b0514;--loev:#2c1742;--loev2:#4c2c69;--ror:#7a4da0;--blad:#2a1540;--hvid:#fff;--tekst:#fbf2ff;--svag:#d0b8e2;--aksent:#ff9a2e;--guld:#ffb43c;--cyan:#c6a2ff;--op:#a4ec6a;--ned:#ff8f8f}
+[data-tema=oerken]{color-scheme:dark;--nat:#3a1a10;--nat2:#1d0b07;--loev:#54291a;--loev2:#84452c;--ror:#b86a42;--blad:#6a3018;--hvid:#fff;--tekst:#fff5ea;--svag:#efcfb4;--aksent:#ffb054;--guld:#ffc93c;--cyan:#8fe6e0;--op:#b6ec7a;--ned:#ff9c90}
+[data-tema=rummet]{color-scheme:dark;--nat:#120b2c;--nat2:#06040f;--loev:#211548;--loev2:#3d2a78;--ror:#6a50b8;--blad:#24104c;--hvid:#fff;--tekst:#f4f0ff;--svag:#c0b4e6;--aksent:#b59aff;--guld:#ffc93c;--cyan:#6fd6ff;--op:#6df0c0;--ned:#ff8fa2}
+[data-tema=paaske]{color-scheme:light;--nat:#eaf7df;--nat2:#e2f3d6;--loev:#fdfffa;--loev2:#cfe4bf;--ror:#93b47c;--blad:#8cc47a;--hvid:#16301a;--tekst:#1f3b22;--svag:#476247;--aksent:#e0559a;--guld:#a86200;--cyan:#00719c;--op:#08773f;--ned:#c02537}
 [data-tema=dag]{color-scheme:light;--nat:#e4f5e6;--nat2:#cdead4;--loev:#fbfffb;--loev2:#c3dfcb;--ror:#86b39a;--blad:#7cc08f;--hvid:#06251c;--tekst:#12362b;--svag:#3f6354;--aksent:#f0930a;--guld:#a86200;--cyan:#00719c;--op:#08773f;--ned:#c02537}
 
 *,*::before,*::after{box-sizing:border-box}
@@ -815,17 +821,17 @@ section.blok{margin-top:76px}
 .ur p{border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--guld) 16%,transparent),transparent)}
 
 /* --- lyst tema: mindre glød, så teksten står skarpt ---------------------------------------------------- */
-[data-tema=dag] :is(h1,h2,h3){text-shadow:none}
-[data-tema=dag] h1{color:color-mix(in oklab,var(--lys) 34%,var(--hvid))}
-[data-tema=dag] .hylde h3{color:#08110f}
-[data-tema=dag] .jungle i{display:none}
-[data-tema=dag] .top{box-shadow:0 1px 0 var(--loev2)}
-[data-tema=dag] .facit .stort,[data-tema=dag] .tavle h3{text-shadow:none}
-[data-tema=dag] :is(.jungle svg){filter:none!important;opacity:.4}
-[data-tema=dag] #indstil,[data-tema=dag] #sprog{box-shadow:0 0 50px #0003}
+:is([data-tema=dag],[data-tema=paaske]) :is(h1,h2,h3){text-shadow:none}
+:is([data-tema=dag],[data-tema=paaske]) h1{color:color-mix(in oklab,var(--lys) 34%,var(--hvid))}
+:is([data-tema=dag],[data-tema=paaske]) .hylde h3{color:#08110f}
+:is([data-tema=dag],[data-tema=paaske]) .jungle i{display:none}
+:is([data-tema=dag],[data-tema=paaske]) .top{box-shadow:0 1px 0 var(--loev2)}
+:is([data-tema=dag],[data-tema=paaske]) .facit .stort,:is([data-tema=dag],[data-tema=paaske]) .tavle h3{text-shadow:none}
+:is([data-tema=dag],[data-tema=paaske]) :is(.jungle svg){filter:none!important;opacity:.4}
+:is([data-tema=dag],[data-tema=paaske]) #indstil,:is([data-tema=dag],[data-tema=paaske]) #sprog{box-shadow:0 0 50px #0003}
 
-[data-tema=dag] .pro{background:#ffc93c}
-[data-tema=dag] :is(.sejr b,.loeb [class^=p] .tal){color:color-mix(in oklab,var(--f) 30%,var(--hvid))}
+:is([data-tema=dag],[data-tema=paaske]) .pro{background:#ffc93c}
+:is([data-tema=dag],[data-tema=paaske]) :is(.sejr b,.loeb [class^=p] .tal){color:color-mix(in oklab,var(--f) 30%,var(--hvid))}
 
 @media (max-width:1100px){.lian a{width:72px;font-size:13px}.valgknap>button{padding:0 9px}}
 @media (max-width:960px){.hjemlink{font-size:0;gap:0}.lian a{padding-left:0;padding-right:0;font-size:12.5px;white-space:nowrap}}

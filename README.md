@@ -59,3 +59,7 @@ Skrifttyperne Tilt Neon og Rubik er under SIL Open Font License, se `fonts/`.
 
 - `js/tema.js` tegner topbaren og det, der bevæger sig. Landskaberne ligger i `img/tema/` og er tegnet af `vaerktoej/temaer/tegn.py`.
 - `js/profil.js` regner ud, hvad en spiller bør pushe. Tallene kommer fra `data/live/spillere/`.
+
+## De realistiske verdener
+
+Landskaber, snore og aber er lavet i 3D med Blender (`pip install bpy numpy scipy scikit-image pillow`). Kilderne ligger i `vaerktoej/tre/`: `alt.sh` laver billederne, og `ud.py` gør dem klar til `img/verden/`, `img/snor/` og `img/abe/`.

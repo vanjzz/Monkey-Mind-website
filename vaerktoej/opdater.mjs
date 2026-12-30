@@ -110,6 +110,7 @@ export function lavSpiller(p,log,gammel,nu=new Date()){
     if(x.battle?.starPlayer?.tag===p.tag)S.stjerne++;S.sek+=x.battle?.duration||0;
     S.raekke=y[4]>0?S.raekke+1:0;S.bedst=Math.max(S.bedst,S.raekke);
   }
+  S.fra=[S.fra,k.at(-1)?.[0]].filter(Boolean).sort()[0]; // den første dag, vi har en kamp fra
   const h=[...(gammel?.h||[]).filter(x=>x[0]!==dag),[dag,p.trophies]].slice(-120);
   return {opdateret:nu.toISOString(),g,n:p.name,i:p.icon?.id,t:p.trophies,top:p.highestTrophies,lv:p.expLevel,v3:p['3vs3Victories'],vs:p.soloVictories,vd:p.duoVictories,b,k,h,s:S};
 }

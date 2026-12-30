@@ -2,6 +2,7 @@
 // Landskaberne selv er billeder i img/tema/, tegnet af vaerktoej/temaer/tegn.py.
 
 const rod=document.documentElement,T2=Math.PI*2;
+const ny=()=>!rod.classList.contains('klassisk')&&!rod.classList.contains('tegnet');
 const tema=()=>rod.classList.contains('klassisk')?'klassisk':rod.dataset.tema||'jungle';
 const stille=()=>rod.classList.contains('rolig')||matchMedia('(prefers-reduced-motion:reduce)').matches;
 const neon=()=>!rod.classList.contains('uneon');
@@ -119,14 +120,49 @@ function klassisk(x,W,B){ // det gamle kabel
 }
 const KANT={klassisk,lava,jungle,neonby,dybhav,sort,dag};
 
+/* ---------- de realistiske linjer: 3D-billeder af reb, der bliver bøjet efter abens vægt ---------- */
+// Hvert billede er 1400 x 260 punkter og kan gentages. Midten af rebet ligger 68 punkter nede.
+const reb={};
+const hentReb=n=>reb[n]??=(()=>{const i=new Image();i.onload=()=>{
+  // starten kommer med igen bagest, så der ikke er en revne, hvor billedet gentages
+  if(i.naturalWidth===1400){const c=document.createElement('canvas');c.width=1440;c.height=260;const x=c.getContext('2d');x.drawImage(i,0,0);x.drawImage(i,1400,0);i.dobbelt=c}
+  if(stille()&&kantC)billede(4200)};i.src=`img/snor/${n}.webp`;return i})();
+const LYSER=['neonby','jul','halloween','rummet'];
+function snor(x,W,B,t){
+  const T=tema(),i=hentReb(T),g=neon()&&LYSER.includes(T)?hentReb(T+'-gloed'):null;if(!i.complete||!i.naturalWidth)return;
+  const k=W<761?.29:.34,D=6,q=D/k,y=a=>B+bue(a)+Math.sin(t*.8+a/170)*.7;
+  x.save();
+  for(const b of g?.complete&&g.naturalWidth?[g,i]:[i])for(let a=0;a<W;a+=D){
+    const y0=y(a),y1=y(a+D),sx=(a/k)%1400;x.save();x.transform(1,(y1-y0)/D,0,1,a,y0);
+    x.drawImage(b.dobbelt||b,sx,0,q+1.4,260,0,-68*k,(q+1.4)*k,260*k);x.restore();
+  }
+  // ikonerne skal stå frit, så det, der hænger lige bag dem, bliver tonet ned
+  x.globalCompositeOperation='destination-out';
+  for(const[X,Y]of ikoner){const cy=Y-x.canvas.getBoundingClientRect().top,g=x.createRadialGradient(X,cy,9,X,cy,27);g.addColorStop(0,'#000c');g.addColorStop(1,'#0000');x.fillStyle=g;x.fillRect(X-27,Math.max(B+12,cy-27),54,54)}
+  x.restore();
+}
+// Lavaen har sin egen skorpe, der flyder langsomt gennem dråberne
+let skorpe=null;
+function lavaNy(x,W,B,t){
+  lava(x,W,B,t);const i=hentReb('lava-skorpe');if(!i.complete||!i.naturalWidth)return;
+  skorpe??=x.createPattern(i,'repeat');const m=new DOMMatrix().translate(t*7,t*3.4).scale(.42);skorpe.setTransform?.(m);
+  x.save();x.shadowBlur=0;x.globalCompositeOperation='source-atop';x.globalAlpha=.66;x.fillStyle=skorpe;x.fillRect(0,0,W,B+90);
+  // lys kant forneden og mørk foroven giver dybde
+  const g=x.createLinearGradient(0,B-14,0,B+34);g.addColorStop(0,'#1a030066');g.addColorStop(.35,'#ff3a0022');g.addColorStop(1,'#ffd27a88');x.globalAlpha=1;x.fillStyle=g;x.fillRect(0,0,W,B+90);x.restore();
+}
+
 /* ---------- hvor linjen er, og hvad den hænger over ---------- */
 const LINJE={klassisk:3,lava:10,jungle:8,neonby:6,dybhav:7,sort:3,dag:5};
-export const linjeHoejde=()=>LINJE[tema()];
+export const linjeHoejde=()=>ny()?13:LINJE[tema()];
+const tegnKant=(...a)=>ny()?(tema()==='lava'?lavaNy:snor)(...a):KANT[tema()](...a);
 const abe={X:0,dyk:0},telefon=()=>matchMedia('(max-width:760px)').matches;
 export function saetAbe(X,dyk){abe.X=X;abe.dyk=dyk;if(stille()&&kantC)billede(4200)}
-const straek=W=>a=>{const q=a<abe.X?a/Math.max(1,abe.X):(W-a)/Math.max(1,W-abe.X);return abe.dyk*Math.max(0,Math.min(1,q))**2.2};
-let felter=[];
+const straek=W=>a=>{const q=a<abe.X?a/Math.max(1,abe.X):(W-a)/Math.max(1,W-abe.X);const p=Math.max(0,Math.min(1,q));
+  // rebet bøjer mest lige ved hånden, og resten af det giver efter
+  return ny()?abe.dyk*(.38*p**1.6+.62*Math.exp(-(Math.hypot(a-abe.X,9)-9)/74))+3.5*Math.sin(Math.PI*a/W):abe.dyk*p**2.2};
+let felter=[],ikoner=[];
 function findFelter(){
+  ikoner=[...document.querySelectorAll('.lian a>svg')].map(e=>{const r=e.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]});
   felter=[...document.querySelectorAll('.lian a,.hjemlink,.valgknap>*')].map(e=>{const r=e.getBoundingClientRect(),m=r.left+r.width/2,b=e.closest('.lian')?21:r.width/2+4;return[m-b,m+b]});
 }
 const over=a=>felter.some(f=>a>f[0]&&a<f[1]);
@@ -177,21 +213,52 @@ const LIV={
   },
 };
 
+// De nye verdener: bløde, uskarpe partikler, så de passer til billederne
+const prik=(()=>{const M={};return(f,h=.35)=>M[f+h]??=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d'),g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,f);g.addColorStop(h,f+'b0');g.addColorStop(1,f+'00');x.fillStyle=g;x.fillRect(0,0,64,64);return c})()})();
+const fnug=(x,b,X,Y,r,a=1)=>{x.globalAlpha=a;x.drawImage(b,X-r,Y-r,r*2,r*2)};
+const sneFald=n=>(x,W,H,t)=>{
+  while(P.length<Math.min(n,W/6))P.push({x:R(),y:R(),z:.25+R()**2.2,f:R()*T2});const b=prik('#ffffff',.25);
+  for(const p of P){p.y+=(.0016+p.z*.0028);p.x+=Math.sin(t*.5+p.f)*.0004+.0002;if(p.y>1.04){p.y=-.04;p.x=R()}fnug(x,b,((p.x+1)%1)*W,p.y*H,1.6+p.z*5.5,.35+.55*Math.min(1,p.z))}
+};
+const LIV2={
+  lava(x,W,H,t,m){
+    const[s,ox,oy]=m,k=[800*s+ox,232*s+oy];
+    if(neon()){const q=.5+.5*Math.sin(t*1.7)*Math.sin(t*.63),g=x.createRadialGradient(...k,0,...k,300*s);g.addColorStop(0,`rgba(255,120,30,${.10+.20*q})`);g.addColorStop(1,'rgba(255,60,0,0)');x.fillStyle=g;x.fillRect(0,0,W,H)}
+    while(P.length<110)P.push({});const b=prik('#ff8a2a',.18),c=prik('#ffe3a0',.2),ud=Math.sin(t*.37)>.5;
+    P.forEach((p,i)=>{
+      if(!p.l||p.a>p.l){const kr=i<60,v=(R()-.5)*1.2,f=(ud?300:180)*(.4+R()*.7)*s;Object.assign(p,kr?{x:k[0]+(R()-.5)*60*s,y:k[1],vx:Math.sin(v)*f,vy:-Math.cos(v)*f*1.1,g:170*s,l:1.4+R()*1.8,r:1.6+R()*3}:{x:R()*W,y:H+10,vx:(R()-.5)*22,vy:-22-R()*60,g:-3,l:6+R()*7,r:1.2+R()*3.4});p.a=p.n?0:R()*p.l;if(!p.n){p.n=1;p.x+=p.vx*p.a;p.y+=p.vy*p.a+p.g*p.a*p.a/2}}
+      const d=1/30;p.a+=d;p.vy+=p.g*d;p.x+=p.vx*d+Math.sin(t*2+i)*.3;p.y+=p.vy*d;const o=Math.max(0,1-p.a/p.l);fnug(x,b,p.x,p.y,p.r*2,o);fnug(x,c,p.x,p.y,p.r*.9,o);
+    });
+  },
+  jungle(x,W,H,t){while(P.length<54)P.push({x:R(),y:.3+R()*.7,f:R()*T2,s:.4+R()*.8,r:4+R()*7});const b=prik('#d9ff70',.12);for(const p of P)fnug(x,b,(p.x+Math.sin(t*.16*p.s+p.f)*.04)*W,(p.y+Math.sin(t*.23*p.s+p.f*2)*.05)*H,p.r,Math.max(0,Math.sin(t*p.s*1.4+p.f)))},
+  neonby(...a){LIV.neonby(...a)},
+  dybhav(x,W,H,t){while(P.length<60)P.push({x:R(),y:R(),v:.02+R()*.05,r:1.5+R()*6,f:R()*9});for(const p of P){p.y-=p.v/30;if(p.y<-.03){p.y=1.03;p.x=R()}const X=p.x*W+Math.sin(t+p.f)*9,Y=p.y*H,g=x.createRadialGradient(X-p.r*.3,Y-p.r*.4,0,X,Y,p.r);g.addColorStop(0,'#ffffffcc');g.addColorStop(.35,'#c8f6ff22');g.addColorStop(.85,'#c8f6ff30');g.addColorStop(1,'#eaffffaa');x.globalAlpha=.75;x.fillStyle=g;x.beginPath();x.arc(X,Y,p.r,0,T2);x.fill()}},
+  sort(...a){LIV.sort(...a)},dag(...a){LIV.dag(...a)},sne:sneFald(190),jul:sneFald(150),
+  halloween(x,W,H,t){
+    // tåge, der driver langs jorden
+    const b=prik('#8a6fb0',.1);for(let i=0;i<9;i++){const X=((t*(7+i)+i*310)%(W+900))-450;fnug(x,b,X,H*(.80+(i%3)*.08),300+40*(i%4),.13)}
+    x.fillStyle='#08040c';for(let i=0;i<9;i++){const v=34+i*7,X=(t*v+i*260)%(W+300)-150,Y=H*(.12+(i*37%28)/100)+Math.sin(t*1.3+i)*24,s=.5+(i%4)*.22,f=Math.sin(t*(11+i%3)+i*2)*9*s;x.globalAlpha=.9;x.beginPath();x.moveTo(X,Y-3*s);x.quadraticCurveTo(X+10*s,Y-10*s-f,X+26*s,Y-f);x.quadraticCurveTo(X+19*s,Y-1*s-f*.4,X+15*s,Y+5*s-f*.3);x.quadraticCurveTo(X+8*s,Y+1*s,X,Y+7*s);x.quadraticCurveTo(X-8*s,Y+1*s,X-15*s,Y+5*s-f*.3);x.quadraticCurveTo(X-19*s,Y-1*s-f*.4,X-26*s,Y-f);x.quadraticCurveTo(X-10*s,Y-10*s-f,X,Y-3*s);x.fill()}
+  },
+  paaske(x,W,H,t){while(P.length<46)P.push({x:R(),y:R(),z:.5+R(),f:R()*T2});for(const p of P){p.y+=.0011*p.z;p.x+=.0007*p.z+Math.sin(t+p.f)*.0005;if(p.y>1.03||p.x>1.03){p.y=-.03;p.x=R()*1.1-.1}x.save();x.translate(p.x*W,p.y*H);x.rotate(t*.8*p.z+p.f);x.scale(1,.35+.6*Math.abs(Math.sin(t*1.3+p.f)));x.globalAlpha=.85;x.fillStyle=p.f>3?'#ffd3de':'#ffb3c8';x.beginPath();x.ellipse(0,0,5*p.z,3.2*p.z,0,0,T2);x.fill();x.restore()}},
+  oerken(x,W,H,t){const b=prik('#ffcf9a',.1);while(P.length<70)P.push({x:R(),y:.45+R()*.55,z:.4+R(),f:R()*T2});for(const p of P){p.x+=.0011*p.z;if(p.x>1.05)p.x=-.05;fnug(x,b,p.x*W,(p.y+Math.sin(t*.7+p.f)*.01)*H,1.5+p.z*2.4,.5)}for(let i=0;i<5;i++)fnug(x,b,((t*(18+i*5)+i*420)%(W+800))-400,H*(.78+(i%3)*.07),260,.10)},
+  rummet(...a){LIV.sort(...a)},
+};
+
 /* ---------- uret ---------- */
 let kantC,rebC,livC,dryp1=[],dryp2=[],sidst=0,forrige='',nr=0;
 function billede(nu){
   const t=nu/1000,T=tema();
-  if(forrige!==T){P=[];dryp1=[];dryp2=[];forrige=T}
+  const id=T+ny();if(forrige!==id){P=[];dryp1=[];dryp2=[];forrige=id;skorpe=null}
   const W=innerWidth,mobil=telefon();
   if(nr%30===0)findFelter();
   if(mobil){ // telefonen har menuen i bunden: aben hænger i dens overkant, og toppen har sin egen kant
     const B=kantC.parentNode.offsetHeight;if(T==='klassisk')klar(kantC,W,B+84);
-    else if(kantC.getBoundingClientRect().bottom>0){bue=()=>0;spaerret=()=>false;dryp=dryp1;tyk=22;KANT[T](klar(kantC,W,B+84),W,B,t)}
-    bue=straek(W);spaerret=over;dryp=dryp2;tyk=6;KANT[T](klar(rebC,W,96),W,20+LINJE[T],t);
-  }else{bue=straek(W);spaerret=over;dryp=dryp1;tyk=40;KANT[T](klar(kantC,W,kantC.parentNode.offsetHeight+84),W,LINJE[T],t)}
+    else if(kantC.getBoundingClientRect().bottom>0){bue=()=>0;spaerret=()=>false;dryp=dryp1;tyk=22;tegnKant(klar(kantC,W,B+84),W,B-(ny()?8:0),t)}
+    bue=straek(W);spaerret=over;dryp=dryp2;tyk=6;tegnKant(klar(rebC,W,120),W,30+(ny()?4:LINJE[T]-0),t);
+  }else{bue=straek(W);spaerret=over;dryp=dryp1;tyk=40;tegnKant(klar(kantC,W,kantC.parentNode.offsetHeight+84),W,linjeHoejde(),t)}
   if(T==='klassisk'){nr++;return}
   // på de lange sider er baggrunden dæmpet, og der tegner vi den kun hver anden gang
-  if(scrollY<innerHeight*1.2||nr%2===0){const w=livC.clientWidth,h=livC.clientHeight,s=Math.max(w/1600,h/900);LIV[T](klar(livC,w,h,1.25),w,h,t,[s,(w-1600*s)/2,h-900*s])}
+  if(scrollY<innerHeight*1.2||nr%2===0){const w=livC.clientWidth,h=livC.clientHeight,s=Math.max(w/1600,h/900);(ny()?LIV2:LIV)[T](klar(livC,w,h,1.25),w,h,t,[s,(w-1600*s)/2,h-900*s])}
   nr++;
 }
 function tik(nu){

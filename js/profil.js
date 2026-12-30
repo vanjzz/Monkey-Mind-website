@@ -1,5 +1,5 @@
 // Profilen: læser et Brawl Stars-tag og regner ud, hvad man selv bør pushe.
-import {kampe} from './push.js?v=13';
+import {kampe} from './push.js?v=14';
 
 export const rens=s=>s.toUpperCase().replace(/O/g,'0').replace(/[^0-9A-Z]/g,'');
 export const gyldigt=s=>/^[0289PYLQGRJCUV]{3,14}$/.test(s);

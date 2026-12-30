@@ -1,12 +1,25 @@
 /* Temaernes verdener, topbaren, profilen, søgning og åbningsscenen. Læses efter style.css. */
 
 /* --- landskabet bag siden ------------------------------------------------ */
-:root,[data-tema=jungle]{--v1:url(../img/tema/jungle-1.webp);--v2:url(../img/tema/jungle-2.webp);--slor:10%}
-[data-tema=lava]{--v1:url(../img/tema/lava-1.webp);--v2:url(../img/tema/lava-2.webp);--slor:3%}
-[data-tema=neonby]{--v1:url(../img/tema/neonby-1.webp);--v2:url(../img/tema/neonby-2.webp);--slor:14%}
-[data-tema=dybhav]{--v1:url(../img/tema/dybhav-1.webp);--v2:url(../img/tema/dybhav-2.webp);--slor:20%}
-[data-tema=sort]{--v1:url(../img/tema/sort-1.webp);--v2:none;--slor:0%}
-[data-tema=dag]{--v1:url(../img/tema/dag-1.webp);--v2:url(../img/tema/dag-2.webp);--slor:6%}
+:root{--v1:url(../img/verden/jungle.webp);--v2:none;--slor:6%}
+[data-tema=jungle]{--v1:url(../img/verden/jungle.webp);--v2:none;--slor:6%}
+[data-tema=lava]{--v1:url(../img/verden/lava.webp);--v2:none;--slor:0%}
+[data-tema=neonby]{--v1:url(../img/verden/neonby.webp);--v2:none;--slor:16%}
+[data-tema=dybhav]{--v1:url(../img/verden/dybhav.webp);--v2:none;--slor:10%}
+[data-tema=dag]{--v1:url(../img/verden/dag.webp);--v2:none;--slor:4%}
+[data-tema=sne]{--v1:url(../img/verden/sne.webp);--v2:none;--slor:20%}
+[data-tema=jul]{--v1:url(../img/verden/jul.webp);--v2:none;--slor:8%}
+[data-tema=halloween]{--v1:url(../img/verden/halloween.webp);--v2:none;--slor:10%}
+[data-tema=paaske]{--v1:url(../img/verden/paaske.webp);--v2:none;--slor:16%}
+[data-tema=oerken]{--v1:url(../img/verden/oerken.webp);--v2:none;--slor:14%}
+[data-tema=rummet]{--v1:url(../img/verden/rummet.webp);--v2:none;--slor:6%}
+[data-tema=sort]{--v1:url(../img/verden/sort.webp);--v2:none;--slor:0%}
+.tegnet[data-tema=jungle]{--v1:url(../img/tema/jungle-1.webp);--v2:url(../img/tema/jungle-2.webp);--slor:10%}
+.tegnet[data-tema=lava]{--v1:url(../img/tema/lava-1.webp);--v2:url(../img/tema/lava-2.webp);--slor:3%}
+.tegnet[data-tema=neonby]{--v1:url(../img/tema/neonby-1.webp);--v2:url(../img/tema/neonby-2.webp);--slor:14%}
+.tegnet[data-tema=dybhav]{--v1:url(../img/tema/dybhav-1.webp);--v2:url(../img/tema/dybhav-2.webp);--slor:20%}
+.tegnet[data-tema=sort]{--v1:url(../img/tema/sort-1.webp);--v2:none;--slor:0%}
+.tegnet[data-tema=dag]{--v1:url(../img/tema/dag-1.webp);--v2:url(../img/tema/dag-2.webp);--slor:6%}
 :root{--rul:0}
 html:not(.klassisk) .jungle{height:100vh;height:100lvh;background:var(--nat2)}
 html:not(.klassisk) .jungle>*{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;margin:0;border-radius:0!important;box-shadow:none!important;opacity:1!important;animation:none!important;display:block!important}
@@ -17,13 +30,13 @@ html:not(.klassisk) .jungle b{background:linear-gradient(90deg,color-mix(in srgb
 html:not(.klassisk) .jungle::after{content:"";position:absolute;inset:0;background:var(--nat2);opacity:calc(var(--rul)*.62)}
 html:not(.klassisk) body:not([data-side=""]) .jungle::after{opacity:calc(.52 + var(--rul)*.2)}
 html:not(.klassisk)[data-tema=sort] .jungle::after{opacity:0!important}
-html:not(.klassisk)[data-tema=dag] body:not([data-side=""]) .jungle::after{opacity:calc(.46 + var(--rul)*.26)}
+html:not(.klassisk):is([data-tema=dag],[data-tema=paaske]) body:not([data-side=""]) .jungle::after{opacity:calc(.46 + var(--rul)*.26)}
 .aabner:not(.klassisk) .jungle b,.aabner:not(.klassisk) .jungle::after{opacity:.12!important}
 html:not(.klassisk) body::before{opacity:.5;z-index:-1;mix-blend-mode:screen;background:
   radial-gradient(1100px 760px at 86% -8%,color-mix(in oklab,var(--lys) 34%,transparent),transparent 68%),
   radial-gradient(900px 760px at -10% 60%,color-mix(in oklab,var(--lys) 20%,transparent),transparent 70%)}
 html:not(.klassisk) .jungle{z-index:-2}
-html:not(.klassisk)[data-tema=dag] body::before,html:not(.klassisk)[data-tema=sort] body::before,.uneon body::before{display:none}
+html:not(.klassisk):is([data-tema=dag],[data-tema=paaske]) body::before,html:not(.klassisk)[data-tema=sort] body::before,.uneon body::before{display:none}
 .scene .under{color:var(--tekst);text-shadow:0 1px 10px var(--nat2)}
 
 /* --- topbaren ------------------------------------------------------------- */
@@ -33,7 +46,7 @@ html:not(.klassisk)[data-tema=dag] body::before,html:not(.klassisk)[data-tema=so
 [data-tema=neonby] .top{background:linear-gradient(#0a0320f5,#1a0840f0)}
 [data-tema=dybhav] .top{background:linear-gradient(#031338f2,#0a4a8ae6)}
 [data-tema=sort] .top{background:#000}
-[data-tema=dag] .top{background:linear-gradient(#fffef8f5,#fff6e2f5)}
+:is([data-tema=dag],[data-tema=paaske]) .top{background:linear-gradient(#fffef8f5,#fff6e2f5)}
 #kant{position:absolute;left:0;top:0;width:100vw;height:calc(100% + 84px);z-index:-1;pointer-events:none}
 .hjemlink{padding:0;transition:text-shadow .2s}
 .hjemlink:hover{text-shadow:0 0 16px var(--guld)}
@@ -54,8 +67,8 @@ html:not(.klassisk)[data-tema=dag] body::before,html:not(.klassisk)[data-tema=so
 .plet::before{content:"";position:absolute;left:-20px;right:-20px;bottom:2px;height:70px;background:linear-gradient(0deg,color-mix(in srgb,var(--lys) 46%,transparent),transparent 92%);clip-path:polygon(17% 100%,83% 100%,100% 0,0 0)}
 .plet::after{content:"";position:absolute;left:-14px;right:-14px;top:-3px;height:15px;border-radius:50%;background:var(--lys);opacity:.42;filter:blur(7px)}
 [data-uden] :is(.plet,.abe){opacity:0}
-[data-tema=dag] .plet{background:var(--aksent);box-shadow:0 0 10px 1px color-mix(in srgb,var(--aksent) 60%,transparent)}
-[data-tema=dag] .plet::before{opacity:.5}
+:is([data-tema=dag],[data-tema=paaske]) .plet{background:var(--aksent);box-shadow:0 0 10px 1px color-mix(in srgb,var(--aksent) 60%,transparent)}
+:is([data-tema=dag],[data-tema=paaske]) .plet::before{opacity:.5}
 
 .valgknap>button,.valgknap>a{display:grid;place-items:center;width:46px;min-width:46px;height:46px;padding:0;border-radius:50%;border:2px solid color-mix(in srgb,var(--hvid) 20%,transparent);background:color-mix(in srgb,var(--nat2) 62%,transparent);color:var(--tekst);transition:border-color .2s,box-shadow .2s}
 .valgknap>:is(button,a):hover,#mig[data-valgt]{border-color:var(--lys);box-shadow:0 0 18px color-mix(in srgb,var(--lys) 55%,transparent)}
@@ -195,9 +208,9 @@ html:has(#aabning[open]:not(.ud)) :is(.top,main,.bund){visibility:hidden}
 .bundsprog button{padding-left:0}
 
 /* --- lyst tema ---------------------------------------------------------------------------- */
-[data-tema=dag] .scene .under{text-shadow:none}
-[data-tema=dag] :is(.forslag,.valgknap>button,.valgknap>a){background-color:#fff}
-[data-tema=dag] .forslag{background:linear-gradient(110deg,color-mix(in oklab,var(--m) 30%,#fff),#fff)}
+:is([data-tema=dag],[data-tema=paaske]) .scene .under{text-shadow:none}
+:is([data-tema=dag],[data-tema=paaske]) :is(.forslag,.valgknap>button,.valgknap>a){background-color:#fff}
+:is([data-tema=dag],[data-tema=paaske]) .forslag{background:linear-gradient(110deg,color-mix(in oklab,var(--m) 30%,#fff),#fff)}
 
 /* --- mindre skærme ------------------------------------------------------------------------- */
 @media (max-width:1180px){.lian a{width:76px;font-size:13.5px}.top{gap:12px}.valgknap{gap:6px}}
@@ -242,3 +255,66 @@ html:has(#aabning[open]:not(.ud)) :is(.top,main,.bund){visibility:hidden}
 .ogamle .temakort>span:last-child{display:block;padding:0;background:none;color:var(--tekst);text-shadow:none;font:500 16px/1.3 Rubik,sans-serif}
 .ogamle .temakort>.mini{display:grid;padding:0;background:none}
 @media (max-width:760px){.klassisk .top{background:none!important}.klassisk .lian{background:linear-gradient(color-mix(in srgb,var(--nat2) 92%,transparent),var(--nat2))!important}}
+
+/* --- version 14: de realistiske verdener ------------------------------------------------------- */
+:root{--hx:.6554;--hy:.044} /* der, hvor hånden er på billedet af aben */
+html:not(.klassisk):not(.tegnet) .jungle .l1{transform:translateY(calc(var(--rul)*-22px)) scale(calc(1.02 + var(--rul)*.05));transform-origin:50% 70%}
+.abetegn{display:block;width:100%;height:100%}.abe>img{display:none}
+html:not(.klassisk):not(.tegnet) .abetegn{display:none}
+html:not(.klassisk):not(.tegnet) .abe>img{display:block;width:100%;height:100%}
+html:not(.klassisk):not(.tegnet) .abe{z-index:0;width:36px;height:57.6px;margin-left:calc(36px*var(--hx)*-1);margin-top:calc(57.6px*var(--hy)*-1);transform-origin:calc(var(--hx)*100%) calc(var(--hy)*100%);filter:drop-shadow(0 3px 5px #0008)}
+html:not(.klassisk):not(.tegnet) .top{height:118px}
+html:not(.klassisk):not(.tegnet) .lian a{padding-bottom:17px}
+html:not(.klassisk):not(.tegnet) .hjemlink,html:not(.klassisk):not(.tegnet) .valgknap{padding-top:26px}
+[data-tema=sne] .top{background:linear-gradient(#0b1c33f0,#16304ff0)}
+[data-tema=jul] .top{background:linear-gradient(#07101ff2,#2b0a14f2)}
+[data-tema=halloween] .top{background:linear-gradient(#0b0514f2,#221033f0)}
+[data-tema=oerken] .top{background:linear-gradient(#2a110af0,#4a2113ee)}
+[data-tema=rummet] .top{background:linear-gradient(#06040ff5,#170d38f0)}
+[data-tema=paaske] .top{background:linear-gradient(#fdfff8f5,#eaf6dcf5)}
+html:not(.tegnet):not(.klassisk)[data-tema=dag] .top{background:linear-gradient(#f4fbfff5,#dff1f8f5)}
+
+/* Aben, der hænger i skiltet */
+.skiltplads,.aaskilt{position:relative}
+.aaskilt{display:grid;justify-items:center;width:100%}
+.storabe{position:absolute;width:26%;height:auto;left:calc(var(--sx,80%) - 26%*var(--hx));top:var(--sy,82%);transform-origin:calc(var(--hx)*100%) calc(var(--hy)*100%);animation:gynge 3.6s ease-in-out infinite alternate;filter:drop-shadow(0 14px 18px #0009);pointer-events:none;z-index:1}
+@keyframes gynge{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+.skiltplads{max-width:500px;width:100%;justify-self:center;margin-bottom:104px}.skiltplads .skilt{max-width:none}
+#aabning .aaskilt{width:min(400px,40dvh,86vw)}#aabning .aaskilt .skilt{width:100%}#aabning .storabe{--sx:101%;--sy:44%;width:30%;left:calc(101% - 30%*var(--hx))}
+.klassisk .storabe,.tegnet .storabe{display:none}
+.klassisk .skiltplads,.tegnet .skiltplads{margin-bottom:0}
+
+/* Løbet: rigtige aber i galop, og spillerens billede som sadel */
+.lob{--b:104px}
+.loeb li{min-height:92px}
+.abe-l{bottom:3px;height:84px}
+.rad{position:absolute;inset:0;background-repeat:no-repeat;background-size:800% 100%;animation:galop .52s steps(8) 5;filter:drop-shadow(0 5px 4px #0007)}
+@keyframes galop{to{background-position-x:114.2857%}}
+.f0{background-image:url(../img/abe/brun.webp);animation-iteration-count:infinite}.f1{background-image:url(../img/abe/sort.webp)}.f2{background-image:url(../img/abe/guld.webp)}.f3{background-image:url(../img/abe/graa.webp)}.f4{background-image:url(../img/abe/roed.webp)}
+.loeb li:hover .rad{animation-iteration-count:infinite}
+.abe-l>img{left:30%;top:36%;width:27px;height:27px;border-radius:9px;box-shadow:0 2px 6px #0009}
+.abe-l::before{bottom:6px}
+
+/* Flere tal på profilen */
+.statgitter{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:22px}
+section.statgitter{margin-top:22px}
+.statgitter>div{padding:20px 22px;border-radius:22px;background:color-mix(in srgb,var(--loev) 90%,transparent)}
+.statgitter h3{margin-bottom:12px}
+.soejler li{display:grid;grid-template-columns:minmax(92px,8.6em) minmax(0,1fr) auto;gap:12px;align-items:center;min-height:32px;font-size:15px}
+.soejler i{height:11px;border-radius:9px;background:color-mix(in srgb,var(--nat2) 80%,transparent);overflow:hidden}
+.soejler b{display:block;height:100%;width:var(--f);border-radius:9px;background:var(--guld)}
+.soejler strong{min-width:4.2em;text-align:right;font-weight:500;color:var(--hvid);font-variant-numeric:tabular-nums}
+.otegnet{margin-top:20px}.otegnet .temaer,.ogamle .temaer{margin-top:12px}
+@media (min-width:761px){#indstil{width:min(640px,100vw)}#indstil .temaer{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:760px){
+  html:not(.klassisk):not(.tegnet) .top{height:calc(72px + env(safe-area-inset-top,0px))}
+  html:not(.klassisk):not(.tegnet) .hjemlink,html:not(.klassisk):not(.tegnet) .valgknap{padding-top:0}
+  html:not(.klassisk):not(.tegnet) .lian{height:calc(92px + var(--bund))}
+  html:not(.klassisk):not(.tegnet) .lian a{padding-bottom:13px}
+  html:not(.klassisk):not(.tegnet) .abe{width:31px;height:49.6px;margin-left:calc(31px*var(--hx)*-1);margin-top:calc(49.6px*var(--hy)*-1)}
+  .kabel{top:-30px;height:120px}
+  .bund div{padding-bottom:calc(132px + var(--bund))}
+  .lob{--b:80px}.abe-l{height:65px}.loeb li{min-height:76px}.abe-l>img{width:22px;height:22px}
+  .statgitter{grid-template-columns:minmax(0,1fr)}.statgitter>div{padding:16px}
+  .skiltplads{max-width:310px;margin-bottom:70px}#aabning .storabe{--sy:46%;width:26%;left:calc(98% - 26%*var(--hx))}
+}

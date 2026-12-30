@@ -28,10 +28,10 @@
 <link rel="preload" href="fonts/rubik.woff2" as="font" type="font/woff2" crossorigin>
 <script>
 /* Tema og sprog sættes, før siden bliver tegnet, så den ikke blinker */
-try{var r=document.documentElement,g=function(k){return localStorage.getItem('mm_'+k)};r.dataset.tema=g('tema')||'jungle';if(g('sprog')==='en')r.lang='en';if(g('ro')==='1')r.classList.add('rolig');if(g('klassisk')==='1')r.classList.add('klassisk');if(g('neon')==='0')r.classList.add('uneon');if(g('aabning')!=='0'&&!sessionStorage.getItem('mm_set')&&/^(#\/?)?$/.test(location.hash)){r.classList.add('aabner');setTimeout(function(){if(!document.querySelector('#aabning[open]'))r.classList.remove('aabner')},5000)}}catch(e){}
+try{var r=document.documentElement,g=function(k){return localStorage.getItem('mm_'+k)};r.dataset.tema=g('tema')||'jungle';if(g('sprog')==='en')r.lang='en';if(g('ro')==='1')r.classList.add('rolig');if(g('klassisk')==='1')r.classList.add('klassisk');if(g('tegnet')==='1')r.classList.add('tegnet');if(g('neon')==='0')r.classList.add('uneon');if(g('aabning')!=='0'&&!sessionStorage.getItem('mm_set')&&/^(#\/?)?$/.test(location.hash)){r.classList.add('aabner');setTimeout(function(){if(!document.querySelector('#aabning[open]'))r.classList.remove('aabner')},5000)}}catch(e){}
 </script>
-<link rel="stylesheet" href="css/style.css?v=13">
-<link rel="stylesheet" href="css/tema.css?v=13">
+<link rel="stylesheet" href="css/style.css?v=14">
+<link rel="stylesheet" href="css/tema.css?v=14">
 </head>
 <body>
 <a class="spring" href="#indhold" onclick="document.getElementById('indhold').focus();return false">Spring til indhold</a>
@@ -64,6 +64,6 @@ try{var r=document.documentElement,g=function(k){return localStorage.getItem('mm
   <p class="bundsprog"><button type="button" lang="da" data-sprog="da">Dansk</button> <button type="button" lang="en" data-sprog="en">English</button></p>
   <p lang="en">This material is unofficial and is not endorsed by Supercell. For more information see Supercell's Fan Content Policy: <a href="https://www.supercell.com/fan-content-policy" rel="noopener">www.supercell.com/fan-content-policy</a>.</p>
 </div></footer>
-<script type="module" src="js/app.js?v=13"></script>
+<script type="module" src="js/app.js?v=14"></script>
 </body>
 </html>
